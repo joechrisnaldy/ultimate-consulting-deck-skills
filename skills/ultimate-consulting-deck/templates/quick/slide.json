@@ -1,0 +1,7 @@
+{
+  "id": "slide-{n}",
+  "role": "content",
+  "status": "ghost",
+  "title": "[Insert the one thing this slide must make clear to its reader]",
+  "source": "Source: [Insert where this comes from]"
+}

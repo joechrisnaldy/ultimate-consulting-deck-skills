@@ -409,7 +409,7 @@ def slide_density(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
                       "Cut the text, or split the slide in two.")
 
 
-@rule("B-04", "fail", "storyline", ALL_MODES)
+@rule("B-04", "fail", "storyline", STORY_MODES)
 def exec_rows_cover_sections(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
     """Every section has exactly one exec row whose section names it, and no exec row names a missing section
     (check.py 319-333)."""

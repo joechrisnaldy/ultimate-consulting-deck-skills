@@ -1,0 +1,66 @@
+[
+  [
+    {
+      "op": "add",
+      "path": "/storyline/exec_rows",
+      "value": [
+        {
+          "label": "Bottom line",
+          "text": "Lease two diesel ferries now."
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/slides/-",
+      "value": {
+        "id": "extra-1",
+        "role": "content",
+        "status": "ghost",
+        "title": "A short lease keeps the purchase decision open until spring",
+        "source": "Source: Harbour Line case"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/slides/-",
+      "value": {
+        "id": "extra-2",
+        "role": "content",
+        "status": "ghost",
+        "title": "A short lease keeps the purchase decision open until summer",
+        "source": "Source: Harbour Line case"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/slides/-",
+      "value": {
+        "id": "extra-3",
+        "role": "content",
+        "status": "ghost",
+        "title": "A short lease keeps the purchase decision open until autumn",
+        "source": "Source: Harbour Line case"
+      }
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/slides/0/role",
+      "value": "backup"
+    },
+    {
+      "op": "add",
+      "path": "/slides/1/role",
+      "value": "backup"
+    },
+    {
+      "op": "add",
+      "path": "/slides/2/role",
+      "value": "backup"
+    }
+  ]
+]

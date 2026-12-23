@@ -58,11 +58,8 @@ def _spec(folder, document: dict):
 
 
 def _quick(slides: int) -> dict:
-    """base-case's first slides as a quick deck: no sections, no executive summary."""
     document = as_mode(_document(), "quick")
-    story = {key: value for key, value in document["storyline"].items() if key != "exec_rows"}
-    kept = [{key: value for key, value in slide.items() if key != "section"} for slide in document["slides"][:slides]]
-    return {**{key: value for key, value in document.items() if key != "sections"}, "storyline": story, "slides": kept}
+    return {**document, "slides": document["slides"][:slides]}
 
 
 def _no_dividers(document: dict) -> dict:
@@ -112,12 +109,13 @@ def test_research_approval_counts_in_every_mode(tmp_path):
 
 def test_quick_needs_two_checkpoints(tmp_path):
     from ucd.checks import judged
+    assert _found(tmp_path / "quick", as_mode(_document(), "quick")) == []
     assert judged.checkpoints_for("quick") == ("cp1", "cp3")
     assert {judged.checkpoints_for(mode) for mode in ("case", "strategy", "deep", "restyle")} == {judged.CHECKPOINTS}
     no_storyline_stop = as_mode(_patched({"op": "remove", "path": "/qa/checkpoints/cp2"}), "quick")
-    assert "U-Q2" not in _rules(tmp_path / "two", no_storyline_stop)
+    assert _found(tmp_path / "two", no_storyline_stop) == []
     not_delivered = as_mode(_patched({"op": "remove", "path": "/qa/checkpoints/cp3"}), "quick")
-    assert "U-Q2" in _rules(tmp_path / "one", not_delivered)
+    assert _rules(tmp_path / "one", not_delivered) == {"U-Q2"}
 
 
 def test_dividers_false_leaves_out_only_dividers(tmp_path):
@@ -243,3 +241,42 @@ def test_a_decision_deck_lists_its_options(tmp_path):
     assert "/registers/options" in [pointer for rule_id, pointer, _ in _found(tmp_path / "decision", decision)
                                     if rule_id == "U-S1"]
     assert "U-S1" not in _rules(tmp_path / "strategy", document)
+
+
+@pytest.mark.parametrize("slides", [1, 5])
+def test_quick_scaffold_builds(tmp_path, slides):
+    from ucd.spec.load import read_document
+    # one slide is what the scaffold writes when it is not told how many
+    asked = () if slides == 1 else ("--slides", slides)
+    run = _run("new_spec.py", "--mode", "quick", "--slug", "deck", "--dir", tmp_path, *asked)
+    assert run.returncode == 0, run.stderr
+    root = tmp_path / "deck"
+    assert _last_json(run.stdout) == {"ok": True, "spec": str(root), "slides": slides}
+    document = read_document(root)
+    assert document["meta"]["mode"] == "quick" and "sections" not in document
+    assert "exec_rows" not in document["storyline"] and len({s["id"] for s in document["slides"]}) == slides
+    assert _last_json(_run("check.py", root).stdout)["warns"] == 0
+    built = _build(root, "--out", tmp_path / "out" / "deck.pptx")
+    assert built.returncode == 0, built.stderr
+    told = _summary(built)
+    assert (told["ok"], told["draft"], told["fails"], told["slides"], len(told["ghosts"])) == (
+        True, False, 0, slides, slides)
+
+
+def test_quick_scaffold_takes_one_to_five_slides(tmp_path):
+    base = ("--mode", "quick", "--slug", "deck", "--dir", tmp_path)
+    for slides in (0, 6, -1):
+        _refused(_run("new_spec.py", *base, "--slides", slides), "--slides must be 1 to 5", "--mode strategy")
+    _refused(_run("new_spec.py", *base, "--storyline", "decision"), "--storyline", "--mode strategy")
+    _refused(_run("new_spec.py", "--mode", "strategy", "--storyline", "decision", "--slides", 2, "--slug", "deck",
+                  "--dir", tmp_path), "--slides", "--mode quick")
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_a_quick_spec_copied_from_a_case_is_told_what_is_not_drawn(tmp_path):
+    whole = _document()
+    left = {**as_mode(whole, "quick"), "sections": [{"id": "s1", "title": "The choice"}],
+            "storyline": {"exec_rows": whole["storyline"]["exec_rows"]}}
+    found = [(pointer, message) for rule_id, pointer, message in _found(tmp_path / "left", left) if rule_id == "U-S2"]
+    assert [pointer for pointer, _ in found] == ["/sections", "/storyline/exec_rows"]
+    assert all("does not draw" in message for _, message in found)

@@ -103,7 +103,7 @@ Counted from the files in this repository by `tools/readme_numbers.py`.
 <!-- numbers:start -->
 | What | How many |
 |---|---|
-| Check rules | 34 |
+| Check rules | 35 |
 | Slide components | 18 |
 | Icons | 48 |
 | Themes | 1 |

@@ -22,19 +22,26 @@ LEVELS = {
     "A-01": "fail", "A-02": "fail", "A-04": "warn", "A-05": "warn", "A-07": "fail", "A-09": "warn", "A-12": "warn",
     "B-04": "fail", "U-T1": "fail", "U-T2": "fail", "U-T3": "fail", "U-P1": "fail", "U-P2": "fail", "U-P3": "fail",
     "U-C1": "fail", "U-C2": "fail", "U-C3": "fail", "U-C4": "fail", "U-R1": "fail", "U-R2": "fail", "U-R3": "fail",
-    "U-W1": "fail", "U-Q1": "fail", "U-Q2": "fail", "U-L1": "fail", "U-S1": "fail",
+    "U-W1": "fail", "U-Q1": "fail", "U-Q2": "fail", "U-L1": "fail", "U-S1": "fail", "U-S2": "fail",
     "V-01": "fail", "V-02": "warn", "B-08": "fail", "D5": "fail", "U-N1": "fail", "U-N2": "warn", "U-N3": "fail",
     "U-N4": "warn",
 }
 
 # The rules that never run in case mode, each with the mode its fixtures are checked in
-MODE_OF = {"U-S1": "strategy"}
+MODE_OF = {"U-S1": "strategy", "U-S2": "quick"}
+QUICK_SLIDES = 3  # how many of its slides base-case keeps as a quick deck
 
 
 def as_mode(document, mode):
     """document in that mode, with neither the case questions nor the sections' links to them; a strategy deck names
-    its storyline."""
+    its storyline, and a quick deck keeps its first slides alone, with no sections and no executive summary."""
     story = {key: value for key, value in document["storyline"].items() if key != "questions"}
+    if mode == "quick":
+        kept = [{key: value for key, value in slide.items() if key != "section"}
+                for slide in document["slides"][:QUICK_SLIDES]]
+        return {**{key: value for key, value in document.items() if key != "sections"},
+                "meta": {**document["meta"], "mode": mode}, "slides": kept,
+                "storyline": {key: value for key, value in story.items() if key != "exec_rows"}}
     story = {**story, "type": "strategy"} if mode == "strategy" else story
     sections = [{key: value for key, value in section.items() if key != "question"} for section in document["sections"]]
     return {**document, "meta": {**document["meta"], "mode": mode}, "storyline": story, "sections": sections}

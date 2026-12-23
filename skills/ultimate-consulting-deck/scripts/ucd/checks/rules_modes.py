@@ -1,8 +1,8 @@
 """The rule of each mode other than case: what its deck must be made of. Stdlib only.
 
-U-S1 checks a strategy deck's storyline type, its sections and the content slides in each. It runs on ghost slides too,
-as the storyline is agreed on them. B-04 owns the exec rows of sections, and A-07 a slide's section that does not
-exist.
+U-S1 checks a strategy deck's storyline type, its sections and the content slides in each, and U-S2 that a quick deck is
+one to five slides and nothing else. Both run on ghost slides too. B-04 owns the exec rows of sections, and A-07 a
+slide's section that does not exist.
 """
 from collections import Counter
 from typing import Iterator, Mapping
@@ -12,6 +12,7 @@ from ucd.spec.load import Spec
 
 STRATEGY_SECTIONS = (3, 7)
 STRATEGY_SLIDES = (1, 5)  # the content slides of one section
+QUICK_SLIDES = (1, 5)
 NEEDS_OPTIONS = "decision"  # the storyline type that is about nothing but a choice
 
 
@@ -56,3 +57,21 @@ def strategy_deck_follows_a_storyline(spec: Spec, ctx: CheckContext) -> Iterator
         if not slide.get("section"):
             yield _fail("U-S1", "/slides/%d" % k, "slide %s names no section" % slide["id"],
                         "Set the slide's section to the one whose message it proves.", slide["id"])
+
+
+@rule("U-S2", "fail", "mode", ("quick",))
+def quick_deck_is_slides_alone(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
+    """A quick deck has 1 to 5 content slides, and no sections and no exec rows, which it would leave out without a
+    word."""
+    fewest, most = QUICK_SLIDES
+    count = len(_content(spec))
+    if not fewest <= count <= most:
+        yield _fail("U-S2", "/slides", "the deck has %d content slides; a quick deck has %d to %d"
+                    % (count, fewest, most), "Keep the slides that carry the message, or set meta.mode to strategy for "
+                    "a longer deck with a storyline.")
+    rows = (spec.deck.get("storyline") or {}).get("exec_rows")
+    for pointer, given, name in (("/sections", spec.deck.get("sections"), "sections"),
+                                 ("/storyline/exec_rows", rows, "exec rows")):
+        if given:
+            yield _fail("U-S2", pointer, "the spec has %s, which a quick deck does not draw" % name,
+                        "Remove them, or set meta.mode to strategy for a deck with a storyline.")

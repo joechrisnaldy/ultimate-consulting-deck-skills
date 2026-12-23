@@ -32,7 +32,7 @@
     {
       "op": "replace",
       "path": "/meta/mode",
-      "value": "quick"
+      "value": "deep"
     },
     {
       "op": "replace",

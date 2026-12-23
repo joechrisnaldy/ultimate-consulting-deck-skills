@@ -2,6 +2,7 @@
 
     python -I scripts/new_spec.py --mode case --slug SLUG --questions N [--slides-per-question M] [--dir PATH]
     python -I scripts/new_spec.py --mode strategy --slug SLUG --storyline TYPE [--dir PATH]
+    python -I scripts/new_spec.py --mode quick --slug SLUG [--slides N] [--dir PATH]
 
 Writes <dir>/<slug>/ with deck.json, data.json and slides/01.json onwards, from templates. No data points are written.
 An existing folder is never touched, and nothing is written inside the skill folder.
@@ -10,6 +11,7 @@ In case mode each question gets a section, an exec row and M ghost slides: facts
 them at 3 (the default) and analysis then implications at 4. Every question is of kind analysis; change it to decision
 or risk where the case asks for a choice or its risks. In strategy mode the storyline, a file of templates/strategy,
 gives the sections, their exec rows and their ghost slides, and three options where the storyline turns on a choice.
+In quick mode the deck is N ghost slides, 1 (the default) to 5, and nothing else.
 
 Diagnostics go to stderr; the last stdout line is a one-line JSON summary. Exit codes: 0 written, 2 usage or input
 error."""
@@ -29,9 +31,11 @@ from ucd.places import exists, in_skill_folder  # noqa: E402
 TEMPLATES = Path(__file__).resolve().parents[1] / "templates"
 CASE = "case"
 STRATEGY = "strategy"
-MODES = (CASE, STRATEGY, "deep", "restyle", "quick")
+QUICK = "quick"
+MODES = (CASE, STRATEGY, "deep", "restyle", QUICK)
 # the options that belong to one mode, by the mode this version writes; one given with another mode is refused
-OWN_OPTIONS = {CASE: ("--questions", "--slides-per-question"), STRATEGY: ("--storyline",)}
+OWN_OPTIONS = {CASE: ("--questions", "--slides-per-question"), STRATEGY: ("--storyline",),
+               QUICK: ("--slides",)}
 STORYLINES = tuple(sorted(path.stem for path in (TEMPLATES / STRATEGY).glob("*.json")))
 # the slides of one question, by how many there are; U-C1 asks for 2 to 4 per section
 SLIDE_PARTS = {2: ("facts", "verdict"), 3: ("facts", "analysis", "verdict"),
@@ -40,6 +44,7 @@ DEFAULT_SLIDES = 3
 # the most questions a finished deck can hold: with ten, the executive summary's rows pass the line where content stops,
 # and the spec has no field that moves them
 MAX_QUESTIONS = 9
+MAX_QUICK_SLIDES = 5  # as U-S2 allows
 SLUG = re.compile(r"[a-z0-9][a-z0-9_-]*")
 NUMBER = "{n}"  # in a template, the number of the question; a list item that holds it is written once per question
 _PLAIN_DASHES = {0x2013: "-", 0x2014: "-"}  # stderr echoes the arguments, and the skill never writes a dash
@@ -56,13 +61,15 @@ class _Parser(argparse.ArgumentParser):
 
 def _parser() -> argparse.ArgumentParser:
     parser = _Parser(prog="new_spec.py", description=__doc__.splitlines()[0])
-    parser.add_argument("--mode", required=True, choices=MODES, help="the kind of deck; this version writes %s" % " and ".join(OWN_OPTIONS))
+    parser.add_argument("--mode", required=True, choices=MODES, help="the kind of deck; this version writes %s" % ", ".join(OWN_OPTIONS))
     parser.add_argument("--slug", required=True, help="the name of the new folder, and so of the deck built from it")
     parser.add_argument("--questions", type=int, metavar="N",
                         help="how many questions the case asks, 1 to %d" % MAX_QUESTIONS)
     parser.add_argument("--slides-per-question", type=int, metavar="M",
                         help="%d to %d (default %d)" % (min(SLIDE_PARTS), max(SLIDE_PARTS), DEFAULT_SLIDES))
     parser.add_argument("--storyline", metavar="TYPE", help="the storyline of a strategy deck: " + ", ".join(STORYLINES))
+    parser.add_argument("--slides", type=int, metavar="N",
+                        help="how many slides a quick deck has, 1 to %d (default 1)" % MAX_QUICK_SLIDES)
     parser.add_argument("--dir", default=".", metavar="PATH",
                         help="the folder to write the new folder in (default the current folder)")
     return parser
@@ -103,14 +110,22 @@ def _strategy_problem(args: argparse.Namespace) -> str | None:
     return "--mode %s needs --storyline, one of %s%s" % (STRATEGY, ", ".join(STORYLINES), given)
 
 
+def _quick_problem(args: argparse.Namespace) -> str | None:
+    if args.slides is None or 1 <= args.slides <= MAX_QUICK_SLIDES:
+        return None
+    return ("--slides must be 1 to %d, not %d; a longer deck needs a storyline, which --mode %s gives"
+            % (MAX_QUICK_SLIDES, args.slides, STRATEGY))
+
+
 def _problem(args: argparse.Namespace) -> str | None:
     if args.mode not in OWN_OPTIONS:
         return "--mode %s arrives in a later version; this version writes %s" % (
-            args.mode, " and ".join("--mode " + mode for mode in OWN_OPTIONS))
+            args.mode, ", ".join("--mode " + mode for mode in OWN_OPTIONS))
     if not SLUG.fullmatch(args.slug):
         return ("--slug must be lowercase letters, digits, hyphens and underscores, starting with a letter or digit, "
                 "not %r" % args.slug)
-    return _stray_option(args) or {CASE: _case_problem, STRATEGY: _strategy_problem}[args.mode](args)
+    own = {CASE: _case_problem, STRATEGY: _strategy_problem, QUICK: _quick_problem}[args.mode]
+    return _stray_option(args) or own(args)
 
 
 def _template(mode: str, name: str) -> Any:
@@ -161,11 +176,21 @@ def strategy_files(storyline: str) -> dict[str, Any]:
     return _files(deck, slides)
 
 
+def quick_files(slides: int) -> dict[str, Any]:
+    """The JSON document of each file of a quick spec, by its path in the spec folder."""
+    base = _template(CASE, "deck.json")
+    deck = {**{key: value for key, value in base.items() if key != "sections"},
+            "meta": {**base["meta"], "mode": QUICK}, "storyline": {}}
+    return _files(deck, [_numbered(_template(QUICK, "slide.json"), n) for n in range(1, slides + 1)])
+
+
 def _scaffold(args: argparse.Namespace) -> tuple[dict[str, Any], dict[str, Any]]:
     """The files of the new spec, and what the summary line says of it."""
     if args.mode == STRATEGY:
         files = strategy_files(args.storyline)
         told = {"storyline": args.storyline, "sections": len(files["deck.json"]["sections"])}
+    elif args.mode == QUICK:
+        files, told = quick_files(args.slides or 1), {}
     else:
         files = case_files(args.questions, args.slides_per_question or DEFAULT_SLIDES)
         told = {"questions": args.questions}

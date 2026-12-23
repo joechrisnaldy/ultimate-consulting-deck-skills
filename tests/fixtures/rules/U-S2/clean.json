@@ -1,0 +1,61 @@
+[
+  [
+    {
+      "op": "add",
+      "path": "/slides/-",
+      "value": {
+        "id": "extra-1",
+        "role": "content",
+        "status": "ghost",
+        "title": "A short lease keeps the purchase decision open until spring",
+        "source": "Source: Harbour Line case"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/slides/-",
+      "value": {
+        "id": "extra-2",
+        "role": "content",
+        "status": "ghost",
+        "title": "A short lease keeps the purchase decision open until summer",
+        "source": "Source: Harbour Line case"
+      }
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/slides/-",
+      "value": {
+        "id": "extra-1",
+        "role": "content",
+        "status": "ghost",
+        "title": "A short lease keeps the purchase decision open until spring",
+        "source": "Source: Harbour Line case"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/slides/-",
+      "value": {
+        "id": "extra-2",
+        "role": "content",
+        "status": "ghost",
+        "title": "A short lease keeps the purchase decision open until summer",
+        "source": "Source: Harbour Line case"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/slides/-",
+      "value": {
+        "id": "extra-3",
+        "role": "backup",
+        "status": "ghost",
+        "title": "A short lease keeps the purchase decision open until autumn",
+        "source": "Source: Harbour Line case"
+      }
+    }
+  ]
+]
