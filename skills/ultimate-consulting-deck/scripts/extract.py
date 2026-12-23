@@ -19,7 +19,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from ucd.extract.run import PLAIN_DASHES, run_all  # noqa: E402
-from ucd.places import in_skill_folder  # noqa: E402
+from ucd.places import exists, in_skill_folder, is_dir, is_file  # noqa: E402
 
 DEFAULT_TIMEOUT = 120  # seconds for each file
 MAX_TIMEOUT = 86400  # a day, well inside what subprocess can wait: poll takes a C int of ms, about 24.8 days
@@ -66,7 +66,7 @@ def _inside(path: Path, folder: Path) -> bool:
     """Whether path, or the file it links to, is somewhere inside folder. Folders are compared by identity, so a link or
     another letter case does not hide one."""
     parents = {*(path.parent.resolve() / path.name).parents, *path.resolve().parents}
-    return folder.is_dir() and any(parent.samefile(folder) for parent in parents)
+    return is_dir(folder) and any(parent.samefile(folder) for parent in parents)
 
 
 def _is_inventory(path: Path) -> bool:
@@ -89,10 +89,10 @@ def _inventory_problem(files: list[str], inventory: Path) -> str | None:
 
 
 def _path_problem(files: list[str], work: Path) -> str | None:
-    missing = [name for name in files if not Path(name).is_file()]
+    missing = [name for name in files if not is_file(Path(name))]
     if missing:
         return "no such file: %s" % ", ".join(missing)
-    if work.exists() and not work.is_dir():
+    if exists(work) and not is_dir(work):
         return "--work must be a folder: %s" % work
     if in_skill_folder(work):
         return "%s is inside the skill folder; give another --work folder" % work

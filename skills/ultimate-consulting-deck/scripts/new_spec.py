@@ -19,7 +19,7 @@ from typing import Any, NoReturn
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from ucd.places import in_skill_folder  # noqa: E402
+from ucd.places import exists, in_skill_folder  # noqa: E402
 
 TEMPLATES = Path(__file__).resolve().parents[1] / "templates"
 CASE = "case"
@@ -137,7 +137,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if in_skill_folder(root):
             return _input_error("new_spec.py: %s is inside the skill folder; give another --dir" % root)
-        if root.exists():  # inside the try: it raises when the system refuses to look at the path
+        if exists(root):  # inside the try: it raises when the system refuses to look at the path
             return _input_error("new_spec.py: %s already exists; give another --slug or --dir" % root)
         _write(root, case_files(args.questions, args.slides_per_question))
     except OSError as exc:

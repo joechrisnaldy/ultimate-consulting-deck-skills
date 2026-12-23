@@ -36,7 +36,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import check  # noqa: E402
-from ucd.places import in_skill_folder  # noqa: E402
+from ucd.places import in_skill_folder, is_file  # noqa: E402
 
 _PLAIN_DASHES = {0x2013: "-", 0x2014: "-"}  # stderr echoes the arguments, and the skill never writes a dash
 LIST_INDEX = re.compile(r"0|[1-9][0-9]{0,8}")
@@ -78,14 +78,14 @@ def _input_error(message: str) -> int:
 
 def _spec_root(path: Path) -> Path:
     """The spec folder that path is a file of."""
-    if not path.is_file():
+    if not is_file(path):
         raise EditError("no such file: %s" % path)
     root = None
     if path.name in ("deck.json", "data.json"):
         root = path.parent
     elif path.parent.name == "slides" and path.suffix == ".json":
         root = path.parent.parent
-    if root is None or not (root / "deck.json").is_file():
+    if root is None or not is_file(root / "deck.json"):
         raise EditError("%s is not part of a spec folder; give its deck.json, its data.json or a file in its slides/"
                         % path)
     return root

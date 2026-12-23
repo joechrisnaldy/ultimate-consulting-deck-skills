@@ -195,6 +195,7 @@ def test_scaffold_refuses_existing_folder(tmp_path):
     long = "a" * 300
     _refused(_run("new_spec.py", "--mode", "case", "--slug", long, "--questions", 3, "--dir", tmp_path),
              "cannot write", long)
+    _refused(_run("spec_edit.py", tmp_path / (long + ".json"), "/title", '"Harbour"'), "cannot change", long)
     _refused(_run("new_spec.py", *args, "--dir", root / "notes.txt"), "cannot write", str(root / "notes.txt"))
     assert _tree(tmp_path) == before
 

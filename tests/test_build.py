@@ -970,6 +970,15 @@ def test_last_stdout_line_is_json_summary(tmp_path, monkeypatch, capsys):
         run = _inside(build, capsys, tmp_path / "read-only", [], blocked.with_name("other.pptx"))
         blocked.parent.chmod(0o755)
         assert run.code == 2 and run.summary["error"] == "build.py: cannot write %s: Permission denied" % run.out
+        # moves are not undone by guesswork: with a staging folder that may not be searched, no file is deleted
+        staging = tmp_path / "unsearchable"
+        staging.mkdir()
+        before = _contents(out.parent)
+        staging.chmod(0)
+        with pytest.raises(PermissionError):
+            build._move_back([out.name], staging, {}, out.parent)
+        staging.chmod(0o755)
+        assert out.name in before and _contents(out.parent) == before
     # a spec folder that cannot hold the cache, read-only or with a file in the cache's place: the error names what
     # could not be written, no slide is blamed for it, and no deck is left
     for name, spoil, unwritten in (

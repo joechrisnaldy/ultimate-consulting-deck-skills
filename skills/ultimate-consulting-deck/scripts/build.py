@@ -70,7 +70,7 @@ from ucd.emit.answers import answers_md  # noqa: E402
 from ucd.emit.storyline import storyline_md  # noqa: E402
 from ucd.emit.summary import ANSWERS_MD, LIMITS, STORYLINE_MD, summary  # noqa: E402
 from ucd.extract.text import ExtractIndex  # noqa: E402
-from ucd.places import in_skill_folder, kept_name, record_written  # noqa: E402
+from ucd.places import exists, in_skill_folder, kept_name, record_written  # noqa: E402
 from ucd.spec.load import Spec, SpecError, load_spec  # noqa: E402
 from ucd.workbook.xlsx import write_workbook  # noqa: E402
 
@@ -231,7 +231,7 @@ def _move_back(names: list[str], staging: Path, aside: Mapping[str, Path], folde
     """Undo _move_out as far as it got: a file that has left staging is the new one, and aside says where the old one
     of the same name went."""
     for name in names:
-        moved = not (staging / name).exists()
+        moved = not exists(staging / name)
         if name in aside and (moved or not os.path.lexists(folder / name)):
             os.replace(aside[name], folder / name)
         elif moved:

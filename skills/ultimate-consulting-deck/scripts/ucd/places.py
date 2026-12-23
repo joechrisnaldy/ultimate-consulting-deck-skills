@@ -1,10 +1,13 @@
-"""Where the scripts may write, what a build may replace, and where a program they run may come from. Stdlib only."""
+"""What is at a path, where the scripts may write, what a build may replace, and where a program they run may come
+from. Stdlib only."""
 from __future__ import annotations  # check_env.py loads this file on a Python too old to evaluate `str | None`
 
+import errno
 import hashlib
 import itertools
 import os
 import shutil
+import stat
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -12,6 +15,34 @@ SKILL_ROOT = Path(__file__).resolve().parents[2]
 WINDOWS = os.name == "nt"
 WRITTEN = "written-%s.txt"  # in a spec's cache folder: the SHA-256 of every file its builds wrote, one to a line
 KEPT = "%s.kept-%d%s"  # the name a file takes when a build must not replace it
+NOTHING_THERE = (errno.ENOENT, errno.ENOTDIR, errno.EBADF, errno.ELOOP)
+NOTHING_THERE_WINDOWS = (21, 123, 1921)  # a drive that is not ready, a name no file can have, a link to itself
+
+
+def _mode(path: Path) -> int:
+    """The mode of what path leads to, or 0 when nothing is there. A path the system refuses to look at, such as one in
+    a locked folder, is an OSError on every Python. From 3.14 on, Path.exists, is_file and is_dir say False for it, so
+    a file that is there would count as missing."""
+    try:
+        return os.stat(path).st_mode
+    except ValueError:  # a name with a NUL in it
+        return 0
+    except OSError as exc:
+        if exc.errno in NOTHING_THERE or getattr(exc, "winerror", None) in NOTHING_THERE_WINDOWS:
+            return 0
+        raise
+
+
+def exists(path: Path) -> bool:
+    return _mode(path) != 0
+
+
+def is_file(path: Path) -> bool:
+    return stat.S_ISREG(_mode(path))
+
+
+def is_dir(path: Path) -> bool:
+    return stat.S_ISDIR(_mode(path))
 
 
 def in_skill_folder(folder: Path) -> bool:

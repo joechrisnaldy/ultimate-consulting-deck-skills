@@ -36,7 +36,7 @@ from typing import NoReturn
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from ucd.places import find_program, in_skill_folder  # noqa: E402
+from ucd.places import exists, find_program, in_skill_folder, is_dir, is_file  # noqa: E402
 
 DEFAULT_TIMEOUT = 180  # seconds for the whole run
 MAX_TIMEOUT = 86400  # a day, well inside what subprocess can wait
@@ -134,9 +134,9 @@ def _input_error(message: str) -> int:
 def _problem(args: argparse.Namespace) -> str | None:
     if not 0 < args.timeout <= MAX_TIMEOUT:  # also false for nan and inf
         return "--timeout must be a number of seconds above 0 and at most %d" % MAX_TIMEOUT
-    if not Path(args.pptx).is_file():
+    if not is_file(Path(args.pptx)):
         return "no such file: %s" % args.pptx
-    if args.out and Path(args.out).exists() and not Path(args.out).is_dir():
+    if args.out and exists(Path(args.out)) and not is_dir(Path(args.out)):
         return "--out must be a folder: %s" % args.out
     out = Path(args.out) if args.out else Path(args.pptx).parent
     if in_skill_folder(out):

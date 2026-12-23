@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping
 
+from ucd.places import is_dir, is_file
 from ucd.spec.freeze import freeze
 
 SLIDE_FILE_NUMBER = re.compile(r"^(\d+)")
@@ -185,7 +186,7 @@ def _read_folder(root: Path) -> tuple:
     deck = _object(_read_json(root / "deck.json", root), "deck.json")
     held = {}
     data_path = root / "data.json"
-    if data_path.is_file():
+    if is_file(data_path):
         for key, value in _object(_read_json(data_path, root), "data.json").items():
             if key not in DATA_KEYS:
                 raise SpecError("data.json", 0, 0, "data.json holds only %s; move %r to deck.json"
@@ -195,7 +196,7 @@ def _read_folder(root: Path) -> tuple:
             deck[key] = value
             held[key] = "data.json"
     slides_dir = root / "slides"
-    files = _slide_files(slides_dir, root) if slides_dir.is_dir() else []
+    files = _slide_files(slides_dir, root) if is_dir(slides_dir) else []
     slides = []
     where = []
     for path in files:
@@ -219,7 +220,7 @@ def _single_file_root(path: Path) -> Path:
     if path.name != "deck.json":
         raise SpecError(path.name, 0, 0, "a single-file spec must be named deck.json")
     root = path.parent
-    if (root / "slides").is_dir() or (root / "data.json").is_file():
+    if is_dir(root / "slides") or is_file(root / "data.json"):
         raise SpecError("deck.json", 0, 0, "this deck.json sits beside slides/ or data.json, so it is part of a "
                                            "spec folder; pass the folder instead")
     return root
@@ -230,9 +231,9 @@ def _read(path: Path) -> tuple:
     system refuses to examine is a SpecError naming it and the system's reason, never an OSError."""
     path = Path(path)
     try:
-        if path.is_dir():
+        if is_dir(path):
             return _read_folder(path) + (path,)
-        if path.is_file():
+        if is_file(path):
             root = _single_file_root(path)
             return _read_folder(root) + (root,)
     except OSError as exc:
