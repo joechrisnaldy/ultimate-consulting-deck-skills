@@ -1,0 +1,52 @@
+{
+  "id": "consoles",
+  "role": "content",
+  "section": "s1",
+  "status": "filled",
+  "title": "Switch 2 console sales fell {fall} in the first half, but the year before had the launch in it",
+  "highlight": "{fall}",
+  "layout": "split_60",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "column_bar",
+        "name": "Switch 2 consoles sold, April to September",
+        "unit": "M",
+        "categories": [
+          "2025",
+          "2026"
+        ],
+        "points": [
+          {
+            "data_ref": "half_25"
+          },
+          {
+            "data_ref": "half_26"
+          }
+        ],
+        "highlight": "2026"
+      },
+      "right": {
+        "kind": "icon_rows",
+        "items": [
+          {
+            "icon": "down",
+            "label": "Down {fall} on last year",
+            "text": "From {half_25} to {half_26} consoles in the same six months"
+          },
+          {
+            "icon": "calendar",
+            "label": "Last year had the launch",
+            "text": "The Switch 2 went on sale in June 2025, inside the period that 2026 is compared with"
+          },
+          {
+            "icon": "cog",
+            "label": "What it means for our output",
+            "text": "Keep 2027 at the 2026 level until holiday sales are known"
+          }
+        ]
+      }
+    }
+  },
+  "source": "Source: Nintendo, results material, November 2026, as quoted in the original deck"
+}

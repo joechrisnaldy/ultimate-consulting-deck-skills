@@ -1,0 +1,60 @@
+{
+  "id": "prices",
+  "role": "content",
+  "section": "s1",
+  "status": "filled",
+  "title": "Even at its new price of {price_new}, the Switch 2 costs less than either PS5",
+  "highlight": "{price_new}",
+  "layout": "split_60",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "column_bar",
+        "name": "U.S. list price",
+        "unit": "$",
+        "categories": [
+          "Switch 2 before",
+          "Switch 2 now",
+          "PS5 Digital Edition",
+          "PS5 with disc drive"
+        ],
+        "points": [
+          {
+            "data_ref": "price_old"
+          },
+          {
+            "data_ref": "price_new"
+          },
+          {
+            "data_ref": "ps5_dig"
+          },
+          {
+            "data_ref": "ps5_disc"
+          }
+        ],
+        "highlight": "Switch 2 now"
+      },
+      "right": {
+        "kind": "icon_rows",
+        "items": [
+          {
+            "icon": "calendar",
+            "label": "A new Switch 2 price since September 2026",
+            "text": "Up from {price_old} to {price_new}"
+          },
+          {
+            "icon": "dollar",
+            "label": "Still cheaper than either PS5",
+            "text": "The Digital Edition costs {ps5_dig}, the PS5 with a disc drive {ps5_disc}"
+          },
+          {
+            "icon": "up",
+            "label": "Another price rise is a medium risk",
+            "text": "It is one of the risks at the end of this deck"
+          }
+        ]
+      }
+    }
+  },
+  "source": "Source: Nintendo, price notice, May 2026; PlayStation Blog, March 2026, as quoted in the original deck"
+}

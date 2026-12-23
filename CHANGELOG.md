@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.3.0
+
+New:
+
+- **Restyle mode:** an existing `.pptx` rebuilt in this style. Its text, tables, charts, SmartArt and pictures are read
+  into a new spec, and a map says where each old slide went.
+- **A check that nothing is lost:** a restyled deck fails while an old slide or an old number is missing, unless the
+  spec gives a reason. The build lists each number left out, with its reason.
+- **A picture component**, for a photo, a map or a screenshot from the old deck.
+- **An example before and after:** a plain deck about the Switch 2, and the same deck restyled.
+
+Changed:
+
+- The reader of `.pptx` files now takes pictures, SmartArt and hidden slides into account.
+- Every mode now fails when a picture on a slide is missing.
+- A line comparison between two dates no longer counts as a mostly empty panel.
+
+Fixed:
+
+- One slide of the Nintendo Switch example said that new games "take years", which its sources do not show.
+
+Not tested yet:
+
+- restyle mode in a fresh session: the example was made in the session that built the mode;
+- Python versions other than 3.10, 3.13 and 3.14;
+- everything listed as not tested under 0.2.0 and 0.1.0.
+
 ## 0.2.0
 
 New:

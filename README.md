@@ -30,6 +30,13 @@ a strategy deck on the same company: how Nintendo could move its players to its 
 
 ![All the slides of the sample strategy deck on one sheet](examples/nintendo-strategy/out/contact_sheet.png)
 
+And this is an old deck before and after. [examples/nintendo-restyle](examples/nintendo-restyle/README.md) has both, and
+says what changed.
+
+| ![The old deck: plain slides with topics as titles](examples/nintendo-restyle/before.png) | ![The new deck: slides with conclusions as titles](examples/nintendo-restyle/out/contact_sheet.png) |
+|---|---|
+| Before | After |
+
 A finished run gives you:
 
 - the deck, with text and most charts you can edit in PowerPoint (retype a chart's labels after you change its data;
@@ -75,7 +82,8 @@ It reads PDF, PowerPoint (`.pptx`), text, Markdown and CSV files. It then stops 
 storyline and the delivery. For one to five slides, it stops only at the scope and the delivery.
 
 To look at a finished example first, open the decks in [examples/nintendo-switch/out](examples/nintendo-switch/out),
-[examples/nintendo-strategy/out](examples/nintendo-strategy/out) and
+[examples/nintendo-strategy/out](examples/nintendo-strategy/out),
+[examples/nintendo-restyle/out](examples/nintendo-restyle/out) and
 [examples/demo-harbour-line/out](examples/demo-harbour-line/out). Harbour Line is a made-up case that the tests use.
 
 ## Modes
@@ -89,8 +97,8 @@ To look at a finished example first, open the decks in [examples/nintendo-switch
 | deep | A hard open problem to structure and solve | Coming in a later version |
 
 Strategy mode starts from one of ten storylines, such as a business case, a market entry or a due diligence. Quick mode
-makes the slides alone, with no cover or agenda. Restyle mode keeps what the old deck says: a check compares the two, and
-each number that is not carried over is listed for you with the reason.
+makes the slides alone, with no cover or agenda. Restyle mode keeps what the old deck says: a check compares the two,
+and each number that is not carried over is listed for you with the reason.
 
 ## The look
 
@@ -131,6 +139,7 @@ Counted from the files in this repository by `tools/readme_numbers.py`.
 | Slides in the Nintendo Switch example | 17 |
 | Numbers recorded with their source or formula in that example | 140 |
 | Slides in the Nintendo strategy example | 12 |
+| Slides in the restyled example | 10 |
 | Slides in the Harbour Line demo | 19 |
 <!-- numbers:end -->
 
@@ -150,10 +159,10 @@ The scripts themselves do not use the network.
 
 ## Not tested yet
 
-Version 0.2.0 was built on a Mac with Claude Code. Case mode was also tried there in fresh sessions, just before the
-first release; strategy and quick modes were not. The skill has not been checked in any other agent, on any computer
-other than a Mac, in Keynote, with the workbook in Excel, or with Chinese, Japanese or Korean text in PowerPoint. If you
-try one of these, please
+Version 0.3.0 was built on a Mac with Claude Code. Case mode was also tried there in fresh sessions, just before the
+first release; strategy, quick and restyle modes were not. The skill has not been checked in any other agent, on any
+computer other than a Mac, in Keynote, with the workbook in Excel, or with Chinese, Japanese or Korean text in
+PowerPoint. If you try one of these, please
 [open an issue](https://github.com/joechrisnaldy/ultimate-consulting-deck-skills/issues) and say how it went.
 
 ## Credits

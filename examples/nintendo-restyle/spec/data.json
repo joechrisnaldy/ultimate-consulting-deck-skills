@@ -1,0 +1,314 @@
+{
+  "data_points": [
+    {
+      "id": "fall",
+      "label": "Fall in Switch 2 consoles sold, first half on first half",
+      "value": 37.4,
+      "unit": "%",
+      "source_id": "src-old",
+      "excerpt": "Switch 2 console sales fell 37.4% in the first half",
+      "locator": "slide 3, Content Placeholder 2",
+      "period": "April to September 2026"
+    },
+    {
+      "id": "forecast",
+      "label": "Switch 2 console forecast, year to March 2027",
+      "value": 16.5,
+      "unit": "M",
+      "decimals": 2,
+      "source_id": "src-old",
+      "excerpt": "Nintendo expects 16.50 million Switch 2 consoles this fiscal year",
+      "locator": "slide 3, Content Placeholder 2",
+      "period": "Year to March 2027"
+    },
+    {
+      "id": "half_25",
+      "label": "Switch 2 consoles sold, April to September 2025",
+      "value": 10.36,
+      "unit": "M",
+      "decimals": 2,
+      "source_id": "src-old",
+      "excerpt": "Switch 2 consoles (million): Apr-Sep 2025 = 10.36; Apr-Sep 2026 = 6.49",
+      "locator": "slide 4, Chart 2",
+      "period": "April to September 2025"
+    },
+    {
+      "id": "half_26",
+      "label": "Switch 2 consoles sold, April to September 2026",
+      "value": 6.49,
+      "unit": "M",
+      "decimals": 2,
+      "source_id": "src-old",
+      "excerpt": "Switch 2 consoles (million): Apr-Sep 2025 = 10.36; Apr-Sep 2026 = 6.49",
+      "locator": "slide 4, Chart 2",
+      "period": "April to September 2026"
+    },
+    {
+      "id": "price_old",
+      "label": "Switch 2 U.S. list price before September 2026",
+      "value": 449.99,
+      "unit": "$",
+      "decimals": 2,
+      "source_id": "src-old",
+      "excerpt": "Switch 2 $449.99 $499.99",
+      "locator": "slide 5, Table 2",
+      "period": "Until August 2026"
+    },
+    {
+      "id": "price_new",
+      "label": "Switch 2 U.S. list price from September 2026",
+      "value": 499.99,
+      "unit": "$",
+      "decimals": 2,
+      "source_id": "src-old",
+      "excerpt": "Switch 2 $449.99 $499.99",
+      "locator": "slide 5, Table 2",
+      "period": "From September 2026"
+    },
+    {
+      "id": "ps5_dig",
+      "label": "PS5 Digital Edition, U.S. list price",
+      "value": 599.99,
+      "unit": "$",
+      "decimals": 2,
+      "source_id": "src-old",
+      "excerpt": "PS5 Digital Edition $599.99",
+      "locator": "slide 5, Table 2"
+    },
+    {
+      "id": "ps5_disc",
+      "label": "PS5 with disc drive, U.S. list price",
+      "value": 649.99,
+      "unit": "$",
+      "decimals": 2,
+      "source_id": "src-old",
+      "excerpt": "PS5 with disc drive $649.99",
+      "locator": "slide 5, Table 2"
+    },
+    {
+      "id": "games_25",
+      "label": "Switch 2 games sold, April to September 2025",
+      "value": 20.62,
+      "unit": "M",
+      "decimals": 2,
+      "source_id": "src-old",
+      "excerpt": "Switch 2 20.62 24.49 +18.8%",
+      "locator": "slide 6, Table 2",
+      "period": "April to September 2025"
+    },
+    {
+      "id": "games_26",
+      "label": "Switch 2 games sold, April to September 2026",
+      "value": 24.49,
+      "unit": "M",
+      "decimals": 2,
+      "source_id": "src-old",
+      "excerpt": "Switch 2 20.62 24.49 +18.8%",
+      "locator": "slide 6, Table 2",
+      "period": "April to September 2026"
+    },
+    {
+      "id": "games_up",
+      "label": "Rise in Switch 2 games sold",
+      "value": 18.8,
+      "unit": "%",
+      "source_id": "src-old",
+      "excerpt": "Switch 2 20.62 24.49 +18.8%",
+      "locator": "slide 6, Table 2",
+      "period": "April to September 2026"
+    },
+    {
+      "id": "old_games_25",
+      "label": "Switch games sold, April to September 2025",
+      "value": 61.56,
+      "unit": "M",
+      "decimals": 2,
+      "source_id": "src-old",
+      "excerpt": "Switch 61.56 65.73 +6.8%",
+      "locator": "slide 6, Table 2",
+      "period": "April to September 2025"
+    },
+    {
+      "id": "old_games_26",
+      "label": "Switch games sold, April to September 2026",
+      "value": 65.73,
+      "unit": "M",
+      "decimals": 2,
+      "source_id": "src-old",
+      "excerpt": "Switch 61.56 65.73 +6.8%",
+      "locator": "slide 6, Table 2",
+      "period": "April to September 2026"
+    },
+    {
+      "id": "old_games_up",
+      "label": "Rise in Switch games sold",
+      "value": 6.8,
+      "unit": "%",
+      "source_id": "src-old",
+      "excerpt": "Switch 61.56 65.73 +6.8%",
+      "locator": "slide 6, Table 2",
+      "period": "April to September 2026"
+    },
+    {
+      "id": "bundled_25",
+      "label": "Switch 2 games sold in console bundles, April to September 2025",
+      "value": 8.1,
+      "unit": "M",
+      "decimals": 2,
+      "source_id": "src-old",
+      "excerpt": "Switch 2 games include 8.10 million sold in console bundles in 2025, and only 1.05 million in 2026",
+      "locator": "slide 6, TextBox 3",
+      "period": "April to September 2025"
+    },
+    {
+      "id": "bundled_26",
+      "label": "Switch 2 games sold in console bundles, April to September 2026",
+      "value": 1.05,
+      "unit": "M",
+      "decimals": 2,
+      "source_id": "src-old",
+      "excerpt": "Switch 2 games include 8.10 million sold in console bundles in 2025, and only 1.05 million in 2026",
+      "locator": "slide 6, TextBox 3",
+      "period": "April to September 2026"
+    },
+    {
+      "id": "digital_now",
+      "label": "Digital share of game sales in value, April to September 2026",
+      "value": 60.7,
+      "unit": "%",
+      "source_id": "src-old",
+      "excerpt": "Digital was 60.7% of game sales in value, up from 54.5%",
+      "locator": "slide 7, TextBox 3",
+      "period": "April to September 2026"
+    },
+    {
+      "id": "digital_then",
+      "label": "Digital share of game sales in value, a year earlier",
+      "value": 54.5,
+      "unit": "%",
+      "source_id": "src-old",
+      "excerpt": "Digital was 60.7% of game sales in value, up from 54.5%",
+      "locator": "slide 7, TextBox 3",
+      "period": "April to September 2025"
+    },
+    {
+      "id": "second_25",
+      "label": "Switch 2 consoles sold, October 2025 to March 2026",
+      "value": 9.5,
+      "unit": "M",
+      "decimals": 2,
+      "source_id": "src-old",
+      "excerpt": "Second half 9.50 10.01",
+      "locator": "slide 8, Table 2",
+      "period": "October 2025 to March 2026"
+    },
+    {
+      "id": "second_26",
+      "label": "Switch 2 consoles the forecast needs, October 2026 to March 2027",
+      "value": 10.01,
+      "unit": "M",
+      "decimals": 2,
+      "source_id": "src-old",
+      "excerpt": "Second half 9.50 10.01",
+      "locator": "slide 8, Table 2",
+      "period": "October 2026 to March 2027"
+    },
+    {
+      "id": "year_26",
+      "label": "Switch 2 consoles sold, year to March 2026",
+      "value": 19.86,
+      "unit": "M",
+      "decimals": 2,
+      "source_id": "src-old",
+      "excerpt": "Full year 19.86 16.50",
+      "locator": "slide 8, Table 2",
+      "period": "Year to March 2026"
+    },
+    {
+      "id": "holiday_25",
+      "label": "Switch 2 consoles sold, October to December 2025",
+      "value": 7.01,
+      "unit": "M",
+      "decimals": 2,
+      "source_id": "src-old",
+      "excerpt": "Holiday sales disappoint (high): October to December 2025 brought 7.01 million Switch 2 consoles",
+      "locator": "slide 9, Content Placeholder 2",
+      "period": "October to December 2025"
+    },
+    {
+      "id": "parts",
+      "label": "Cost of component prices and tariffs in the forecast",
+      "value": 100.0,
+      "unit": "¥B",
+      "source_id": "src-old",
+      "excerpt": "Another price rise (medium): Nintendo's forecast already carries about 100 billion yen for component prices and tariffs",
+      "locator": "slide 9, Content Placeholder 2",
+      "period": "Year to March 2027"
+    },
+    {
+      "id": "boxed_25",
+      "label": "Game sales that were not digital, April to September 2025",
+      "value": 129.82110091743118,
+      "unit": "¥B",
+      "decimals": 0,
+      "source_id": "src-calc",
+      "calc": "online_25 / (digital_then / 100) - online_25",
+      "derived_from": [
+        "online_25",
+        "digital_then"
+      ],
+      "period": "April to September 2025"
+    },
+    {
+      "id": "boxed_26",
+      "label": "Game sales that were not digital, April to September 2026",
+      "value": 161.6026359143328,
+      "unit": "¥B",
+      "decimals": 0,
+      "source_id": "src-calc",
+      "calc": "online_26 / (digital_now / 100) - online_26",
+      "derived_from": [
+        "online_26",
+        "digital_now"
+      ],
+      "period": "April to September 2026"
+    },
+    {
+      "id": "online_25",
+      "label": "Digital sales, April to September 2025",
+      "value": 155.5,
+      "unit": "¥B",
+      "decimals": 1,
+      "source_id": "src-old",
+      "excerpt": "155.5",
+      "excerpt_from": "image",
+      "locator": "slide 7, picture of a chart",
+      "period": "April to September 2025"
+    },
+    {
+      "id": "online_26",
+      "label": "Digital sales, April to September 2026",
+      "value": 249.6,
+      "unit": "¥B",
+      "decimals": 1,
+      "source_id": "src-old",
+      "excerpt": "249.6",
+      "excerpt_from": "image",
+      "locator": "slide 7, picture of a chart",
+      "period": "April to September 2026"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-old",
+      "kind": "user_provided",
+      "name": "Original deck",
+      "input_id": "in-1"
+    },
+    {
+      "id": "src-calc",
+      "name": "Team analysis",
+      "kind": "derived"
+    }
+  ]
+}

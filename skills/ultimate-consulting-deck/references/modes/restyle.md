@@ -101,7 +101,8 @@ new slides are filled. Neither rule reads words, so a lost condition or claim is
   keep the picture. Its numbers are then checked by no one, so the delivery note must say so.
 - **The order of things.** Whatever the old deck ranks first stays first, in lists, options, risks and the executive
   summary.
-- **Speaker notes** are read, but this version writes none into the new deck. Tell the user if the old deck had them.
+- **Speaker notes** are read, but this version writes none into the new deck. When a note holds a condition on the
+  answer, such as an order that is already placed, put it on the slide or in a footnote. Tell the user about the rest.
 
 Rename the sections and move slides between them so that each covers one topic; the scaffold only counted slides. Set
 `meta.dividers` to `true` when the old deck had dividers or the new one passes 15 content slides.

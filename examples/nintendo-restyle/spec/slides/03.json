@@ -1,0 +1,64 @@
+{
+  "id": "games",
+  "role": "content",
+  "section": "s2",
+  "status": "filled",
+  "title": "Switch 2 game sales rose {games_up}, although far fewer games came in a console bundle",
+  "highlight": "{games_up}",
+  "layout": "split_60",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "slope",
+        "name": "Games sold, April to September",
+        "unit": "M",
+        "periods": [
+          "2025",
+          "2026"
+        ],
+        "lines": [
+          {
+            "label": "Switch 2",
+            "from": {
+              "data_ref": "games_25"
+            },
+            "to": {
+              "data_ref": "games_26"
+            }
+          },
+          {
+            "label": "Switch",
+            "from": {
+              "data_ref": "old_games_25"
+            },
+            "to": {
+              "data_ref": "old_games_26"
+            }
+          }
+        ],
+        "highlight": "Switch 2"
+      },
+      "right": {
+        "kind": "icon_rows",
+        "items": [
+          {
+            "icon": "chart",
+            "label": "Switch 2 games: up {games_up}",
+            "text": "Games for the older Switch rose {old_games_up}"
+          },
+          {
+            "icon": "cog",
+            "label": "Far fewer came in a console bundle",
+            "text": "Switch 2 games sold in bundles fell from {bundled_25} in 2025 to {bundled_26} in 2026, and both are part of the totals"
+          },
+          {
+            "icon": "users",
+            "label": "Owners seem to keep playing",
+            "text": "Their game sales rose while console sales fell"
+          }
+        ]
+      }
+    }
+  },
+  "source": "Source: Nintendo, results material, November 2025 and 2026, as quoted in the original deck"
+}

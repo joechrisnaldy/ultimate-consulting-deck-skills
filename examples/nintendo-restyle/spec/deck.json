@@ -1,0 +1,197 @@
+{
+  "spec_version": "1.0",
+  "meta": {
+    "mode": "restyle",
+    "title": "Switch 2 accessories: production plan 2027",
+    "theme": "jc",
+    "dividers": false,
+    "kicker": "Planning team, December 2026. Sample deck, made-up company",
+    "footer": "Sample deck, made-up company",
+    "names": [
+      "Switch 2",
+      "PS5"
+    ]
+  },
+  "inputs": [
+    {
+      "id": "in-1",
+      "file": "before.pptx",
+      "kind": "pptx",
+      "text_path": "inputs/in-1.txt"
+    }
+  ],
+  "storyline": {
+    "answer": "keep 2027 output at the 2026 level until holiday sales are known",
+    "exec_rows": [
+      {
+        "label": "Console demand",
+        "text": "Switch 2 console sales fell {fall} in the first half, against a launch period. The new U.S. list price of {price_new} is still below either PS5",
+        "section": "s1"
+      },
+      {
+        "label": "Games",
+        "text": "Switch 2 game sales rose {games_up}, so owners seem to keep playing. Digital rose from {digital_then} to {digital_now} of game sales in value, which may mean fewer shop visits",
+        "section": "s2"
+      },
+      {
+        "label": "Outlook",
+        "text": "Nintendo expects {forecast} Switch 2 consoles this fiscal year, which only works if the second half beats last year",
+        "section": "s3"
+      },
+      {
+        "label": "Bottom line",
+        "text": "Keep 2027 output at the 2026 level until holiday sales are known, and decide in March 2027"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "title": "What console demand looks like"
+    },
+    {
+      "id": "s2",
+      "title": "How owners buy their games"
+    },
+    {
+      "id": "s3",
+      "title": "What comes next"
+    }
+  ],
+  "registers": {
+    "options": [],
+    "risks": [],
+    "levers": []
+  },
+  "qa": {
+    "judged": {
+      "B-01": {
+        "verdict": "pass",
+        "note": "Closest: page 6; the title gives the rise and the smaller bundles, and the size of the fall in bundles, 8.10M to 1.05M, is in the body"
+      },
+      "B-02": {
+        "verdict": "pass",
+        "note": "Closest: page 8, with a table and three figures; the table gives both years, and the first two figures repeat the row that the title is about, and the third says how much of it was the holidays. Every row of a panel opens with its point in bold, or on page 9 with its month"
+      },
+      "B-03": {
+        "verdict": "pass",
+        "note": "Closest: page 9, risks beside next steps; the high risk is holiday sales, and the first two steps check them"
+      },
+      "B-07": {
+        "verdict": "pass",
+        "note": "Closest: page 8; without 16.50M the title still says that the forecast needs a better second half. Page 4 still says that the fall is measured against a launch"
+      },
+      "B-11": {
+        "verdict": "pass",
+        "note": "Closest: page 9, 'We sell mostly in shops', which needs the cell to its left, 'Shoppers move online'; the row is read from left to right"
+      },
+      "G-01": {
+        "verdict": "pass",
+        "note": "Read in order: consoles fell, the price is still the lowest of the three, games rose, the digital share grew, the forecast needs a better second half, so holiday sales decide. Closest to a jump: page 7 to page 8, bridged by the new section 'What comes next'"
+      },
+      "G-02": {
+        "verdict": "pass",
+        "note": "Page 5 'less than either PS5' is $499.99 against $599.99 and $649.99. Page 8 'beats last year' is 10.01M against 9.50M, and 6.49M plus 10.01M is 16.50M. 10.36M and 6.49M are the same on pages 4 and 8, 7.01M on pages 8 and 9"
+      },
+      "G-03": {
+        "verdict": "pass",
+        "note": "Strongest objection: boxed sales did not fall, so shop visits need not either. The footnote on page 7 gives the figures, and the title there keeps 'may'. Closest overlap: 'Fewer boxed games' and 'Shoppers moving online' on page 7; the first is about games, the second about our own buyers"
+      },
+      "G-04": {
+        "verdict": "pass",
+        "note": "Page 2 gives the condition 'until holiday sales are known' and the month of the decision, as page 9 does. The orders already placed are in the footnote on page 9"
+      },
+      "G-05": {
+        "verdict": "pass",
+        "note": "Page 4 compares two half-years, page 5 four prices, page 6 two product lines at two moments, page 7 two half-years. Closest: page 6, where the lines rise little; the message is the direction, and 18.8% is beside it"
+      },
+      "TITLES-ONLY": {
+        "verdict": "pass",
+        "note": "The six titles give the fall and its reason, the price, games, the move to digital, the forecast and what decides. The answer itself, 'keep 2027 output at the 2026 level', is the title of page 2"
+      },
+      "V-02-JUDGED": {
+        "verdict": "pass",
+        "note": "37.4% (pages 2, 4) is first half on first half. 60.7% (pages 2, 7) is a share 'in value', as the old slide says. 8.10M and 1.05M (page 6) are part of 20.62M and 24.49M, as page 6 says. 10.01M (page 8) is what the forecast leaves, no sale. 155.5 and 249.6 (page 7) were read from the old picture; the boxed sales in the footnote are the rest of the same total, in value"
+      }
+    },
+    "checkpoints": {
+      "cp1": {
+        "default_id": "cp1-old-deck, cp1-audience, cp1-length, cp1-theme"
+      },
+      "cp2": {
+        "default_id": "cp2-storyline"
+      },
+      "cp3": {
+        "default_id": "cp3-delivery"
+      }
+    }
+  },
+  "restyle": {
+    "input_id": "in-1",
+    "old_slides": 11,
+    "slides": [
+      {
+        "from": 1,
+        "to": [],
+        "why": "the old cover; the new deck draws its own"
+      },
+      {
+        "from": 2,
+        "to": [],
+        "why": "the old agenda; the new deck draws its own"
+      },
+      {
+        "from": 3,
+        "to": [],
+        "why": "the old summary; its points are the rows of the new executive summary"
+      },
+      {
+        "from": 4,
+        "to": [
+          "consoles"
+        ]
+      },
+      {
+        "from": 5,
+        "to": [
+          "prices"
+        ]
+      },
+      {
+        "from": 6,
+        "to": [
+          "games"
+        ]
+      },
+      {
+        "from": 7,
+        "to": [
+          "digital"
+        ]
+      },
+      {
+        "from": 8,
+        "to": [
+          "forecast"
+        ]
+      },
+      {
+        "from": 9,
+        "to": [
+          "decide"
+        ]
+      },
+      {
+        "from": 10,
+        "to": [
+          "decide"
+        ]
+      },
+      {
+        "from": 11,
+        "to": [],
+        "why": "the old closing slide; the new deck draws its own"
+      }
+    ]
+  }
+}

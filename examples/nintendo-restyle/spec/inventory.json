@@ -1,0 +1,18 @@
+{
+  "inputs": [
+    {
+      "id": "in-1",
+      "file": "examples/nintendo-restyle/before.pptx",
+      "kind": "pptx",
+      "pages": 11,
+      "text_path": "inputs/in-1.txt",
+      "images": [
+        "media/in-1-s07-1.png"
+      ],
+      "tool": "python-pptx 1.0.2",
+      "warnings": [
+        "slide 7 holds a picture, saved in media/ (s07-1.png); look at each, since no script reads what a picture shows"
+      ]
+    }
+  ]
+}

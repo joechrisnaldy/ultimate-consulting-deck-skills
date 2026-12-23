@@ -1,0 +1,109 @@
+{
+  "id": "forecast",
+  "role": "content",
+  "section": "s3",
+  "status": "filled",
+  "title": "Nintendo's forecast of {forecast} Switch 2 consoles only works if the second half beats last year",
+  "highlight": "second half",
+  "layout": "split_60",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "table",
+        "columns": [
+          "Switch 2 consoles",
+          "Year to March 2026",
+          "Year to March 2027, forecast"
+        ],
+        "aligns": [
+          "l",
+          "r",
+          "r"
+        ],
+        "rows": [
+          [
+            {
+              "kind": "bold",
+              "text": "First half, April to September"
+            },
+            {
+              "kind": "txt",
+              "point": {
+                "data_ref": "half_25"
+              }
+            },
+            {
+              "kind": "txt",
+              "point": {
+                "data_ref": "half_26"
+              }
+            }
+          ],
+          [
+            {
+              "kind": "bold",
+              "text": "Second half, October to March"
+            },
+            {
+              "kind": "txt",
+              "point": {
+                "data_ref": "second_25"
+              }
+            },
+            {
+              "kind": "txt",
+              "point": {
+                "data_ref": "second_26"
+              }
+            }
+          ],
+          [
+            {
+              "kind": "bold",
+              "text": "Full year"
+            },
+            {
+              "kind": "txt",
+              "point": {
+                "data_ref": "year_26"
+              }
+            },
+            {
+              "kind": "txt",
+              "point": {
+                "data_ref": "forecast"
+              }
+            }
+          ]
+        ]
+      },
+      "right": {
+        "kind": "stat_rows",
+        "items": [
+          {
+            "point": {
+              "data_ref": "second_26"
+            },
+            "label": "Needed in the second half",
+            "text": "What is left of the forecast after the first half"
+          },
+          {
+            "point": {
+              "data_ref": "second_25"
+            },
+            "label": "Sold in the last second half",
+            "text": "October 2025 to March 2026"
+          },
+          {
+            "point": {
+              "data_ref": "holiday_25"
+            },
+            "label": "Of these, in the holidays",
+            "text": "October to December 2025. This year we wait for the same quarter"
+          }
+        ]
+      }
+    }
+  },
+  "source": "Source: Nintendo, results material, November 2026; own calculation, as quoted in the original deck"
+}

@@ -1,0 +1,94 @@
+{
+  "id": "decide",
+  "role": "content",
+  "section": "s3",
+  "status": "filled",
+  "title": "Weak holiday sales are the one high risk, so we check them before we decide in March",
+  "highlight": "Weak holiday sales",
+  "layout": "split_60",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "table",
+        "columns": [
+          "Risk",
+          "Rating",
+          "What we know"
+        ],
+        "aligns": [
+          "l",
+          "c",
+          "l"
+        ],
+        "rows": [
+          [
+            {
+              "kind": "bold",
+              "text": "Weak holiday sales"
+            },
+            {
+              "kind": "pill",
+              "text": "High"
+            },
+            {
+              "kind": "txt",
+              "text": "October to December 2025 brought {holiday_25} Switch 2 consoles"
+            }
+          ],
+          [
+            {
+              "kind": "bold",
+              "text": "Another price rise"
+            },
+            {
+              "kind": "pill",
+              "text": "Medium"
+            },
+            {
+              "kind": "txt",
+              "text": "Nintendo's forecast already carries about {parts} for component prices and tariffs"
+            }
+          ],
+          [
+            {
+              "kind": "bold",
+              "text": "Shoppers move online"
+            },
+            {
+              "kind": "pill",
+              "text": "Medium"
+            },
+            {
+              "kind": "txt",
+              "text": "We sell mostly in shops"
+            }
+          ]
+        ]
+      },
+      "right": {
+        "kind": "icon_rows",
+        "items": [
+          {
+            "icon": "calendar",
+            "label": "January 2027",
+            "text": "Count holiday sales in our own shops"
+          },
+          {
+            "icon": "chart",
+            "label": "February 2027",
+            "text": "Compare with Nintendo's third-quarter results"
+          },
+          {
+            "icon": "gavel",
+            "label": "March 2027",
+            "text": "Decide on 2027 output"
+          }
+        ]
+      }
+    }
+  },
+  "source": "Source: Nintendo, results material, November 2026; planning team, as quoted in the original deck",
+  "footnotes": [
+    "Ratings are those of the original deck. Output for January to March 2027 is already ordered."
+  ]
+}

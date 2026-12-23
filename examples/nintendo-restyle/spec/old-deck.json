@@ -1,0 +1,406 @@
+{
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Switch 2 accessories: production plan 2027",
+      "pictures": [],
+      "numbers": [
+        {
+          "id": "s01_1",
+          "label": "",
+          "value": 2.0,
+          "unit": "",
+          "source_id": "src-old",
+          "excerpt": "Switch 2 accessories: production plan 2027",
+          "locator": "slide 1, Title 1"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "title": "Agenda",
+      "pictures": [],
+      "numbers": []
+    },
+    {
+      "slide": 3,
+      "title": "Summary",
+      "pictures": [],
+      "numbers": [
+        {
+          "id": "s03_1",
+          "label": "",
+          "value": 2.0,
+          "unit": "",
+          "source_id": "src-old",
+          "excerpt": "Switch 2 console sales fell 37.4% in the first half",
+          "locator": "slide 3, Content Placeholder 2"
+        },
+        {
+          "id": "s03_2",
+          "label": "",
+          "value": 37.4,
+          "unit": "%",
+          "source_id": "src-old",
+          "excerpt": "Switch 2 console sales fell 37.4% in the first half",
+          "locator": "slide 3, Content Placeholder 2"
+        },
+        {
+          "id": "s03_3",
+          "label": "",
+          "value": 16.5,
+          "unit": "M",
+          "decimals": 2,
+          "source_id": "src-old",
+          "excerpt": "Nintendo expects 16.50 million Switch 2 consoles this fiscal year",
+          "locator": "slide 3, Content Placeholder 2"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "title": "Console sales",
+      "pictures": [],
+      "numbers": [
+        {
+          "id": "s04_1",
+          "label": "",
+          "value": 2.0,
+          "unit": "",
+          "source_id": "src-old",
+          "excerpt": "Switch 2 consoles (million): Apr-Sep 2025 = 10.36; Apr-Sep 2026 = 6.49",
+          "locator": "slide 4, Chart 2"
+        },
+        {
+          "id": "s04_2",
+          "label": "",
+          "value": 10.36,
+          "unit": "",
+          "decimals": 2,
+          "source_id": "src-old",
+          "excerpt": "Switch 2 consoles (million): Apr-Sep 2025 = 10.36; Apr-Sep 2026 = 6.49",
+          "locator": "slide 4, Chart 2"
+        },
+        {
+          "id": "s04_3",
+          "label": "",
+          "value": 6.49,
+          "unit": "",
+          "decimals": 2,
+          "source_id": "src-old",
+          "excerpt": "Switch 2 consoles (million): Apr-Sep 2025 = 10.36; Apr-Sep 2026 = 6.49",
+          "locator": "slide 4, Chart 2"
+        },
+        {
+          "id": "s04_4",
+          "label": "",
+          "value": 37.4,
+          "unit": "%",
+          "source_id": "src-old",
+          "excerpt": "Down 37.4% on last year, which had the launch in June 2025",
+          "locator": "slide 4, TextBox 3"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "title": "Prices",
+      "pictures": [],
+      "numbers": [
+        {
+          "id": "s05_1",
+          "label": "",
+          "value": 2.0,
+          "unit": "",
+          "source_id": "src-old",
+          "excerpt": "Switch 2 $449.99 $499.99",
+          "locator": "slide 5, Table 2"
+        },
+        {
+          "id": "s05_2",
+          "label": "",
+          "value": 449.99,
+          "unit": "$",
+          "decimals": 2,
+          "source_id": "src-old",
+          "excerpt": "Switch 2 $449.99 $499.99",
+          "locator": "slide 5, Table 2"
+        },
+        {
+          "id": "s05_3",
+          "label": "",
+          "value": 499.99,
+          "unit": "$",
+          "decimals": 2,
+          "source_id": "src-old",
+          "excerpt": "Switch 2 $449.99 $499.99",
+          "locator": "slide 5, Table 2"
+        },
+        {
+          "id": "s05_4",
+          "label": "",
+          "value": 599.99,
+          "unit": "$",
+          "decimals": 2,
+          "source_id": "src-old",
+          "excerpt": "PS5 Digital Edition $599.99",
+          "locator": "slide 5, Table 2"
+        },
+        {
+          "id": "s05_5",
+          "label": "",
+          "value": 649.99,
+          "unit": "$",
+          "decimals": 2,
+          "source_id": "src-old",
+          "excerpt": "PS5 with disc drive $649.99",
+          "locator": "slide 5, Table 2"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "title": "Game sales",
+      "pictures": [],
+      "numbers": [
+        {
+          "id": "s06_1",
+          "label": "",
+          "value": 2.0,
+          "unit": "",
+          "source_id": "src-old",
+          "excerpt": "Switch 2 20.62 24.49 +18.8%",
+          "locator": "slide 6, Table 2"
+        },
+        {
+          "id": "s06_2",
+          "label": "",
+          "value": 20.62,
+          "unit": "",
+          "decimals": 2,
+          "source_id": "src-old",
+          "excerpt": "Switch 2 20.62 24.49 +18.8%",
+          "locator": "slide 6, Table 2"
+        },
+        {
+          "id": "s06_3",
+          "label": "",
+          "value": 24.49,
+          "unit": "",
+          "decimals": 2,
+          "source_id": "src-old",
+          "excerpt": "Switch 2 20.62 24.49 +18.8%",
+          "locator": "slide 6, Table 2"
+        },
+        {
+          "id": "s06_4",
+          "label": "",
+          "value": 18.8,
+          "unit": "%",
+          "source_id": "src-old",
+          "excerpt": "Switch 2 20.62 24.49 +18.8%",
+          "locator": "slide 6, Table 2"
+        },
+        {
+          "id": "s06_5",
+          "label": "",
+          "value": 61.56,
+          "unit": "",
+          "decimals": 2,
+          "source_id": "src-old",
+          "excerpt": "Switch 61.56 65.73 +6.8%",
+          "locator": "slide 6, Table 2"
+        },
+        {
+          "id": "s06_6",
+          "label": "",
+          "value": 65.73,
+          "unit": "",
+          "decimals": 2,
+          "source_id": "src-old",
+          "excerpt": "Switch 61.56 65.73 +6.8%",
+          "locator": "slide 6, Table 2"
+        },
+        {
+          "id": "s06_7",
+          "label": "",
+          "value": 6.8,
+          "unit": "%",
+          "source_id": "src-old",
+          "excerpt": "Switch 61.56 65.73 +6.8%",
+          "locator": "slide 6, Table 2"
+        },
+        {
+          "id": "s06_8",
+          "label": "",
+          "value": 8.1,
+          "unit": "M",
+          "decimals": 2,
+          "source_id": "src-old",
+          "excerpt": "Switch 2 games include 8.10 million sold in console bundles in 2025, and only 1.05 million in 2026",
+          "locator": "slide 6, TextBox 3"
+        },
+        {
+          "id": "s06_9",
+          "label": "",
+          "value": 1.05,
+          "unit": "M",
+          "decimals": 2,
+          "source_id": "src-old",
+          "excerpt": "Switch 2 games include 8.10 million sold in console bundles in 2025, and only 1.05 million in 2026",
+          "locator": "slide 6, TextBox 3"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "title": "Digital sales",
+      "pictures": [
+        "media/in-1-s07-1.png"
+      ],
+      "numbers": [
+        {
+          "id": "s07_1",
+          "label": "",
+          "value": 60.7,
+          "unit": "%",
+          "source_id": "src-old",
+          "excerpt": "Digital was 60.7% of game sales in value, up from 54.5%",
+          "locator": "slide 7, TextBox 3"
+        },
+        {
+          "id": "s07_2",
+          "label": "",
+          "value": 54.5,
+          "unit": "%",
+          "source_id": "src-old",
+          "excerpt": "Digital was 60.7% of game sales in value, up from 54.5%",
+          "locator": "slide 7, TextBox 3"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "title": "Forecast",
+      "pictures": [],
+      "numbers": [
+        {
+          "id": "s08_1",
+          "label": "",
+          "value": 2.0,
+          "unit": "",
+          "source_id": "src-old",
+          "excerpt": "Switch 2 consoles (million) Year to March 2026 Year to March 2027 (forecast)",
+          "locator": "slide 8, Table 2"
+        },
+        {
+          "id": "s08_2",
+          "label": "",
+          "value": 10.36,
+          "unit": "",
+          "decimals": 2,
+          "source_id": "src-old",
+          "excerpt": "First half 10.36 6.49",
+          "locator": "slide 8, Table 2"
+        },
+        {
+          "id": "s08_3",
+          "label": "",
+          "value": 6.49,
+          "unit": "",
+          "decimals": 2,
+          "source_id": "src-old",
+          "excerpt": "First half 10.36 6.49",
+          "locator": "slide 8, Table 2"
+        },
+        {
+          "id": "s08_4",
+          "label": "",
+          "value": 9.5,
+          "unit": "",
+          "decimals": 2,
+          "source_id": "src-old",
+          "excerpt": "Second half 9.50 10.01",
+          "locator": "slide 8, Table 2"
+        },
+        {
+          "id": "s08_5",
+          "label": "",
+          "value": 10.01,
+          "unit": "",
+          "decimals": 2,
+          "source_id": "src-old",
+          "excerpt": "Second half 9.50 10.01",
+          "locator": "slide 8, Table 2"
+        },
+        {
+          "id": "s08_6",
+          "label": "",
+          "value": 19.86,
+          "unit": "",
+          "decimals": 2,
+          "source_id": "src-old",
+          "excerpt": "Full year 19.86 16.50",
+          "locator": "slide 8, Table 2"
+        },
+        {
+          "id": "s08_7",
+          "label": "",
+          "value": 16.5,
+          "unit": "",
+          "decimals": 2,
+          "source_id": "src-old",
+          "excerpt": "Full year 19.86 16.50",
+          "locator": "slide 8, Table 2"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "title": "Risks",
+      "pictures": [],
+      "numbers": [
+        {
+          "id": "s09_1",
+          "label": "",
+          "value": 7.01,
+          "unit": "M",
+          "decimals": 2,
+          "source_id": "src-old",
+          "excerpt": "Holiday sales disappoint (high): October to December 2025 brought 7.01 million Switch 2 consoles",
+          "locator": "slide 9, Content Placeholder 2"
+        },
+        {
+          "id": "s09_2",
+          "label": "",
+          "value": 2.0,
+          "unit": "",
+          "source_id": "src-old",
+          "excerpt": "Holiday sales disappoint (high): October to December 2025 brought 7.01 million Switch 2 consoles",
+          "locator": "slide 9, Content Placeholder 2"
+        },
+        {
+          "id": "s09_3",
+          "label": "",
+          "value": 100.0,
+          "unit": "B",
+          "source_id": "src-old",
+          "excerpt": "Another price rise (medium): Nintendo's forecast already carries about 100 billion yen for component prices and tariffs",
+          "locator": "slide 9, Content Placeholder 2"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "title": "Next steps",
+      "pictures": [],
+      "numbers": []
+    },
+    {
+      "slide": 11,
+      "title": "Thank you",
+      "pictures": [],
+      "numbers": []
+    }
+  ]
+}

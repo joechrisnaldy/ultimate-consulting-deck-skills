@@ -46,6 +46,7 @@ def numbers() -> dict[str, int]:
         "Numbers recorded with their source or formula in that example": _data_points(shown / "spec"),
         "Slides in the Nintendo strategy example": _slides(
             EXAMPLES / "nintendo-strategy" / "out" / "nintendo-strategy.pptx"),
+        "Slides in the restyled example": _slides(EXAMPLES / "nintendo-restyle" / "out" / "nintendo-restyle.pptx"),
         "Slides in the Harbour Line demo": _slides(demo / "out" / "harbour-line.pptx"),
     }
 

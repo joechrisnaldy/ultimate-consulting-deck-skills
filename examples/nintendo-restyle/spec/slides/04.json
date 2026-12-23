@@ -1,0 +1,55 @@
+{
+  "id": "digital",
+  "role": "content",
+  "section": "s2",
+  "status": "filled",
+  "title": "Digital rose to {digital_now} of game sales in value, which may mean fewer visits to the shops we sell in",
+  "highlight": "{digital_now}",
+  "layout": "split_60",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "column_bar",
+        "name": "Digital sales, April to September",
+        "unit": "¥B",
+        "categories": [
+          "2025",
+          "2026"
+        ],
+        "points": [
+          {
+            "data_ref": "online_25"
+          },
+          {
+            "data_ref": "online_26"
+          }
+        ],
+        "highlight": "2026"
+      },
+      "right": {
+        "kind": "icon_rows",
+        "items": [
+          {
+            "icon": "chart",
+            "label": "{digital_now} of game sales in value",
+            "text": "Up from {digital_then} a year earlier"
+          },
+          {
+            "icon": "building",
+            "label": "Fewer boxed games may mean fewer shop visits",
+            "text": "Shops are where most of our accessories are sold"
+          },
+          {
+            "icon": "globe",
+            "label": "Shoppers moving online is a medium risk",
+            "text": "It touches us because we sell mostly in shops"
+          }
+        ]
+      }
+    }
+  },
+  "source": "Source: Nintendo, results material, May and November 2026, as quoted in the original deck",
+  "footnotes": [
+    "Boxed sales rose in value too, from about {boxed_25} to {boxed_26}: the original deck shows a fall in their share, not in boxed games. Digital includes add-on content and Nintendo Switch Online."
+  ]
+}
