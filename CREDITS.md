@@ -6,7 +6,7 @@ Ultimate Consulting Deck is not affiliated with, endorsed by or connected to McK
 
 ## hire-your-mck (MIT)
 
-[hire-your-mck](https://github.com/brianlee0113/hire-your-mck) by Brian Lee is an agent skill for consulting-style decks. Its idea of a traced source for every number, several of its rules and parts of its code live on here. It is under the MIT licence, whose notice is in [`LICENSE`](LICENSE).
+[hire-your-mck](https://github.com/brianlee0113/hire-your-mck) by Brian Lee is an agent skill for consulting-style decks. This skill builds on it: its ideas of a traced source for every number, checks before drawing and stops for approval live on here, as do several of its rules and parts of its code. It is under the MIT licence, whose notice is in [`LICENSE`](LICENSE).
 
 ## Files derived from hire-your-mck
 

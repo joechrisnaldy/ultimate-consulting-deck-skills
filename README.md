@@ -135,8 +135,9 @@ Japanese or Korean text in PowerPoint. If you try one of these, please
 
 ## Credits
 
-- [hire-your-mck](https://github.com/brianlee0113/hire-your-mck) by Brian Lee: the idea of a traced source for every
-  number, several of the rules and parts of the code come from it.
+- [hire-your-mck](https://github.com/brianlee0113/hire-your-mck) by Brian Lee: this skill builds on it. The ideas
+  of a traced source for every number, checks before drawing and stops for approval come from it, as do several of the
+  rules and parts of the code.
 - Slideworks: an inspiration for the visual style. None of its text, templates or files is included.
 - [Lucide](https://lucide.dev): the icons.
 - [Liberation Sans](https://github.com/liberationfonts/liberation-fonts): used to measure text.
