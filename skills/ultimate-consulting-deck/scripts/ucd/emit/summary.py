@@ -19,7 +19,7 @@ summary(result, spec, audits, workbook) gives exactly KEYS:
 - defaults_applied: the default ids recorded in qa.checkpoints, in checkpoint order; a default_id that holds several,
   separated by commas, gives each its own entry.
 - judged_fails: a {"rule", "note"} entry for each judged rule whose verdict in qa.judged is fail, in the order of
-  JUDGED_RULES; empty when the deck is not a case deck.
+  JUDGED_RULES, whatever the mode.
 - pptx_mb: the deck's size in megabytes of 1,000,000 bytes, to two decimals.
 Every text it quotes from the spec but a slide id has its dashes written as hyphens.
 
@@ -143,6 +143,6 @@ def summary(result: BuildResult, spec: Spec, audits: Mapping[str, Iterable[Findi
         "placeholders": _placeholders(spec),
         "ghosts": _ghosts(spec),
         "defaults_applied": _defaults(spec),
-        "judged_fails": _judged_fails(spec) if case else [],
+        "judged_fails": _judged_fails(spec),
         "pptx_mb": round(result.pptx.stat().st_size / MEGABYTE, 2),
     }

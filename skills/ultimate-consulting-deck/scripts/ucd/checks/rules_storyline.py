@@ -20,6 +20,7 @@ from ucd.spec.numbers import TOKEN_RE, format_value
 from ucd.spec.registers import REGISTER_KINDS, REGISTER_LISTS, drawn_rows
 
 ALL_MODES = ("case", "strategy", "deep", "restyle", "quick")
+STORY_MODES = ("case", "strategy", "deep", "restyle")  # the modes whose deck has an executive summary
 TITLED_ROLES = ("content", "backup")
 
 # U-T1 to U-T3: the title box
@@ -457,14 +458,14 @@ def title_fits(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
                       "more.")
 
 
-@rule("U-T3", "fail", "title", ("case",))
+@rule("U-T3", "fail", "title", STORY_MODES)
 def exec_summary_title_fits(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
-    """In case mode storyline.answer is set, and "Executive summary: " + answer passes the U-T2 test, because the
-    executive summary slide is generated with exactly that title. It is measured as the one run the slide draws."""
+    """In every mode but quick storyline.answer is set, and "Executive summary: " + answer passes the U-T2 test, because
+    the executive summary slide is generated with exactly that title. It is measured as the one run the slide draws."""
     answer = (spec.deck.get("storyline") or {}).get("answer", "")
     if not answer.strip():
         yield Finding(rule="U-T3", level="fail", slide=None, pointer="/storyline/answer",
-                      message="storyline.answer is not set; case mode titles the executive summary with it",
+                      message="storyline.answer is not set; it is the title of the executive summary",
                       fix="Write the deck's answer as one sentence in storyline.answer.")
         return
     problem = _fit_problem(run_text(EXEC_TITLE_PREFIX + _shown(answer, spec)))

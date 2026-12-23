@@ -4,19 +4,21 @@ These are this skill's own rules. U-C1 to U-C4 check the case storyline's shape,
 and U-L1 the sources, and U-Q1 and U-Q2 that the agent recorded its judged verdicts, each with a note, and its
 checkpoint answers. U-C1 owns the question-to-section mapping, read from the question's section field and the
 section's question field, and the slide count per section; B-04 owns the exec rows of sections. U-C2 owns the last
-exec row's label, U-C4 the winner it names, there and in each options matrix. Every rule but U-L1 runs in case mode
-only; U-Q1 and U-Q2 run only on a filled deck, by the one test U-P2 also uses, and the others also on ghost slides.
+exec row's label, U-C4 the winner it names, there and in each options matrix. U-C1 runs in case mode only, as only a case
+has discussion questions; U-C3 and U-C4 in case and strategy mode, U-C2 in every mode but quick, and the others in every
+mode. U-Q1 and U-Q2 run only on a filled deck, by the one test U-P2 also uses, and the others also on ghost slides.
 """
 import unicodedata
 from typing import Any, Iterator, Mapping
 
 from ucd.checks.core import CheckContext, Finding, rule
-from ucd.checks.judged import CHECKPOINTS, JUDGED_RULES
-from ucd.checks.rules_storyline import ALL_MODES, component_bodies, filled_deck
+from ucd.checks.judged import JUDGED_RULES, checkpoints_for
+from ucd.checks.rules_storyline import ALL_MODES, STORY_MODES, component_bodies, filled_deck
 from ucd.spec.load import Spec
 from ucd.spec.urls import MAX_URL_LENGTH, PORTS, safe_url
 
 CASE = ("case",)
+CHOICE_MODES = ("case", "strategy")  # the modes whose deck may turn on a choice between options
 
 # U-C1 to U-C4
 SECTION_SLIDES = (2, 4)
@@ -26,6 +28,9 @@ MIN_OPTIONS = 3
 # U-R2 and U-R3: risk ratings, lowest first; a risk rated in NEEDS_LEVER before action needs a lever
 RATINGS = ("Low", "Medium", "Medium-High", "High")
 NEEDS_LEVER = ("Medium-High", "High")
+
+# U-W1: the fields of meta that hold the owner's yes to a web source, the one for a case deck first
+APPROVALS = ("outside_case_approvals", "research_approvals")
 
 
 def _fail(rule_id: str, pointer: str, message: str, fix: str, slide: str | None = None) -> Finding:
@@ -51,8 +56,17 @@ def _folded(text: str) -> str:
     return " ".join(unicodedata.normalize("NFKC", text).split()).casefold()
 
 
-def _decision_ids(spec: Spec) -> list[str]:
-    return [q["id"] for q in _storyline(spec).get("questions", ()) if q.get("kind") == "decision"]
+def _in_case_mode(spec: Spec) -> bool:
+    return spec.deck["meta"]["mode"] in CASE
+
+
+def _choice(spec: Spec) -> str:
+    """What makes the deck a choice between options, as a finding names it, or nothing: in a case deck its decision
+    questions, in any other the options its register lists."""
+    if not _in_case_mode(spec):
+        return "the choice" if _register(spec, "options") else ""
+    decisions = [q["id"] for q in _storyline(spec).get("questions", ()) if q.get("kind") == "decision"]
+    return "decision question %s" % ", ".join(decisions) if decisions else ""
 
 
 def _section_of(question: Mapping, sections: tuple) -> str | None:
@@ -136,7 +150,7 @@ def questions_have_sections(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
     yield from _section_findings(spec, sections, mapped)
 
 
-@rule("U-C2", "fail", "case", CASE)
+@rule("U-C2", "fail", "case", STORY_MODES)
 def last_exec_row_is_bottom_line(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
     """The last exec row is labelled Bottom line."""
     rows = _storyline(spec).get("exec_rows", ())
@@ -150,30 +164,32 @@ def last_exec_row_is_bottom_line(spec: Spec, ctx: CheckContext) -> Iterator[Find
                     "Label the last row %s, or add a last row with that label." % BOTTOM_LINE)
 
 
-@rule("U-C3", "fail", "case", CASE)
+@rule("U-C3", "fail", "case", CHOICE_MODES)
 def decision_has_options(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
-    """A decision question has at least 3 options in registers.options."""
-    decisions = _decision_ids(spec)
+    """A choice has at least 3 options in registers.options: a case deck's when it has a decision question, a strategy
+    deck's when it lists any."""
+    choice = _choice(spec)
     options = _register(spec, "options")
-    if decisions and len(options) < MIN_OPTIONS:
+    if choice and len(options) < MIN_OPTIONS:
         yield _fail("U-C3", "/registers/options",
-                    "decision question %s has %d options in registers.options; it needs at least %d"
-                    % (", ".join(decisions), len(options), MIN_OPTIONS),
-                    "Add the options the case allows, at least %d, so the choice is a real one." % MIN_OPTIONS)
+                    "%s has %d options in registers.options; it needs at least %d"
+                    % (choice, len(options), MIN_OPTIONS),
+                    "Add the options that are really open, at least %d, so the choice is a real one; to do nothing can "
+                    "be one of them." % MIN_OPTIONS)
 
 
-@rule("U-C4", "fail", "case", CASE)
+@rule("U-C4", "fail", "case", CHOICE_MODES)
 def bottom_line_names_the_winner(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
-    """With a decision question, exactly one option is the winner, the last exec row's text names it, in any case, and
+    """When the deck turns on a choice, exactly one option is the winner, the last exec row's text names it, in any case, and
     each options matrix that holds it on a content slide frames it. A matrix on a backup slide may look at another
     choice. U-C2 reports a missing last row."""
-    if not _decision_ids(spec):
+    choice = _choice(spec)
+    if not choice:
         return
     winners = [option for option in _register(spec, "options") if option.get("winner") is True]
     if len(winners) != 1:
         yield _fail("U-C4", "/registers/options",
-                    "the deck has a decision question and %d options marked winner; exactly one must be"
-                    % len(winners),
+                    "%s has %d options marked winner; exactly one must be" % (choice, len(winners)),
                     "Set winner to true on the one option the deck recommends, and remove it from the others.")
         return
     rows = _storyline(spec).get("exec_rows", ())
@@ -193,7 +209,7 @@ def bottom_line_names_the_winner(spec: Spec, ctx: CheckContext) -> Iterator[Find
                             "registers.options and the last exec row.", slide.get("id"))
 
 
-@rule("U-R1", "fail", "register", CASE)
+@rule("U-R1", "fail", "register", ALL_MODES)
 def lever_addresses_resolve(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
     """Every id in a lever's addresses, and in each of its items' addresses, is a defined risk."""
     risks = {risk["id"] for risk in _register(spec, "risks")}
@@ -219,7 +235,7 @@ def _addressed(levers: tuple) -> set:
     return found
 
 
-@rule("U-R2", "fail", "register", CASE)
+@rule("U-R2", "fail", "register", ALL_MODES)
 def high_risks_have_levers(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
     """Every risk rated Medium-High or High before action (its inherent rating) has at least one lever."""
     addressed = _addressed(_register(spec, "levers"))
@@ -230,7 +246,7 @@ def high_risks_have_levers(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
                         "Add a lever whose addresses, or an item's addresses, name %s." % risk["id"])
 
 
-@rule("U-R3", "fail", "register", CASE)
+@rule("U-R3", "fail", "register", ALL_MODES)
 def residual_rise_has_note(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
     """A residual rating above the inherent one has a note saying why."""
     for i, risk in enumerate(_register(spec, "risks")):
@@ -242,20 +258,25 @@ def residual_rise_has_note(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
                         "Add a note that says why the risk rises, or correct the rating.")
 
 
-@rule("U-W1", "fail", "research", CASE)
+@rule("U-W1", "fail", "research", ALL_MODES)
 def web_sources_are_approved(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
-    """A web source has an entry in meta.outside_case_approvals whose source_id names it."""
-    approved = {entry["source_id"] for entry in spec.deck["meta"].get("outside_case_approvals", ())}
+    """A web source has an entry whose source_id names it in meta.outside_case_approvals, the field for a case deck, or
+    in meta.research_approvals, the field for any other; either counts in every mode."""
+    meta = spec.deck["meta"]
+    approved = {entry["source_id"] for name in APPROVALS for entry in meta.get(name, ())}
+    case = _in_case_mode(spec)
+    field = APPROVALS[0] if case else APPROVALS[1]
+    why = "a case deck uses the case only, unless" if case else "a page from the web counts only once"
     for i, source in enumerate(spec.sources.values()):
         if source["kind"] == "web" and source["id"] not in approved:
             yield _fail("U-W1", "/sources/%d" % i,
-                        "web source %s has no entry in meta.outside_case_approvals; a case deck uses the case "
-                        "only, unless the owner approves an outside source" % source["id"],
-                        "Ask the owner. On a yes, add {\"source_id\": \"%s\"} to meta.outside_case_approvals; "
-                        "otherwise remove the source and the data points that cite it." % source["id"])
+                        "web source %s has no entry in meta.%s; %s the owner approves %s"
+                        % (source["id"], field, why, "an outside source" if case else "it"),
+                        "Ask the owner. On a yes, add {\"source_id\": \"%s\"} to meta.%s; otherwise remove the source "
+                        "and the data points that cite it." % (source["id"], field))
 
 
-@rule("U-Q1", "fail", "presence", CASE)
+@rule("U-Q1", "fail", "presence", ALL_MODES)
 def judged_verdicts_recorded(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
     """On a filled deck, qa.judged holds a verdict and a note that is not blank for every judged rule. One finding
     names every rule that lacks either."""
@@ -277,13 +298,13 @@ def _settled(entry: Any) -> bool:
     return isinstance(entry, Mapping) and any(entry.get(key, "").strip() for key in ("answer", "default_id"))
 
 
-@rule("U-Q2", "fail", "presence", CASE)
+@rule("U-Q2", "fail", "presence", ALL_MODES)
 def checkpoints_answered(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
-    """On a filled deck, every checkpoint is answered, or defaulted with a default id."""
+    """On a filled deck, every checkpoint of its mode is answered, or defaulted with a default id."""
     if not filled_deck(spec):
         return
     checkpoints = _qa(spec, "checkpoints")
-    for checkpoint in CHECKPOINTS:
+    for checkpoint in checkpoints_for(spec.deck["meta"]["mode"]):
         if not _settled(checkpoints.get(checkpoint)):
             yield _fail("U-Q2", "/qa/checkpoints/%s" % checkpoint,
                         "checkpoint %s has no answer and no default id" % checkpoint,

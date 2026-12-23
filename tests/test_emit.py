@@ -258,7 +258,8 @@ def test_summary_has_every_key(tmp_path):
     assert found["ink_failures"] == 0 and found["fit_warnings"] == 0 and found["pptx_mb"] == 2.0
     strategy = _spec(tmp_path, ops + [{"op": "replace", "path": "/meta/mode", "value": "strategy"}], name="strategy")
     found = make_summary(final, strategy, {}, workbook)
-    assert found["answers"] is None and found["judged_fails"] == []
+    # a verdict of fail is told in every mode
+    assert found["answers"] is None and [entry["rule"] for entry in found["judged_fails"]] == ["B-01", "V-02-JUDGED"]
 
 
 def test_summary_lists_defaults_applied(tmp_path):

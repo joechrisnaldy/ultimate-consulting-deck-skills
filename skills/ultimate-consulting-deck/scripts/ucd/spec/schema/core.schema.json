@@ -78,22 +78,10 @@
           "type": "boolean"
         },
         "outside_case_approvals": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": [
-              "source_id"
-            ],
-            "additionalProperties": false,
-            "properties": {
-              "source_id": {
-                "type": "string"
-              },
-              "note": {
-                "type": "string"
-              }
-            }
-          }
+          "$ref": "#/$defs/approvals"
+        },
+        "research_approvals": {
+          "$ref": "#/$defs/approvals"
         }
       }
     },
@@ -521,6 +509,24 @@
     }
   },
   "$defs": {
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "point": {
       "oneOf": [
         {
