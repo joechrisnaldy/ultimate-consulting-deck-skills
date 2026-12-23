@@ -18,6 +18,7 @@ from ucd.draw.deck import Deck
 from ucd.spec.load import Spec
 from ucd.spec.notes import follow_notes, is_derived, rests_on, source_of
 from ucd.spec.numbers import refs_in
+from ucd.spec.order import exec_rows, sections
 
 SOURCE_PREFIX = "Source: "
 SOURCE_W, SOURCE_PT = 8.6, 8  # the width and size furniture.chrome gives the source line
@@ -32,16 +33,6 @@ BARE_FILL = "structure"
 def _part(spec: Spec, key: str) -> Mapping:
     value = spec.deck.get(key)
     return value if isinstance(value, Mapping) else {}
-
-
-def sections(spec: Spec) -> list[Mapping]:
-    found = spec.deck.get("sections")
-    return [s for s in found if isinstance(s, Mapping)] if isinstance(found, (list, tuple)) else []
-
-
-def exec_rows(spec: Spec) -> list[Mapping]:
-    rows = _part(spec, "storyline").get("exec_rows")
-    return [row for row in rows if isinstance(row, Mapping)] if isinstance(rows, (list, tuple)) else []
 
 
 def _names(spec: Spec, refs: Iterable[str]) -> tuple[Any, ...]:

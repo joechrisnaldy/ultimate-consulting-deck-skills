@@ -1,10 +1,8 @@
 """Compile a spec into a deck: the generated navigation slides, then each slide's chrome and body.
 
-Slides run in this order: cover, executive summary (when the storyline has exec rows), agenda (when there are
-sections), then per section its divider followed by its content slides in spec order, then any content slide that
-names no section, then the end slide, then the backup slides in spec order with no divider. Page numbers run on
-through all of them. A body is one component, drawn in the whole body box (layout full or no layout), or slots, each
-drawn in the box its layout preset names. A ghost slide's bodies are sketched with each component's ghost.
+Slides run in the order of spec.order.plan. Page numbers run on through all of them. A body is one component, drawn in
+the whole body box (layout full or no layout), or slots, each drawn in the box its layout preset names. A ghost slide's
+bodies are sketched with each component's ghost.
 
 A slide's footnote line and tags follow every data point it shows: in its own text and bodies, in the register entries
 its bodies name (such as an options matrix's option names) or draw row by row (such as a risk table's risks), in the
@@ -38,6 +36,7 @@ from ucd.draw.theme import Theme
 from ucd.spec.load import Spec
 from ucd.spec.notes import follow_notes
 from ucd.spec.numbers import refs_in
+from ucd.spec.order import Planned, plan
 from ucd.spec.registers import shown_entries
 
 FAILED_NOTE = "This slide could not be drawn: %s: %s"
@@ -47,42 +46,12 @@ CORE_TEXT_CHARS = 255  # the longest text python-pptx takes for a file property
 
 
 @dataclass(frozen=True)
-class Planned:
-    """One slide of the deck: kind is cover, exec_summary, agenda, divider, content, end or backup. slide is the
-    spec's slide for content and backup, section the section of a divider or of a content slide, number the
-    divider's number."""
-    kind: str
-    slide: Mapping | None = None
-    section: Mapping | None = None
-    number: int = 0
-
-
-@dataclass(frozen=True)
 class BuildResult:
     pptx: Path
     ledgers: tuple[Ledger, ...]
     report: Report
     draft: bool
     not_refound: frozenset[str]
-
-
-def plan(spec: Spec) -> tuple[Planned, ...]:
-    """The deck's slides in order; the page number of each is its position counted from 1."""
-    sections = nav.sections(spec)
-    slides = [slide for slide in spec.slides if isinstance(slide, Mapping)]
-    content = [slide for slide in slides if slide.get("role") != "backup"]
-    planned = [Planned("cover")]
-    planned += [Planned("exec_summary")] if nav.exec_rows(spec) else []
-    planned += [Planned("agenda")] if sections else []
-    for number, section in enumerate(sections, start=1):
-        planned.append(Planned("divider", section=section, number=number))
-        planned += [Planned("content", slide=slide, section=section)
-                    for slide in content if slide.get("section") == section.get("id")]
-    known = [section.get("id") for section in sections]  # a list: a malformed id may not be hashable
-    planned += [Planned("content", slide=slide) for slide in content if slide.get("section") not in known]
-    planned.append(Planned("end"))
-    planned += [Planned("backup", slide=slide) for slide in slides if slide.get("role") == "backup"]
-    return tuple(planned)
 
 
 def describe(spec: Spec, slide_no: int) -> str:

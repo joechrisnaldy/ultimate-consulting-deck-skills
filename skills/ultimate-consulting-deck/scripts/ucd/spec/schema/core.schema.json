@@ -74,6 +74,9 @@
             ]
           }
         },
+        "dividers": {
+          "type": "boolean"
+        },
         "outside_case_allowed": {
           "type": "boolean"
         },

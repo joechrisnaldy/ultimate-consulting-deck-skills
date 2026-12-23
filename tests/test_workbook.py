@@ -243,7 +243,7 @@ def test_sheet_names_and_order(tmp_path):
     assert book["Index"]["links"][(row, 5)] == "#'p6 (board_s-choice)'!A1"
     # a deck with no sections has no agenda and no dividers, one with no exec rows no executive summary, and a slide
     # that names no section or no role still has its page and its sheet
-    bare = [{"op": "replace", "path": "/meta/mode", "value": "quick"}, {"op": "remove", "path": "/sections"}]
+    bare = [{"op": "replace", "path": "/meta/mode", "value": "strategy"}, {"op": "remove", "path": "/sections"}]
     bare += [{"op": "remove", "path": "/slides/%d/section" % k} for k in range(len(BASE_PAGES))]
     note = {"id": "fleet-note", "status": "filled", "title": "The fleet has two old ferries",
             "source": "Source: Harbour Line case", "body": {"kind": "band", "text": "Two old ferries"}}

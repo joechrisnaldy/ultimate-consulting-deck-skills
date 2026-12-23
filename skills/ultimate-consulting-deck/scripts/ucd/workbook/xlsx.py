@@ -11,7 +11,8 @@ Literals (each slide's declared literals, then the names in meta.names that hold
 Spec text is only ever written with write_string and formulas only with write_formula, so a label that starts with =
 stays text. Only a url that ucd.spec.urls.safe_url passes becomes a link. The workbook uses no colours: headers are
 bold, estimates italic, and each number's format comes from its unit. It imports only ucd.spec and xlsxwriter, never
-the renderer, so the page numbers and the numbers each slide shows follow compile.compiler here.
+the renderer: the page numbers come from spec.order, as the deck's do, and the numbers each slide shows follow
+compile.compiler here.
 
 Each formula carries the value it computes as its stored result, because LibreOffice shows a workbook's stored results
 without recomputing them; Excel recomputes every formula on load.
@@ -29,6 +30,7 @@ from ucd.spec.load import Spec
 from ucd.spec.notes import follow_notes
 from ucd.spec.numbers import CURRENCY_UNIT, GLUED_UNITS, UnknownToken, listed_names, refs_in, render_text, \
     shown_places
+from ucd.spec.order import plan
 from ucd.spec.registers import shown_entries
 from ucd.spec.urls import safe_url
 
@@ -168,24 +170,9 @@ def _shown_text(spec: Spec, text: Any) -> str:
 
 
 def _pages(spec: Spec) -> list[tuple[int, Mapping, Any]]:
-    """(page, slide, section title) for each content and backup slide, numbered as compile.compiler.plan numbers the
-    deck: the cover, an executive summary when the storyline has exec rows, an agenda when there are sections, then per
-    section its divider and its content slides, the content slides in no section, the end slide, the backup slides."""
-    found = spec.deck.get("sections")
-    sections = [s for s in found if isinstance(s, Mapping)] if isinstance(found, (list, tuple)) else []
-    rows = _part(spec, "storyline").get("exec_rows")
-    has_exec = isinstance(rows, (list, tuple)) and any(isinstance(row, Mapping) for row in rows)
-    slides = [slide for slide in spec.slides if isinstance(slide, Mapping)]
-    content = [slide for slide in slides if slide.get("role") != "backup"]
-    ordered: list[tuple[Mapping | None, Any]] = [(None, None)] * (1 + has_exec + bool(sections))
-    for section in sections:
-        ordered.append((None, None))  # the divider
-        ordered += [(slide, section.get("title")) for slide in content if slide.get("section") == section.get("id")]
-    known = [section.get("id") for section in sections]  # a list: a malformed id may not be hashable
-    ordered += [(slide, None) for slide in content if slide.get("section") not in known]
-    ordered.append((None, None))  # the end slide
-    ordered += [(slide, None) for slide in slides if slide.get("role") == "backup"]
-    return [(page, slide, title) for page, (slide, title) in enumerate(ordered, start=1) if slide is not None]
+    """(page, slide, section title) for each content and backup slide, with the page the deck gives it."""
+    return [(page, entry.slide, entry.section.get("title") if entry.section is not None else None)
+            for page, entry in enumerate(plan(spec), start=1) if entry.slide is not None]
 
 
 def _sheet_name(page: int, slide: Mapping) -> str:
