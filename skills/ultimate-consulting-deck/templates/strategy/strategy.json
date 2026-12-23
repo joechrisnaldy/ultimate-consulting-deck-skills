@@ -1,0 +1,95 @@
+{
+  "answer": "[Insert where the company should go and how it will win there]",
+  "sections": [
+    {
+      "id": "today",
+      "title": "Where we stand",
+      "label": "Today",
+      "text": "[Insert how the company is doing and the one cause that explains it]",
+      "slides": [
+        {
+          "id": "today-position",
+          "title": "[Insert how the company is doing today against its past and its rivals]"
+        },
+        {
+          "id": "today-cause",
+          "title": "[Insert what explains that position, the cause that matters most first]"
+        }
+      ]
+    },
+    {
+      "id": "goal",
+      "title": "Where we want to be",
+      "label": "Goal",
+      "text": "[Insert the goal, the measure that proves it and the year it is due]",
+      "slides": [
+        {
+          "id": "goal-measure",
+          "title": "[Insert the goal, the measure that proves it and the year it is due]"
+        },
+        {
+          "id": "goal-gap",
+          "title": "[Insert how far today's course falls short of that goal]"
+        }
+      ]
+    },
+    {
+      "id": "focus",
+      "title": "Where we compete",
+      "label": "Focus",
+      "text": "[Insert the customers and markets to focus on, and what to leave alone]",
+      "slides": [
+        {
+          "id": "focus-choice",
+          "title": "[Insert the customers and markets to focus on and why these come first]"
+        },
+        {
+          "id": "focus-leave",
+          "title": "[Insert what the company will stop doing and what that frees up]"
+        }
+      ]
+    },
+    {
+      "id": "win",
+      "title": "How we win",
+      "label": "How we win",
+      "text": "[Insert why customers will choose this company, and the moves behind that]",
+      "slides": [
+        {
+          "id": "win-advantage",
+          "title": "[Insert why customers will choose this company over the next best offer]"
+        },
+        {
+          "id": "win-moves",
+          "title": "[Insert the few moves that build this advantage and what each one adds]"
+        }
+      ]
+    },
+    {
+      "id": "conditions",
+      "title": "What must be true",
+      "label": "Conditions",
+      "text": "[Insert the conditions the plan rests on, the least certain one first]",
+      "slides": [
+        {
+          "id": "conditions-list",
+          "title": "[Insert the conditions the plan rests on, the least certain one first]"
+        }
+      ]
+    },
+    {
+      "id": "moves",
+      "title": "First moves",
+      "label": "First moves",
+      "text": "[Insert what starts now, who owns it and what it should show first]",
+      "slides": [
+        {
+          "id": "moves-now",
+          "title": "[Insert what starts now, who owns it and what it should show first]"
+        }
+      ]
+    }
+  ],
+  "bottom_line": "[Insert what to do next, in one sentence, with who does it and when]",
+  "options": []
+}

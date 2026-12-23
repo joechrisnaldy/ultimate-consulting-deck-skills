@@ -1,0 +1,79 @@
+{
+  "answer": "[Insert where the rivals are open and what we should do about it]",
+  "sections": [
+    {
+      "id": "field",
+      "title": "Who we face",
+      "label": "Rivals",
+      "text": "[Insert which rivals matter most to our customers and how large they are]",
+      "slides": [
+        {
+          "id": "field-rivals",
+          "title": "[Insert which rivals matter most to our customers and how large each one is]"
+        },
+        {
+          "id": "field-groups",
+          "title": "[Insert how the rivals differ in the customers they serve and the way they earn their money]"
+        }
+      ]
+    },
+    {
+      "id": "strengths",
+      "title": "Where they are strong",
+      "label": "Strengths",
+      "text": "[Insert what the strongest rival does better than anyone]",
+      "slides": [
+        {
+          "id": "strengths-best",
+          "title": "[Insert what the strongest rival does better than anyone else]"
+        },
+        {
+          "id": "strengths-compare",
+          "title": "[Insert how we compare with each rival on what customers want most]"
+        }
+      ]
+    },
+    {
+      "id": "openings",
+      "title": "Where they are open",
+      "label": "Openings",
+      "text": "[Insert which customers or needs the rivals serve badly]",
+      "slides": [
+        {
+          "id": "openings-gaps",
+          "title": "[Insert which customers or needs the rivals serve badly today]"
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "What they may do next",
+      "label": "Next moves",
+      "text": "[Insert what the main rival is likely to do next]",
+      "slides": [
+        {
+          "id": "next-moves",
+          "title": "[Insert what each main rival is likely to do next and the signs of it]"
+        }
+      ]
+    },
+    {
+      "id": "response",
+      "title": "How we respond",
+      "label": "Response",
+      "text": "[Insert what we should do first and what we must protect]",
+      "slides": [
+        {
+          "id": "response-attack",
+          "title": "[Insert what we should do first to win where the rivals are open]"
+        },
+        {
+          "id": "response-protect",
+          "title": "[Insert what we must protect, from which rival and how we would do it]"
+        }
+      ]
+    }
+  ],
+  "bottom_line": "[Insert what to do next, in one sentence, with who does it and when]",
+  "options": []
+}

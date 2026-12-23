@@ -1,0 +1,87 @@
+{
+  "answer": "[Insert whether to enter, which way, and what it brings in]",
+  "sections": [
+    {
+      "id": "market",
+      "title": "Is the market worth it",
+      "label": "Market",
+      "text": "[Insert how large the market is and which part of it we could serve]",
+      "slides": [
+        {
+          "id": "market-size",
+          "title": "[Insert how large the market is and which part of it we could serve]"
+        },
+        {
+          "id": "market-profit",
+          "title": "[Insert who makes money in this market today and what lets them do so]"
+        }
+      ]
+    },
+    {
+      "id": "fit",
+      "title": "Can we win",
+      "label": "Our chances",
+      "text": "[Insert what customers there still miss and what we would bring]",
+      "slides": [
+        {
+          "id": "fit-rivals",
+          "title": "[Insert who leads the market now and what customers there still miss]"
+        },
+        {
+          "id": "fit-strengths",
+          "title": "[Insert what we already do well that this market would pay for]"
+        }
+      ]
+    },
+    {
+      "id": "entry",
+      "title": "How to enter",
+      "label": "Way in",
+      "text": "[Insert which way to enter fits best and why]",
+      "slides": [
+        {
+          "id": "entry-options",
+          "title": "[Insert the ways to enter, what sets them apart and which one to choose]"
+        },
+        {
+          "id": "entry-choice",
+          "title": "[Insert why the chosen way beats the others on cost, speed and control]"
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "title": "What it costs and returns",
+      "label": "Money",
+      "text": "[Insert what the entry costs and when it breaks even]",
+      "slides": [
+        {
+          "id": "money-case",
+          "title": "[Insert what the entry costs, when it breaks even and what that rests on]"
+        }
+      ]
+    },
+    {
+      "id": "risks",
+      "title": "Risks and exits",
+      "label": "Risks",
+      "text": "[Insert the risk most likely to sink the entry, and the sign to stop]",
+      "slides": [
+        {
+          "id": "risks-main",
+          "title": "[Insert the risk most likely to sink the entry and how to keep it small]"
+        },
+        {
+          "id": "risks-exit",
+          "title": "[Insert the signs that would make us stop and what stopping would cost]"
+        }
+      ]
+    }
+  ],
+  "bottom_line": "Choose [Insert the option to choose], because [insert the reason that settles it]",
+  "options": [
+    "[Insert the option to choose]",
+    "[Insert the best of the other options]",
+    "[Insert a third option, such as doing nothing]"
+  ]
+}

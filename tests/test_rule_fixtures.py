@@ -3,6 +3,7 @@
 A folder fixtures/rules/<ID>/ holds patch.json, one patch that must raise exactly <ID>, and any extra input files that
 patch needs. It may also hold also.json, a list of patches that must each raise exactly <ID>, and clean.json, a list
 of patches that must each raise no finding at all; those two are applied to base-case with base-case's own inputs.
+The fixtures of a rule that runs in one mode other than case are applied to base-case turned into that mode by as_mode.
 """
 import json
 import shutil
@@ -21,10 +22,22 @@ LEVELS = {
     "A-01": "fail", "A-02": "fail", "A-04": "warn", "A-05": "warn", "A-07": "fail", "A-09": "warn", "A-12": "warn",
     "B-04": "fail", "U-T1": "fail", "U-T2": "fail", "U-T3": "fail", "U-P1": "fail", "U-P2": "fail", "U-P3": "fail",
     "U-C1": "fail", "U-C2": "fail", "U-C3": "fail", "U-C4": "fail", "U-R1": "fail", "U-R2": "fail", "U-R3": "fail",
-    "U-W1": "fail", "U-Q1": "fail", "U-Q2": "fail", "U-L1": "fail",
+    "U-W1": "fail", "U-Q1": "fail", "U-Q2": "fail", "U-L1": "fail", "U-S1": "fail",
     "V-01": "fail", "V-02": "warn", "B-08": "fail", "D5": "fail", "U-N1": "fail", "U-N2": "warn", "U-N3": "fail",
     "U-N4": "warn",
 }
+
+# The rules that never run in case mode, each with the mode its fixtures are checked in
+MODE_OF = {"U-S1": "strategy"}
+
+
+def as_mode(document, mode):
+    """document in that mode, with neither the case questions nor the sections' links to them; a strategy deck names
+    its storyline."""
+    story = {key: value for key, value in document["storyline"].items() if key != "questions"}
+    story = {**story, "type": "strategy"} if mode == "strategy" else story
+    sections = [{key: value for key, value in section.items() if key != "question"} for section in document["sections"]]
+    return {**document, "meta": {**document["meta"], "mode": mode}, "storyline": story, "sections": sections}
 
 
 def _with_dashes(value):
@@ -94,6 +107,7 @@ def test_rule_fixture_raises_exactly_its_rule(tmp_path, patch_path):
     from ucd.spec.load import read_document
     folder, rule_id = patch_path.parent, patch_path.parent.name
     base = read_document(BASE)
+    base = as_mode(base, MODE_OF[rule_id]) if rule_id in MODE_OF else base
     extras = [path for path in sorted(folder.iterdir()) if path.is_file() and path.name not in PATCH_FILES]
     cases = [("patch", _load_patch(patch_path), extras, {rule_id})]
     cases += [("also-%d" % k, ops, [], {rule_id}) for k, ops in enumerate(_load_patches(folder / "also.json"))]
@@ -140,7 +154,8 @@ def test_base_case_has_no_findings(tmp_path):
     assert result.findings == ()
     assert result.ok and result.crashed == ()
     assert result.rules_run + result.rules_skipped == len(core.REGISTRY)
-    assert result.rules_run == len(core.REGISTRY) == len(LEVELS)  # a case deck: every rule runs on it
+    assert len(core.REGISTRY) == len(LEVELS)
+    assert result.rules_run == len(LEVELS) - len(MODE_OF)  # a case deck: every rule but another mode's runs on it
     # the estimate of A-07's clean.json rests on its assumptions alone, so it lists no inputs. Built on a data point it
     # must list that point: A-07 finds no list, and B-08 the point the calc names
     [[source, estimate]] = _load_patches(FIXTURES / "rules" / "A-07" / "clean.json")

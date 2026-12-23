@@ -1,0 +1,17 @@
+[
+  {
+    "op": "replace",
+    "path": "/slides/0/section",
+    "value": "s2"
+  },
+  {
+    "op": "replace",
+    "path": "/slides/1/section",
+    "value": "s3"
+  },
+  {
+    "op": "replace",
+    "path": "/slides/2/section",
+    "value": "s3"
+  }
+]

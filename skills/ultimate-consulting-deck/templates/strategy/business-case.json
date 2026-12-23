@@ -1,0 +1,83 @@
+{
+  "answer": "[Insert what to approve, how much it costs and what it brings in]",
+  "sections": [
+    {
+      "id": "problem",
+      "title": "The problem and what it costs",
+      "label": "Problem",
+      "text": "[Insert what goes wrong today and the number that shows its cost]",
+      "slides": [
+        {
+          "id": "problem-today",
+          "title": "[Insert what goes wrong today, who feels it and how often it happens]"
+        },
+        {
+          "id": "problem-cost",
+          "title": "[Insert what the problem costs in a year and where that cost falls]"
+        }
+      ]
+    },
+    {
+      "id": "proposal",
+      "title": "What we propose",
+      "label": "Proposal",
+      "text": "[Insert what should change and why it beats the other ways to solve this]",
+      "slides": [
+        {
+          "id": "proposal-change",
+          "title": "[Insert what should change, in one sentence that anyone can follow]"
+        },
+        {
+          "id": "proposal-others",
+          "title": "[Insert why this beats the other ways to solve it, doing nothing included]"
+        }
+      ]
+    },
+    {
+      "id": "value",
+      "title": "What it is worth",
+      "label": "Value",
+      "text": "[Insert what the proposal brings in a year and when the money comes back]",
+      "slides": [
+        {
+          "id": "value-gain",
+          "title": "[Insert what the proposal earns or saves in a year and how sure that is]"
+        },
+        {
+          "id": "value-payback",
+          "title": "[Insert when the money comes back and what that rests on]"
+        }
+      ]
+    },
+    {
+      "id": "needs",
+      "title": "What it takes",
+      "label": "Cost and plan",
+      "text": "[Insert what it costs to set up and to run, and when it is done]",
+      "slides": [
+        {
+          "id": "needs-cost",
+          "title": "[Insert what the proposal costs to set up and to run and who pays]"
+        },
+        {
+          "id": "needs-plan",
+          "title": "[Insert who does what by when, up to the first result people can see]"
+        }
+      ]
+    },
+    {
+      "id": "risks",
+      "title": "What could go wrong",
+      "label": "Risks",
+      "text": "[Insert the risk that matters most and what keeps it small]",
+      "slides": [
+        {
+          "id": "risks-main",
+          "title": "[Insert the risk that matters most and what keeps it small enough]"
+        }
+      ]
+    }
+  ],
+  "bottom_line": "[Insert what to do next, in one sentence, with who does it and when]",
+  "options": []
+}

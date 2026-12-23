@@ -1,0 +1,83 @@
+{
+  "answer": "[Insert what the product should become, for whom and why that wins]",
+  "sections": [
+    {
+      "id": "users",
+      "title": "Who we serve",
+      "label": "Users",
+      "text": "[Insert who uses the product most and which of their needs is met worst]",
+      "slides": [
+        {
+          "id": "users-who",
+          "title": "[Insert who uses the product most and the job they want it to do]"
+        },
+        {
+          "id": "users-need",
+          "title": "[Insert which need is met worst today and how we know that]"
+        }
+      ]
+    },
+    {
+      "id": "today",
+      "title": "How the product does today",
+      "label": "Today",
+      "text": "[Insert how use has changed and where the product beats the others]",
+      "slides": [
+        {
+          "id": "today-use",
+          "title": "[Insert how use of the product has changed and what drives the change]"
+        },
+        {
+          "id": "today-others",
+          "title": "[Insert where the product is better than the others and where it is worse]"
+        }
+      ]
+    },
+    {
+      "id": "direction",
+      "title": "Where it should go",
+      "label": "Direction",
+      "text": "[Insert what the product should become, and the evidence for it]",
+      "slides": [
+        {
+          "id": "direction-choice",
+          "title": "[Insert what the product should become and for whom, in one sentence]"
+        },
+        {
+          "id": "direction-evidence",
+          "title": "[Insert the evidence that this direction beats the others we looked at]"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What we build and leave out",
+      "label": "Scope",
+      "text": "[Insert what gets built first and what stays out for now]",
+      "slides": [
+        {
+          "id": "scope-first",
+          "title": "[Insert what gets built first and why it comes before everything else]"
+        },
+        {
+          "id": "scope-out",
+          "title": "[Insert what we will not build for now and what would change our mind]"
+        }
+      ]
+    },
+    {
+      "id": "measures",
+      "title": "How we will know",
+      "label": "Measures",
+      "text": "[Insert the measure that shows it works, with its value today and its target]",
+      "slides": [
+        {
+          "id": "measures-targets",
+          "title": "[Insert the few measures that show it works, with their values today and their targets]"
+        }
+      ]
+    }
+  ],
+  "bottom_line": "[Insert what to do next, in one sentence, with who does it and when]",
+  "options": []
+}

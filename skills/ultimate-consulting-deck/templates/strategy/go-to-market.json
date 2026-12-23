@@ -1,0 +1,83 @@
+{
+  "answer": "[Insert whom to sell to first, with what offer and through which channel]",
+  "sections": [
+    {
+      "id": "buyers",
+      "title": "Who buys first",
+      "label": "First buyers",
+      "text": "[Insert which customers to win first and how many of them there are]",
+      "slides": [
+        {
+          "id": "buyers-segment",
+          "title": "[Insert which customers to win first and how many of them there are]"
+        },
+        {
+          "id": "buyers-moment",
+          "title": "[Insert what makes these customers look for something new and when]"
+        }
+      ]
+    },
+    {
+      "id": "reason",
+      "title": "Why they would switch",
+      "label": "Why switch",
+      "text": "[Insert what the offer does for them, and the proof that they want it]",
+      "slides": [
+        {
+          "id": "reason-value",
+          "title": "[Insert what the offer does for them that today's choice does not]"
+        },
+        {
+          "id": "reason-proof",
+          "title": "[Insert the proof that customers want it, from use, a trial or a survey]"
+        }
+      ]
+    },
+    {
+      "id": "offer",
+      "title": "Offer and price",
+      "label": "Offer and price",
+      "text": "[Insert what customers get, what they pay and why that is right]",
+      "slides": [
+        {
+          "id": "offer-scope",
+          "title": "[Insert what customers get and what stays out of the first version]"
+        },
+        {
+          "id": "offer-price",
+          "title": "[Insert the price, how it compares with the next best choice and why]"
+        }
+      ]
+    },
+    {
+      "id": "reach",
+      "title": "How we reach them",
+      "label": "Channels",
+      "text": "[Insert the way to reach these customers that costs least per sale]",
+      "slides": [
+        {
+          "id": "reach-channels",
+          "title": "[Insert which ways to reach these customers cost the least per sale]"
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "title": "Launch plan",
+      "label": "Launch",
+      "text": "[Insert when the launch is, and the target for the first year]",
+      "slides": [
+        {
+          "id": "launch-steps",
+          "title": "[Insert what happens before, at and after launch and who does it]"
+        },
+        {
+          "id": "launch-targets",
+          "title": "[Insert the targets for the first year and the point where we would rethink]"
+        }
+      ]
+    }
+  ],
+  "bottom_line": "[Insert what to do next, in one sentence, with who does it and when]",
+  "options": []
+}

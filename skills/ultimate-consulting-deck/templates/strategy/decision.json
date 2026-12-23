@@ -1,0 +1,83 @@
+{
+  "answer": "[Insert the option to choose and what it brings that the others do not]",
+  "sections": [
+    {
+      "id": "question",
+      "title": "The question and why now",
+      "label": "Question",
+      "text": "[Insert the choice to make, by which date, and what waiting costs]",
+      "slides": [
+        {
+          "id": "question-choice",
+          "title": "[Insert the choice to make, who makes it and by which date]"
+        },
+        {
+          "id": "question-urgency",
+          "title": "[Insert what happens if the choice is put off and what that costs]"
+        }
+      ]
+    },
+    {
+      "id": "options",
+      "title": "The options",
+      "label": "Options",
+      "text": "[Insert the options that are really open and how they differ]",
+      "slides": [
+        {
+          "id": "options-list",
+          "title": "[Insert which options are really open, with doing nothing as one of them]"
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "How they compare",
+      "label": "Comparison",
+      "text": "[Insert which option does best on what matters most]",
+      "slides": [
+        {
+          "id": "compare-criteria",
+          "title": "[Insert what a good choice must do and which part of that comes first]"
+        },
+        {
+          "id": "compare-result",
+          "title": "[Insert which option does best on what matters and where it falls short]"
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "title": "What we recommend",
+      "label": "Our choice",
+      "text": "[Insert the option to choose and the reason that settles it]",
+      "slides": [
+        {
+          "id": "choice-reason",
+          "title": "[Insert the option to choose and the one reason that settles it]"
+        },
+        {
+          "id": "choice-doubt",
+          "title": "[Insert what would have to change for another option to be better]"
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "What happens next",
+      "label": "Next",
+      "text": "[Insert who does what first and when we look at the choice again]",
+      "slides": [
+        {
+          "id": "next-steps",
+          "title": "[Insert who does what first and when we check that the choice was right]"
+        }
+      ]
+    }
+  ],
+  "bottom_line": "Choose [Insert the option to choose], because [insert the reason that settles it]",
+  "options": [
+    "[Insert the option to choose]",
+    "[Insert the best of the other options]",
+    "[Insert a third option, such as doing nothing]"
+  ]
+}

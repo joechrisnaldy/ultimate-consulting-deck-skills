@@ -1,0 +1,31 @@
+[
+  [
+    {
+      "op": "remove",
+      "path": "/slides/8/section"
+    }
+  ],
+  [
+    {
+      "op": "remove",
+      "path": "/storyline/type"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/0/section",
+      "value": "s2"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/1/section",
+      "value": "s2"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/6/section",
+      "value": "s2"
+    }
+  ]
+]

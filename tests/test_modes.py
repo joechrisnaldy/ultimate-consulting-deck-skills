@@ -1,7 +1,7 @@
 """What the modes other than case share with it and where they differ: the checks that run in each, the slides a deck
 is made of, and the specs new_spec.py starts them from.
 
-as_mode turns base-case into a deck of another mode, so the fixtures of a rule that runs in several modes prove it in
+test_rule_fixtures.as_mode turns base-case into a deck of another mode, so the fixtures of a rule that runs in several modes prove it in
 each of them.
 """
 import json
@@ -10,10 +10,15 @@ import shutil
 import jsonpatch
 import pytest
 
-from build_helpers import TITLE_BOX, _at, _build, _slide_texts, _summary
-from test_rule_fixtures import BASE, FIXTURES, _check, _load_patch
+from build_helpers import REPO, TITLE_BOX, _at, _build, _slide_texts, _summary
+from test_rule_fixtures import BASE, FIXTURES, _check, _load_patch, as_mode
+from test_helpers import _last_json, _refused, _run
 from test_workbook import _book, _records
 
+STORYLINES = ("100-day-plan", "business-case", "competitive-analysis", "decision", "due-diligence", "go-to-market",
+              "market-entry", "product-strategy", "proposal", "strategy")
+WITH_OPTIONS = {"decision", "due-diligence", "market-entry"}  # the storylines that start with options to choose from
+TEMPLATES = REPO / "skills" / "ultimate-consulting-deck" / "templates"
 # the rules that run in strategy mode as in case mode and whose own fixture proves it there
 SHARED_RULES = ("U-C2", "U-Q1", "U-Q2", "U-R1", "U-R2", "U-R3", "U-T3", "U-W1")
 WEB_SOURCE = {"op": "add", "path": "/sources/-", "value": {
@@ -28,13 +33,6 @@ def _document() -> dict:
 
 def _patched(*ops: dict) -> dict:
     return jsonpatch.apply_patch(_document(), list(ops))
-
-
-def as_mode(document: dict, mode: str) -> dict:
-    """document in that mode, with neither the case questions nor the sections' links to them."""
-    story = {key: value for key, value in document["storyline"].items() if key != "questions"}
-    sections = [{key: value for key, value in section.items() if key != "question"} for section in document["sections"]]
-    return {**document, "meta": {**document["meta"], "mode": mode}, "storyline": story, "sections": sections}
 
 
 def _found(folder, document: dict) -> list:
@@ -176,3 +174,72 @@ def test_workbook_pages_are_the_pages_of_the_deck(tmp_path, name):
     index = _records(_book(out.with_name("deck-sources.xlsx"))["Index"], "Page")
     assert len(index) == len(document["slides"])
     assert all(record["Title"] in titles[int(record["Page"])] for record in index), (index, titles)
+
+
+def test_the_storylines_are_the_same_in_the_schema_and_the_templates():
+    schema = json.loads((REPO / "skills/ultimate-consulting-deck/scripts/ucd/spec/schema/core.schema.json").read_text(
+        encoding="utf-8"))
+    assert tuple(schema["properties"]["storyline"]["properties"]["type"]["enum"]) == STORYLINES
+    assert tuple(sorted(path.stem for path in (TEMPLATES / "strategy").glob("*.json"))) == STORYLINES
+
+
+@pytest.mark.parametrize("name", STORYLINES)
+def test_every_storyline_scaffolds_and_builds(tmp_path, name):
+    from ucd.spec.load import read_document
+    run = _run("new_spec.py", "--mode", "strategy", "--storyline", name, "--slug", "deck", "--dir", tmp_path)
+    assert run.returncode == 0, run.stderr
+    summary = _last_json(run.stdout)
+    root = tmp_path / "deck"
+    document = read_document(root)
+    assert summary == {"ok": True, "spec": str(root), "storyline": name, "sections": len(document["sections"]),
+                       "slides": len(document["slides"])}
+    assert document["storyline"]["type"] == name and document["meta"]["dividers"] is False
+    assert 3 <= summary["sections"] <= 7 and 8 <= summary["slides"] <= 13
+    assert {slide["status"] for slide in document["slides"]} == {"ghost"}
+    assert bool(document["registers"]["options"]) == (name in WITH_OPTIONS)
+    assert document["data_points"] == [] == document["sources"]  # a brief may give no numbers at all
+    assert _last_json(_run("check.py", root).stdout)["warns"] == 0
+    out = tmp_path / "out" / "deck.pptx"
+    built = _build(root, "--out", out)
+    assert built.returncode == 0, built.stderr
+    told = _summary(built)
+    assert told["ok"] is True and told["draft"] is False and told["fails"] == 0 == told["fit_warnings"], built.stderr
+    assert told["ghosts"] == [slide["id"] for slide in document["slides"]]
+    # the cover, the executive summary, the agenda, the slides and the end slide
+    assert told["slides"] == len(document["slides"]) + 4 and out.with_name("deck-sources.xlsx").is_file()
+
+
+def test_storyline_is_required_and_named(tmp_path):
+    base = ("--mode", "strategy", "--slug", "deck", "--dir", tmp_path)
+    _refused(_run("new_spec.py", *base), "--storyline", *STORYLINES)
+    _refused(_run("new_spec.py", *base, "--storyline", "pitch"), "'pitch'", *STORYLINES)
+    # an option of another mode is refused, not dropped without a word
+    _refused(_run("new_spec.py", *base, "--storyline", "decision", "--questions", 3), "--questions", "--mode case")
+    _refused(_run("new_spec.py", "--mode", "case", "--slug", "deck", "--questions", 1, "--storyline", "decision",
+                  "--dir", tmp_path), "--storyline", "--mode strategy")
+    assert list(tmp_path.iterdir()) == []
+
+
+def _sections(count: int) -> dict:
+    """base-case as a strategy deck of that many sections, each with one exec row and one of its slides."""
+    document = as_mode(_document(), "strategy")
+    ids = ["part-%d" % k for k in range(1, count + 1)]
+    rows = [{"label": "Point", "text": "Each part has its own message.", "section": name} for name in ids]
+    slides = [{**document["slides"][k % 9], "id": "slide-%d" % k, "section": name} for k, name in enumerate(ids)]
+    return {**document, "sections": [{"id": name, "title": "A part of the story"} for name in ids], "slides": slides,
+            "storyline": {**document["storyline"], "exec_rows": [*rows, document["storyline"]["exec_rows"][-1]]}}
+
+
+def test_a_strategy_deck_has_three_to_seven_sections(tmp_path):
+    for count, wrong in ((2, True), (3, False), (7, False), (8, True)):
+        found = [entry for entry in _found(tmp_path / str(count), _sections(count)) if entry[0] == "U-S1"]
+        assert [(pointer, "%d sections" % count in message) for _, pointer, message in found] == (
+            [("/sections", True)] if wrong else []), (count, found)
+
+
+def test_a_decision_deck_lists_its_options(tmp_path):
+    document = as_mode(_patched({"op": "replace", "path": "/registers/options", "value": []}), "strategy")
+    decision = {**document, "storyline": {**document["storyline"], "type": "decision"}}
+    assert "/registers/options" in [pointer for rule_id, pointer, _ in _found(tmp_path / "decision", decision)
+                                    if rule_id == "U-S1"]
+    assert "U-S1" not in _rules(tmp_path / "strategy", document)

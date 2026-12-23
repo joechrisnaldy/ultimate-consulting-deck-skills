@@ -1,0 +1,83 @@
+{
+  "answer": "[Insert what will be different at the end of the plan and why]",
+  "sections": [
+    {
+      "id": "today",
+      "title": "Where things stand",
+      "label": "Today",
+      "text": "[Insert what shape the business is in and what cannot wait]",
+      "slides": [
+        {
+          "id": "today-state",
+          "title": "[Insert what shape the business is in on the first day, good and bad]"
+        },
+        {
+          "id": "today-urgent",
+          "title": "[Insert what cannot wait and what happens if nobody acts on it]"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "title": "What must be true at the end",
+      "label": "End goal",
+      "text": "[Insert the few results people must see by the end]",
+      "slides": [
+        {
+          "id": "end-results",
+          "title": "[Insert the few results people must see by the end and their measures]"
+        }
+      ]
+    },
+    {
+      "id": "listen",
+      "title": "Listen and steady",
+      "label": "Listen",
+      "text": "[Insert whom to listen to first and what to hold steady meanwhile]",
+      "slides": [
+        {
+          "id": "listen-people",
+          "title": "[Insert whom to listen to first and what to find out from them]"
+        },
+        {
+          "id": "listen-steady",
+          "title": "[Insert what to hold steady while the plan is made and who holds it]"
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "title": "Decide and plan",
+      "label": "Decide",
+      "text": "[Insert the decisions to settle and the priorities that follow]",
+      "slides": [
+        {
+          "id": "decide-choices",
+          "title": "[Insert the decisions to settle in this phase and who makes each one]"
+        },
+        {
+          "id": "decide-priorities",
+          "title": "[Insert the priorities that come out of it and what is dropped]"
+        }
+      ]
+    },
+    {
+      "id": "act",
+      "title": "Act and show results",
+      "label": "Act",
+      "text": "[Insert the first changes people will notice and how progress is tracked]",
+      "slides": [
+        {
+          "id": "act-changes",
+          "title": "[Insert the first changes people will notice and who delivers each one]"
+        },
+        {
+          "id": "act-track",
+          "title": "[Insert how progress is tracked each week and when the plan changes]"
+        }
+      ]
+    }
+  ],
+  "bottom_line": "[Insert what to do next, in one sentence, with who does it and when]",
+  "options": []
+}

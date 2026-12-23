@@ -119,6 +119,20 @@
       "required": [],
       "additionalProperties": false,
       "properties": {
+        "type": {
+          "enum": [
+            "100-day-plan",
+            "business-case",
+            "competitive-analysis",
+            "decision",
+            "due-diligence",
+            "go-to-market",
+            "market-entry",
+            "product-strategy",
+            "proposal",
+            "strategy"
+          ]
+        },
         "answer": {
           "type": "string"
         },

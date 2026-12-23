@@ -1,0 +1,28 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/storyline/type",
+      "value": "decision"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/0/section",
+      "value": "s2"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/1/section",
+      "value": "s2"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/2/role",
+      "value": "backup"
+    }
+  ]
+]

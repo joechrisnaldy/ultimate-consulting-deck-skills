@@ -1,0 +1,83 @@
+{
+  "answer": "[Insert what the client gets from this work, by when and for how much]",
+  "sections": [
+    {
+      "id": "need",
+      "title": "What we heard",
+      "label": "Need",
+      "text": "[Insert what the client wants to achieve and what stands in the way]",
+      "slides": [
+        {
+          "id": "need-goal",
+          "title": "[Insert what the client wants to achieve, in the client's own terms]"
+        },
+        {
+          "id": "need-obstacle",
+          "title": "[Insert what stands in the way today and what it costs the client]"
+        }
+      ]
+    },
+    {
+      "id": "approach",
+      "title": "What we would do",
+      "label": "Approach",
+      "text": "[Insert how we would get the client there and why this way fits]",
+      "slides": [
+        {
+          "id": "approach-steps",
+          "title": "[Insert how we would get the client from here to there, step by step]"
+        },
+        {
+          "id": "approach-why",
+          "title": "[Insert why this approach fits the client better than the usual one]"
+        }
+      ]
+    },
+    {
+      "id": "outputs",
+      "title": "What you get and when",
+      "label": "Outputs",
+      "text": "[Insert what the client holds in hand at the end, and when]",
+      "slides": [
+        {
+          "id": "outputs-list",
+          "title": "[Insert what the client will hold in hand at the end of each step]"
+        },
+        {
+          "id": "outputs-dates",
+          "title": "[Insert how long the work takes and when the first useful result arrives]"
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "title": "Who does the work",
+      "label": "Team",
+      "text": "[Insert who leads the work and what is needed from the client]",
+      "slides": [
+        {
+          "id": "team-people",
+          "title": "[Insert who leads the work and what they have done that is like it]"
+        },
+        {
+          "id": "team-client",
+          "title": "[Insert what we need from the client's side and for how long]"
+        }
+      ]
+    },
+    {
+      "id": "terms",
+      "title": "Cost and terms",
+      "label": "Cost",
+      "text": "[Insert what the work costs and what that includes]",
+      "slides": [
+        {
+          "id": "terms-price",
+          "title": "[Insert what the work costs, what that includes and what it leaves out]"
+        }
+      ]
+    }
+  ],
+  "bottom_line": "[Insert what to do next, in one sentence, with who does it and when]",
+  "options": []
+}

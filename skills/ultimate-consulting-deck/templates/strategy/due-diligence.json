@@ -1,0 +1,91 @@
+{
+  "answer": "[Insert whether to go ahead, at what price and on which conditions]",
+  "sections": [
+    {
+      "id": "target",
+      "title": "What we would buy",
+      "label": "Target",
+      "text": "[Insert what the company does, how large it is and how it makes money]",
+      "slides": [
+        {
+          "id": "target-business",
+          "title": "[Insert what the company does, for whom and how large it is]"
+        },
+        {
+          "id": "target-money",
+          "title": "[Insert how the company makes its money and which part matters most]"
+        }
+      ]
+    },
+    {
+      "id": "market",
+      "title": "How good the market is",
+      "label": "Market",
+      "text": "[Insert how fast the market grows and how well it keeps new rivals out]",
+      "slides": [
+        {
+          "id": "market-growth",
+          "title": "[Insert how fast the market grows and what could slow it down]"
+        },
+        {
+          "id": "market-rivals",
+          "title": "[Insert how hard it is for a new rival to take this company's customers]"
+        }
+      ]
+    },
+    {
+      "id": "company",
+      "title": "How good the company is",
+      "label": "Company",
+      "text": "[Insert how sales and profit have moved and how loyal customers are]",
+      "slides": [
+        {
+          "id": "company-results",
+          "title": "[Insert how sales and profit have moved and what explains the change]"
+        },
+        {
+          "id": "company-customers",
+          "title": "[Insert how loyal the customers are and how much rests on the largest]"
+        }
+      ]
+    },
+    {
+      "id": "worth",
+      "title": "What it is worth",
+      "label": "Worth",
+      "text": "[Insert what the company is worth to us and what that rests on]",
+      "slides": [
+        {
+          "id": "worth-value",
+          "title": "[Insert what the company is worth to us and what that value rests on]"
+        },
+        {
+          "id": "worth-options",
+          "title": "[Insert whether to buy all of it, a part of it or nothing and why]"
+        }
+      ]
+    },
+    {
+      "id": "breakers",
+      "title": "What could break the deal",
+      "label": "Deal breakers",
+      "text": "[Insert the finding that would make us walk away]",
+      "slides": [
+        {
+          "id": "breakers-findings",
+          "title": "[Insert the finding that would make us walk away and how likely it is]"
+        },
+        {
+          "id": "breakers-checks",
+          "title": "[Insert what we must still check before signing and who checks it]"
+        }
+      ]
+    }
+  ],
+  "bottom_line": "Choose [Insert the option to choose], because [insert the reason that settles it]",
+  "options": [
+    "[Insert the option to choose]",
+    "[Insert the best of the other options]",
+    "[Insert a third option, such as doing nothing]"
+  ]
+}
