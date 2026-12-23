@@ -1,6 +1,6 @@
 ---
 name: ultimate-consulting-deck
-description: "Consulting-style PowerPoint decks from business cases: action titles, a source for every number, editable charts and a source workbook. Use for case study decks and case discussions."
+description: "Consulting-style PowerPoint decks: business case discussions, strategy decks, proposals, or one to five slides. Action titles, a source for every number, editable charts and a source workbook."
 license: MIT
 ---
 
@@ -51,14 +51,15 @@ What the user brings decides the mode. Confirm it at checkpoint 1.
 | Mode | The user brings | Status |
 |---|---|---|
 | **case** | A business case with discussion questions | Ready: follow `references/modes/case.md` |
-| **strategy** | A brief, a report, notes or data that need a storyline | coming in a later version |
+| **strategy** | A brief, a report, notes or data that need a storyline, with or without the slides | Ready: follow `references/modes/strategy.md` |
 | **deep** | A hard open problem to structure and solve | coming in a later version |
 | **restyle** | An existing `.pptx` to rebuild in this style | coming in a later version |
-| **quick** | A message or a topic, for a storyline or a single slide | coming in a later version |
+| **quick** | A message or a topic for one to five slides | Ready: follow `references/modes/quick.md` |
 
 If the material fits a mode that is not ready, say so in the first question of checkpoint 1: name that mode, say it is
-not ready, list the questions you would frame the material as in case mode, and wait for a yes. Offer this only when
-the material can honestly be framed as questions with answers.
+not ready, say what you can do instead, and wait for a yes. For an old deck, that is a new deck in strategy mode with the
+old one as its material: its pictures and layout are not carried over. For an open problem, it is a strategy deck on
+what is known so far, with what is not known marked as such.
 
 ## Two data rules, in every mode
 
@@ -83,7 +84,8 @@ Three actions need the user's yes every time, whatever the mode:
   `meta.outside_case_approvals`; the build then labels each slide that shows a number from it, and the workbook row,
   "Outside the case". For a fact in words alone, say in a footnote that it is from outside the case. A deck whose
   sources are all public has no case to be outside of, so nothing is labelled, but each source still needs the yes.
-- **strategy, deep, quick:** ask before searching or fetching, and say on which sites.
+- **strategy, deep, quick:** ask before searching or fetching, and say on which sites. Record each source the user
+  agrees to in `meta.research_approvals`; a web source that is not there fails the check.
 - **restyle:** no research unless the user asks for it.
 
 If you have no web tool, tell the user and carry on with placeholders.
@@ -92,7 +94,7 @@ If you have no web tool, tell the user and carry on with placeholders.
 
 If you have a tool for asking the user questions, use it; otherwise ask in plain text and wait for the answer. If you cannot ask the user, apply the defaults in references/defaults.md and list each one you applied in your final message.
 
-Stop for content decisions at the three checkpoints below and nowhere else. Ask at most 3 questions per round, each
+Stop for content decisions at the three checkpoints below and nowhere else; quick mode skips the second. Ask at most 3 questions per round, each
 with 2 or 3 suggested answers, your recommendation first. Ask the install question of step 0 alone and wait for the
 answer before checkpoint 1; it does not count. Do the work between checkpoints on your own.
 
@@ -100,14 +102,16 @@ The user sees the messages you write and the question itself. Command output, fi
 not count as shown. Before each checkpoint question, write out in a message what you are asking about, in full. Put the
 key facts in the question text too, since some tools show the question alone:
 
-- cp1: the audience and the decision you assume, and the mode when it is not the one the material fits.
+- cp1: the audience and the decision you assume, the storyline of a strategy deck, and the mode when it is not the one
+  the material fits.
 - cp2: the answer in one sentence.
 - cp3: how many of each: figures missing, numbers read from pictures, estimates, titles changed since checkpoint 2,
   warnings kept, judged rules left at `fail`, and pages you did not open.
 
 ## Workflow
 
-Read `references/workflow.md` before you start; it holds the detail of each step.
+Read `references/workflow.md` before you start; it holds the detail of each step. In quick mode, steps 5 and 6 are only
+the slide titles, shown at checkpoint 1.
 
 1. **Read the material.** Run `extract.py` on the user's files and read the text it writes, whole. Look at the
    pictures it saves when an exhibit is an image.
@@ -144,6 +148,8 @@ Each script takes `--help`, prints its findings on stderr and ends stdout with o
 python -I <skill>/scripts/check_env.py
 python -I <skill>/scripts/extract.py <file>... --work <folder>
 python -I <skill>/scripts/new_spec.py --mode case --slug <slug> --questions <N> [--slides-per-question 2|3|4] [--dir <folder>]
+python -I <skill>/scripts/new_spec.py --mode strategy --slug <slug> --storyline <type> [--dir <folder>]
+python -I <skill>/scripts/new_spec.py --mode quick --slug <slug> [--slides 1|2|3|4|5] [--dir <folder>]
 python -I <skill>/scripts/spec_help.py --list
 python -I <skill>/scripts/spec_help.py --kind <kind>
 python -I <skill>/scripts/spec_edit.py <spec file> <json pointer> '<json value>'
@@ -153,7 +159,7 @@ python -I <skill>/scripts/qa_render.py <deck>.pptx [--out <folder>]
 ```
 
 Without `--slides-per-question`, `new_spec.py` writes 3 slides for each question, however many questions there are; the
-table in `references/defaults.md` gives the number to pass.
+table in `references/defaults.md` gives the number to pass. `references/modes/strategy.md` lists the ten storyline types.
 
 Without `--out`, the deck goes to `$OUTPUT_DIR/<slug>.pptx` when `OUTPUT_DIR` is set, else to `./<slug>.pptx`. A file
 already at one of its names that this spec's builds did not write, or that was edited since, is not overwritten: it is
@@ -211,6 +217,8 @@ Open a file when its step needs it, not before.
 |---|---|
 | `references/workflow.md` | Each step in detail, helper-agent briefs, and what to do when a step fails |
 | `references/modes/case.md` | The structure of a case deck, slide by slide |
+| `references/modes/strategy.md` | The ten storylines, how to choose one, and what each section must prove |
+| `references/modes/quick.md` | One to five slides with nothing around them |
 | `references/defaults.md` | The default for each question, with the id to record |
 | `references/spec-guide.md` | The spec format: storyline, registers, numbers, slides, layouts |
 | `references/components.md` | Every body kind, with its fields and an example |

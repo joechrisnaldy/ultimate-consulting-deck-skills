@@ -24,13 +24,15 @@ Never write `answer` for something the user did not say.
 
 | Id | Question | Default |
 |---|---|---|
-| `cp1-mode` | Which mode? | `case` when the material is a case with questions. With no question in it, propose the questions you would frame it as, as `SKILL.md` says. If nobody can answer, stop and say which later mode it fits. |
-| `cp1-audience` | Who reads it, and what do they decide? | The person or board the case names, deciding the case's main question. If it names nobody, the company's leadership. |
+| `cp1-mode` | Which mode? | `case` when the material is a case with questions, `quick` when the user asks for one to five slides, else `strategy`. If the user wants an old deck rebuilt or an open problem solved, stop and say which later mode it fits. |
+| `cp1-storyline` | Strategy: which storyline? | The type whose reader must do what this reader must do, from the table in `strategy.md`. If nothing says what they must do, `decision` when the material names options, else `strategy`. |
+| `cp1-message` | Quick: what must each slide say? | The strongest message the material proves. |
+| `cp1-audience` | Who reads it, and what do they decide? | The person or board the material names, deciding its main question. If it names nobody, the company's leadership. |
 | `cp1-length` | How long? | The table below. |
-| `cp1-outside-data` | May outside facts be used? | No. The case only, with a placeholder where a needed figure is missing. |
+| `cp1-outside-data` | May outside facts be used? | No. The user's material only, with a placeholder where a needed figure is missing. |
 | `cp1-theme` | Which theme? | `jc`, the only one in this version. |
 
-Default length, counting the cover, executive summary, agenda, dividers and end slide:
+Default length of a case deck, counting the cover, executive summary, agenda, dividers and end slide:
 
 | Questions | Slides per question | Deck |
 |---|---|---|
@@ -45,9 +47,14 @@ Default length, counting the cover, executive summary, agenda, dividers and end 
 `new_spec.py` takes at most 9 questions: the executive summary has no room for more, so the deck could never be final.
 Merge questions that share an answer, or make two decks, and say so in the final message.
 
-A short case gives a short deck. Do not pad it to reach a number.
+A strategy deck keeps the slides of its storyline, 12 to 14 with the cover, executive summary, agenda and end slide. A
+quick deck has one slide, unless the user asks for more, up to five.
+
+Short material gives a short deck. Do not pad it to reach a number.
 
 ## Checkpoint 2: storyline
+
+A quick deck has no checkpoint 2, so leave `cp2` out.
 
 | Id | Question | Default |
 |---|---|---|

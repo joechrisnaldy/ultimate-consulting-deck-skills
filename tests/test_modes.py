@@ -280,3 +280,47 @@ def test_a_quick_spec_copied_from_a_case_is_told_what_is_not_drawn(tmp_path):
     found = [(pointer, message) for rule_id, pointer, message in _found(tmp_path / "left", left) if rule_id == "U-S2"]
     assert [pointer for pointer, _ in found] == ["/sections", "/storyline/exec_rows"]
     assert all("does not draw" in message for _, message in found)
+
+
+REFERENCES = TEMPLATES.parent / "references"
+
+
+def _rows(text: str) -> list:
+    """The cells of each table row of a guide."""
+    return [[cell.strip() for cell in line.strip().strip("|").split("|")]
+            for line in text.splitlines() if line.startswith("|")]
+
+
+def test_guides_name_every_mode_that_works(monkeypatch):
+    monkeypatch.syspath_prepend(str(TEMPLATES.parent / "scripts"))
+    import new_spec
+    skill = (TEMPLATES.parent / "SKILL.md").read_text(encoding="utf-8")
+    status = {row[0].strip("*"): row[2] for row in _rows(skill) if row[0].startswith("**")}
+    assert set(status) == set(new_spec.MODES)
+    ready = {mode for mode, said in status.items() if said.startswith("Ready")}
+    assert ready == set(new_spec.OWN_OPTIONS) == {path.stem for path in (REFERENCES / "modes").glob("*.md")}
+    for mode in ready:
+        assert "`references/modes/%s.md`" % mode in status[mode] and "new_spec.py --mode %s " % mode in skill, mode
+    assert all("later version" in status[mode] for mode in set(status) - ready)
+
+
+def test_the_strategy_guide_lists_each_storyline_with_its_sections():
+    guide = (REFERENCES / "modes" / "strategy.md").read_text(encoding="utf-8")
+    listed = {row[0].strip("`"): row[-1] for row in _rows(guide) if row[0].strip("`") in STORYLINES}
+    assert set(listed) == set(STORYLINES)
+    for name, said in listed.items():
+        story = json.loads((TEMPLATES / "strategy" / (name + ".json")).read_text(encoding="utf-8"))
+        assert said == "; ".join(section["title"] for section in story["sections"]), name
+
+
+def test_the_checks_guide_gives_the_modes_of_each_rule():
+    from ucd.checks.core import REGISTRY
+    said = {row[0]: row[2] for row in _rows((REFERENCES / "checks.md").read_text(encoding="utf-8"))
+            if row[0] in REGISTRY}
+    assert set(said) == set(REGISTRY)
+    modes = {rule_id: info.modes for rule_id, info in REGISTRY.items()}
+    prefix = {("case",): "case: ", ("case", "strategy"): "case, strategy: ", ("strategy",): "strategy: ",
+              ("quick",): "quick: ", ("case", "strategy", "deep", "restyle"): "not quick: "}
+    for rule_id, text in said.items():
+        started = [start for start in prefix.values() if text.startswith(start)]
+        assert started == ([prefix[modes[rule_id]]] if modes[rule_id] in prefix else []), (rule_id, text)

@@ -12,6 +12,21 @@ restraint.
 - Vary the shape of the sentences. A run of titles joined with "so" or split by a colon becomes a drone.
 - If a title states a count, as in "three levers", show exactly that many.
 
+Which sentence to write follows from what the slide proves. These are shapes to adapt, never to repeat down a deck:
+
+| The slide proves | A title that says it |
+|---|---|
+| A cause | Late deliveries, not prices, drive most customers away |
+| A size | Three routes bring in {top_share} of the profit |
+| A change | Repeat orders fell to {repeat_now} once the loyalty card ended |
+| A comparison | We answer in {our_days}, and the fastest rival needs {rival_days} |
+| A choice | A partner gets us into the market a year sooner than a plant of our own |
+| A price to pay | Going first costs {pilot_cost} and buys a year without rivals |
+| A condition | The plan pays only if at least half of the stores keep their staff |
+| A next step | Two stores can start in March with the people they have |
+
+An action or a finding makes a title; a topic does not. "Market overview", "Key risks" and "Next steps" are labels.
+
 ## Text
 
 - American English. Speak as "we" for the team and by name for the company.

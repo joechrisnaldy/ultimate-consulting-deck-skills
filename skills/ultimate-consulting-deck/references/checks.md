@@ -15,7 +15,8 @@ fit, apart from titles (U-T2, U-T3).
 ## Rules on the spec
 
 Each finding comes with a pointer and a fix, so this table is for understanding a rule, not for looking up every
-message. `check.py --list-rules` prints the ids. Rules marked "case" run in case mode only.
+message. `check.py --list-rules` prints the ids and the modes. A rule that does not run in every mode starts with the
+modes it runs in; "not quick" is every mode but quick.
 
 | Rule | Level | What it asks for |
 |---|---|---|
@@ -26,14 +27,14 @@ message. `check.py --list-rules` prints the ids. Rules marked "case" run in case
 | A-07 | fail | Every other reference resolves: data points, sources, inputs, tokens in the text and in a data point's `label`, `basis` and `assumptions`; a derived number lists its inputs in `derived_from`, unless it is an estimate resting on assumptions alone |
 | A-09 | warn | With 8 or more titles, their sentence shapes vary |
 | A-12 | warn | A slide shows enough text to stand alone (about 300 characters with a chart or table, 450 without) and at most 1,300 |
-| B-04 | fail | Each section has exactly one executive summary row |
+| B-04 | fail | not quick: each section has exactly one executive summary row |
 | B-08 | fail | A `calc` gives its value within 1%, names only ids listed in `derived_from`, and is not built on itself; a number with a `calc` has a source of kind `derived`; an estimate has `calc`, `assumptions` and `basis`. Warnings: a worked-out number has no `calc`, a `calc` types a rate or adds two units, or the slide and the workbook would show different figures |
 | D5 | fail | No quantity is typed by hand in prose, and no scale word follows a `{token}` that prints one |
 | V-01 | fail | The value of a quoted number is in its excerpt, in the same scale; if the excerpt holds no figure, this is a warning. So is a figure the excerpt gives as a percentage or a negative and the point does not, and a value the slide would round because `decimals` is not set. A number read off a picture that its `locator` names needs no excerpt |
 | V-02 | warn | The excerpt's currency and year match the data point's |
 | U-T1 | fail | Titles have 8 to 20 words and no final period |
 | U-T2 | fail | Titles fit two lines, and the last line has more than one word |
-| U-T3 | fail | case: the executive summary title, prefix included, fits the same way |
+| U-T3 | fail | not quick: the executive summary title, prefix included, fits the same way |
 | U-P1 | fail | No long dashes anywhere; use a comma, a colon, a semicolon or parentheses, and in an excerpt a plain hyphen |
 | U-P2 | fail | No `[Insert` text is left once every slide is filled |
 | U-P3 | fail | Every content slide has a source line |
@@ -42,16 +43,18 @@ message. `check.py --list-rules` prints the ids. Rules marked "case" run in case
 | U-N3 | fail | At most two declared literals per slide, each with a reason, and every entry of `meta.names` is a name, not a quantity, or says why it is a name; no name of a section, option, risk or lever types a quantity |
 | U-N4 | warn | A filled slide holds no placeholder; one that does is tagged "ILLUSTRATIVE: DATA NEEDED" |
 | U-C1 | fail | case: each question has its own section, with 2 to 4 content slides |
-| U-C2 | fail | case: the last executive summary row is labelled Bottom line |
-| U-C3 | fail | case: a decision question has at least 3 options |
-| U-C4 | fail | case: exactly one option wins, and the Bottom line names it in the register's words; capitals do not matter. Each `options_matrix` that holds the winner on a content slide has it as `win` |
-| U-R1 | fail | case: levers address risks that exist |
-| U-R2 | fail | case: every risk rated Medium-High or High before action has a lever |
-| U-R3 | fail | case: a risk rated higher after action has a note saying why |
-| U-W1 | fail | case: every web source has the user's recorded yes |
+| U-C2 | fail | not quick: the last executive summary row is labelled Bottom line |
+| U-C3 | fail | case, strategy: a choice has at least 3 options. A case deck has a choice when it has a decision question, a strategy deck when it lists any option |
+| U-C4 | fail | case, strategy: when there is a choice, exactly one option wins, and the Bottom line names it in the register's words; capitals do not matter. Each `options_matrix` that holds the winner on a content slide has it as `win` |
+| U-R1 | fail | Levers address risks that exist |
+| U-R2 | fail | Every risk rated Medium-High or High before action has a lever |
+| U-R3 | fail | A risk rated higher after action has a note saying why |
+| U-S1 | fail | strategy: `storyline.type` is set, the deck has 3 to 7 sections with 1 to 5 content slides each, every content slide names a section, and a `decision` deck lists options |
+| U-S2 | fail | quick: the deck has 1 to 5 content slides, and no sections and no executive summary rows, which it would not draw |
+| U-W1 | fail | Every web source has the user's recorded yes, in `meta.outside_case_approvals` in case mode and in `meta.research_approvals` in any other |
 | U-L1 | fail | Source links are plain http or https addresses |
-| U-Q1 | fail | case: a filled deck has a verdict, with a note, for every judged rule |
-| U-Q2 | fail | case: a filled deck has all three checkpoints recorded |
+| U-Q1 | fail | A filled deck has a verdict, with a note, for every judged rule |
+| U-Q2 | fail | A filled deck has its checkpoints recorded: cp1 and cp3 in quick mode, all three in any other |
 
 `SCHEMA` means the JSON itself is wrong, such as a missing field or one that does not exist. Fix that first, since it
 often causes the rest. `RULE-CRASH` means a rule broke down; report it to the user.

@@ -11,7 +11,7 @@ harbour/
 ```
 
 The cover, executive summary, agenda, dividers and end slide are made from `deck.json`; they have no file of their
-own. A field that is not listed here is refused by the check.
+own, and a quick deck has none of them. A field that is not listed here is refused by the check.
 
 ## deck.json
 
@@ -21,23 +21,26 @@ own. A field that is not listed here is refused by the check.
 
 | Field | Use |
 |---|---|
-| `mode` | `case` |
+| `mode` | `case`, `strategy` or `quick` |
 | `title` | The cover title. The end slide does not repeat it: its title is always "Thank you" |
 | `kicker` | The short line above the title on both the cover and the end slide, such as the kind of discussion |
 | `footer` | Small text at the bottom of each slide |
 | `theme` | `jc` |
-| `outside_case_approvals` | One `{"source_id", "note"}` per web source the user agreed to |
+| `dividers` | `false` leaves out the slide that opens each section; the agenda and the small section name on each slide stay. The strategy scaffold sets it; left out, there are dividers. A quick deck never has them |
+| `outside_case_approvals` | Case mode: one `{"source_id", "note"}` per web source the user agreed to |
+| `research_approvals` | The same, in every other mode |
 | `names` | Names that hold a number, such as `["Switch 2", "PS5"]`, which any text may then use. Names only: the check refuses a quantity such as "2 ports". A real name that reads as one, such as 3M or Industry 4.0, needs a reason: `{"text": "3M", "why": "Company name"}` |
 | `max_slides`, `language`, `outside_case_allowed` | A record of what was agreed. No script enforces them, so you must. |
 
 **inputs**: one `{"id", "file", "kind", "text_path"}` per file, as in `inventory.json`. `text_path` is read from the
 spec folder; leave it out for a file that gave no text.
 
-**storyline**
+**storyline** (a quick deck needs none, and may not have `exec_rows`)
 
+- `type`: strategy mode only, and required there: one of the ten storylines in `strategy.md`.
 - `answer`: the whole deck's answer in one sentence. The executive summary slide is titled "Executive summary: " plus
   this text, and the whole must fit two lines, so keep it short.
-- `questions`: `{"id", "text", "kind", "section"}`. `text` is the question as the case words it, though a quantity in
+- `questions`: case mode only: `{"id", "text", "kind", "section"}`. `text` is the question as the case words it, though a quantity in
   it still has to be a token. `kind` is `decision`, `risk` or `analysis`; the scaffold sets `analysis`, so change it
   where it applies.
 - `exec_rows`: `{"label", "text", "section"}`, one per section, then a last row labelled `Bottom line` with no
@@ -45,12 +48,14 @@ spec folder; leave it out for a file that gave no text.
 - `governing_thought` (one text) and `next_steps` (a list of texts): notes for you. They are checked for typed numbers
   but no slide draws them.
 
-**sections**: `{"id", "title", "question"}`. Each question has its own section, and the two name each other. The title
-goes on the agenda and the divider.
+**sections**: `{"id", "title", "question"}`. In case mode each question has its own section, and the two name each
+other; in strategy mode there is no `question`. The title goes on the agenda and the divider. A quick deck has no
+sections.
 
 **registers** hold what several slides share, so it is written once:
 
-- `options`: `{"id", "name", "winner"}`, with `winner` true on exactly one.
+- `options`: `{"id", "name", "winner"}`, with `winner` true on exactly one. Leave the list empty when the deck compares
+  none.
 - `risks`: `{"id", "name", "inherent", "residual", "evidence", "note", "further_actions"}`. The ratings are `Low`,
   `Medium`, `Medium-High` or `High`. Only `note` may be left out; `further_actions` may be an empty list.
 - `levers`: `{"id", "name", "addresses", "items"}`, each item `{"name", "desc", "addresses"}`. `addresses` lists risk
@@ -208,7 +213,7 @@ counts as words, as in "three levers".
 | Field | Use |
 |---|---|
 | `role` | Required: `content`, or `backup` for a slide after the end slide |
-| `section` | The section it belongs to |
+| `section` | The section it belongs to; left out in a quick deck |
 | `status` | Required: `ghost` while planned, `filled` when done. A `filled` slide needs a `body`. |
 | `title` | The finding, in 8 to 20 words, no period |
 | `highlight` | The words or number the slide is about, for the check only: it must appear in the title or the body, capitals aside, and it colours nothing. Colour comes from the component, such as the `highlight` inside a chart's own body or the winning option. |
