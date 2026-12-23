@@ -1,0 +1,181 @@
+{
+  "spec_version": "1.0",
+  "meta": {
+    "mode": "strategy",
+    "title": "Nintendo Switch 2: a product strategy to move Switch players first",
+    "kicker": "Product strategy",
+    "footer": "Sample analysis, not affiliated with Nintendo",
+    "theme": "jc",
+    "dividers": false,
+    "max_slides": 12,
+    "research_approvals": [
+      {
+        "source_id": "src-units",
+        "note": "User approved official filings and press on 2026-12-22"
+      },
+      {
+        "source_id": "src-titles",
+        "note": "User approved official filings and press on 2026-12-22"
+      },
+      {
+        "source_id": "src-explain",
+        "note": "User approved official filings and press on 2026-12-22"
+      },
+      {
+        "source_id": "src-brief",
+        "note": "User approved official filings and press on 2026-12-22"
+      },
+      {
+        "source_id": "src-qa",
+        "note": "User approved official filings and press on 2026-12-22"
+      },
+      {
+        "source_id": "src-fy26",
+        "note": "User approved official filings and press on 2026-12-22"
+      },
+      {
+        "source_id": "src-h1p",
+        "note": "User approved official filings and press on 2026-12-22"
+      },
+      {
+        "source_id": "src-price",
+        "note": "User approved official filings and press on 2026-12-22"
+      },
+      {
+        "source_id": "src-sony",
+        "note": "User approved official filings and press on 2026-12-22"
+      }
+    ],
+    "names": [
+      "Switch 2",
+      "PS5",
+      "Mario Kart 8 Deluxe"
+    ]
+  },
+  "inputs": [],
+  "storyline": {
+    "type": "product-strategy",
+    "answer": "Nintendo should make moving Switch players to Switch 2 its first job until FY29",
+    "exec_rows": [
+      {
+        "label": "Users",
+        "section": "users",
+        "text": "We infer that most of the {pl26} yearly players have yet to move, as Switch 2 has sold {ltd_sw2}. Both consoles play Switch games, so few need to hurry"
+      },
+      {
+        "label": "Today",
+        "section": "today",
+        "text": "To meet the FY27 forecast (the year to March 2027), Switch 2 must sell {h2_need} consoles by March. For October to March it also implies {sw_loss} fewer Switch games than a year earlier, and only {s2_win} more on Switch 2"
+      },
+      {
+        "label": "Direction",
+        "section": "direction",
+        "text": "Raise Switch 2 from {fc_sh} of games sold, outside bundles, in the FY27 forecast to half in FY28, and sell at least the {paid26} games of FY26 in total"
+      },
+      {
+        "label": "Scope",
+        "section": "scope",
+        "text": "Build upgrade packs, store credit, better versions and games on both systems. Leave out a {cut} price cut, which costs about {cut_cost} of profit a year if no extra consoles sell"
+      },
+      {
+        "label": "Measures",
+        "section": "measures",
+        "text": "Watch the Switch 2 share, total games, consoles and players. Change course if Switch 2 games end FY27 below the {fc_s2sw} in Nintendo's own forecast"
+      },
+      {
+        "label": "Bottom line",
+        "text": "Approve the plan in January 2027: test store credit in one country, choose the next upgrade packs and hold the price. Go wider in May 2027 only if the test shows that a move pays"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "users",
+      "title": "Who we serve"
+    },
+    {
+      "id": "today",
+      "title": "How the product does today"
+    },
+    {
+      "id": "direction",
+      "title": "Where it should go"
+    },
+    {
+      "id": "scope",
+      "title": "What we build and leave out"
+    },
+    {
+      "id": "measures",
+      "title": "How we will know"
+    }
+  ],
+  "registers": {
+    "options": [],
+    "risks": [],
+    "levers": []
+  },
+  "qa": {
+    "judged": {
+      "B-01": {
+        "verdict": "pass",
+        "note": "Closest: page 4; its title gives the players and the consoles, but the reason, 'More than this many would have to share each console', is in the body. The conclusion itself, 'Most players have yet to move', is in the title"
+      },
+      "B-02": {
+        "verdict": "pass",
+        "note": "Closest: page 7, with a chart and four rows; the chart shows the share, and the rows run from 'Half means about' to 'Strongest objection'. Each row opens with its point in bold"
+      },
+      "B-03": {
+        "verdict": "pass",
+        "note": "Closest: page 9, five ideas in one table; all of them answer one question, what stays out of the plan, and each has its own 'What would reopen it'"
+      },
+      "B-07": {
+        "verdict": "pass",
+        "note": "Closest: page 4; without 129M and 26.4M the title still says that most players have yet to move. Page 6 still says that the fall on Switch is larger than the rise on Switch 2"
+      },
+      "B-11": {
+        "verdict": "pass",
+        "note": "Closest: page 10, 'Release those packs', which needs the cell to its left, 'Choose the best sellers that get the next upgrade packs'; the row is read from left to right"
+      },
+      "G-01": {
+        "verdict": "pass",
+        "note": "Read in order: most have not moved, the forecast needs sales, games fall, aim for half, build four things, leave out a price cut, test first, watch the results. Closest to a jump: page 6 to page 7, bridged by the last column, 48.0%"
+      },
+      "G-02": {
+        "verdict": "pass",
+        "note": "Page 5 'above last year' is 10.0M against 9.5M in the chart; 'a higher price' is $499.99 against $449.99 on page 4. Page 11 shows 187M for the latest year and page 7 the 172M of FY26, each with its period. May 2027 is the same on pages 2, 10 and 11"
+      },
+      "G-03": {
+        "verdict": "pass",
+        "note": "Strongest objection: what is a move worth? Page 7 answers that our sources do not show it and makes the wider launch wait for the test. Closest overlap: 'Better versions' and 'Games come along' on page 8; the first is new features, the second keeps old purchases"
+      },
+      "G-04": {
+        "verdict": "pass",
+        "note": "Page 2 gives the 60.0M trigger and 'only if the test shows that a move pays'. The other triggers, such as 7.4M consoles, are on pages 9 and 11 and named in short on page 2 as 'consoles and players'"
+      },
+      "G-05": {
+        "verdict": "pass",
+        "note": "Page 5 compares four half-years in columns, page 6 walks from 98.2M to 76.2M, page 7 compares four shares. Closest: page 7, where the highlighted column is implied by a forecast; its label says 'Implied to Mar 2027'"
+      },
+      "TITLES-ONLY": {
+        "verdict": "pass",
+        "note": "The eight titles give the problem, the goal, the plan and the test. A newcomer may not know FY28; page 2 defines FY27 and page 10 says 'FY28 is the year to March 2028'"
+      },
+      "V-02-JUDGED": {
+        "verdict": "pass",
+        "note": "35.0M and 13.0M (pages 2, 6) are October to March on October to March, bundles out on both sides. Shares (pages 2, 4, 7, 11) leave out bundles. The cost of the cut (pages 2, 9) says 'if no extra consoles sell'. 129M (pages 2, 4, 11) counts accounts, not people, as page 4 notes. 7.9M and 16.8M (page 7) rest on the FY27 forecast being met, as the row says"
+      }
+    },
+    "checkpoints": {
+      "cp1": {
+        "default_id": "cp1-audience"
+      },
+      "cp2": {
+        "default_id": "cp2-storyline"
+      },
+      "cp3": {
+        "answer": "The owner approved the slides on 2026-12-23"
+      }
+    }
+  }
+}

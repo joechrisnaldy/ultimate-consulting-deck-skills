@@ -1,0 +1,79 @@
+{
+  "id": "plan",
+  "role": "content",
+  "section": "measures",
+  "status": "filled",
+  "title": "Start by testing the credit in one country, because new games take years to arrive",
+  "highlight": "testing the credit",
+  "layout": "full",
+  "body": {
+    "kind": "plan_grid",
+    "phases": [
+      "January to March 2027",
+      "FY28",
+      "FY29"
+    ],
+    "tracks": [
+      {
+        "label": "Store team",
+        "bullets": [
+          [
+            "Test the credit in one country",
+            "Show Switch 2 gains on each game page"
+          ],
+          [
+            "Offer the credit more widely if the test works"
+          ],
+          [
+            "End the credit once most players have moved"
+          ]
+        ]
+      },
+      {
+        "label": "Game studios",
+        "bullets": [
+          [
+            "Choose the best sellers that get the next upgrade packs"
+          ],
+          [
+            "Release those packs",
+            "Release family games on both systems"
+          ],
+          [
+            "Keep both systems until most players have moved"
+          ]
+        ]
+      },
+      {
+        "label": "Leadership",
+        "bullets": [
+          [
+            "Approve the plan and hold the price",
+            "Review October to December console sales"
+          ],
+          [
+            "Decide in May 2027 whether the credit goes wider",
+            "Decide on a cheaper model"
+          ],
+          [
+            "Set the next goal"
+          ]
+        ]
+      }
+    ],
+    "milestones": [
+      {
+        "phase": "January to March 2027",
+        "label": "Test read at the May 2027 results"
+      },
+      {
+        "phase": "FY28",
+        "label": "Goal checked at the May 2028 results"
+      }
+    ]
+  },
+  "source": "Source: Nintendo, Q&A, November 2026; team analysis",
+  "footnotes": [
+    "FY28 is the year to March 2028. Dates are proposals, and result dates assume that Nintendo reports in May as it did in 2026."
+  ]
+}

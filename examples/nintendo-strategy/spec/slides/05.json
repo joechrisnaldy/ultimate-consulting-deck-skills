@@ -1,0 +1,55 @@
+{
+  "id": "build",
+  "role": "content",
+  "section": "scope",
+  "status": "filled",
+  "title": "Build four things for the move: games that come along, credit, better versions and two-system releases",
+  "highlight": "credit",
+  "count_word": 4,
+  "layout": "full",
+  "body": {
+    "kind": "four_columns",
+    "columns": [
+      {
+        "head": "Games come along",
+        "icon": "package",
+        "bullets": [
+          "Lead every offer with one message: Switch 2 plays Switch games",
+          "Extend paid upgrade packs to more best sellers"
+        ],
+        "implication": "Games already bought keep their value"
+      },
+      {
+        "head": "Credit for moving",
+        "icon": "wallet",
+        "bullets": [
+          "Give store credit to account holders who move from Switch to Switch 2",
+          "A {credit} credit equals the sales of about {credit_games} games, so test it in one country first"
+        ],
+        "implication": "Only players who move get it, though some would have moved anyway"
+      },
+      {
+        "head": "Better versions",
+        "icon": "rocket",
+        "bullets": [
+          "Show in the store what each game gains on Switch 2",
+          "Put new features for old favorites on Switch 2 first"
+        ],
+        "implication": "There is a reason to move now"
+      },
+      {
+        "head": "Releases on both",
+        "icon": "split",
+        "bullets": [
+          "Bring family games to both systems through FY29: a change of course, as Nintendo now lists two titles for the Switch",
+          "Start with ports and partner games"
+        ],
+        "implication": "Total games can hold while players move"
+      }
+    ]
+  },
+  "source": "Source: Nintendo, results material, policy briefing and Q&A, November 2026; team analysis",
+  "footnotes": [
+    "Nintendo already sells upgrade packs; we propose more. The cost of the credit is not estimated. If every buyer claimed it, it would cost as much as the price cut on the next page; the test must show how much less."
+  ]
+}

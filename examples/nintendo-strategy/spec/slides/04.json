@@ -1,0 +1,68 @@
+{
+  "id": "goal",
+  "role": "content",
+  "section": "direction",
+  "status": "filled",
+  "title": "Make Switch 2 the home of half of all games sold in FY28, without selling fewer than in FY26",
+  "highlight": "half",
+  "layout": "split_60",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "column_bar",
+        "name": "Switch 2 share of games sold, outside bundles",
+        "unit": "% of games",
+        "categories": [
+          "Apr to Sep 2025",
+          "Oct 2025 to Mar 2026",
+          "Apr to Sep 2026",
+          "Implied to Mar 2027"
+        ],
+        "points": [
+          {
+            "data_ref": "sh_h1p"
+          },
+          {
+            "data_ref": "sh_h2p"
+          },
+          {
+            "data_ref": "sh_h1"
+          },
+          {
+            "data_ref": "sh_h2"
+          }
+        ],
+        "highlight": "Implied to Mar 2027"
+      },
+      "right": {
+        "kind": "icon_rows",
+        "items": [
+          {
+            "icon": "target",
+            "label": "Half means about {goal_s2} Switch 2 games",
+            "text": "The forecast for the whole of FY27 is {fc_s2sw}, or {fc_sh} of games, though it leaves {sh_h2} for October to March"
+          },
+          {
+            "icon": "route",
+            "label": "What it would take",
+            "text": "About {need28} more consoles in FY28 if the FY27 forecast is met and games per console hold at {rate27}. With {drop} fewer games per console, it takes {need28_low}"
+          },
+          {
+            "icon": "scale",
+            "label": "The share needs a partner",
+            "text": "It also rises when Switch sales collapse, so total games must hold at the {paid26} of FY26, above the {paid27} forecast for FY27"
+          },
+          {
+            "icon": "quote",
+            "label": "Strongest objection",
+            "text": "What is a move worth? Our sources do not show it, so the test must prove that players buy more after moving before the credit goes wider"
+          }
+        ]
+      }
+    }
+  },
+  "source": "Source: Nintendo, results material, November 2026; team analysis",
+  "footnotes": [
+    "Last column: FY27 forecast less the first half. Downloaded Switch 2 Edition games count as Switch games. Switch 2 went on sale in June 2025."
+  ]
+}

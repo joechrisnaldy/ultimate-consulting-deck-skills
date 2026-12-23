@@ -1,0 +1,68 @@
+{
+  "id": "consoles",
+  "role": "content",
+  "section": "today",
+  "status": "filled",
+  "title": "Nintendo's forecast needs {h2_need} Switch 2 sales by March, above last year and at a higher price",
+  "highlight": "{h2_need}",
+  "layout": "split_60",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "column_bar",
+        "name": "Switch 2 consoles sold in each half-year",
+        "unit": "million units",
+        "categories": [
+          "Jun to Sep 2025",
+          "Oct 2025 to Mar 2026",
+          "Apr to Sep 2026",
+          "Needed by Mar 2027"
+        ],
+        "points": [
+          {
+            "data_ref": "hw_h1_26"
+          },
+          {
+            "data_ref": "h2_last"
+          },
+          {
+            "data_ref": "hw_h1_27"
+          },
+          {
+            "data_ref": "h2_need"
+          }
+        ],
+        "highlight": "Needed by Mar 2027"
+      },
+      "right": {
+        "kind": "icon_rows",
+        "items": [
+          {
+            "icon": "down",
+            "label": "The launch rush has passed",
+            "text": "Sales from April to September fell {hw_drop} on the launch period a year earlier"
+          },
+          {
+            "icon": "calendar",
+            "label": "The holiday quarter decides",
+            "text": "Last year {hw_q3} of the {h2_last} sold from October to December. The same pattern now needs {q3_need}"
+          },
+          {
+            "icon": "scale",
+            "label": "The market is not helping",
+            "text": "PS5 sales fell too, from {ps5_h1p} to {ps5_h1} over the same six months"
+          },
+          {
+            "icon": "users",
+            "label": "Current players are a likely source",
+            "text": "Yearly players have not grown since 2024. Our sources do not say how many buyers already owned a Switch"
+          }
+        ]
+      }
+    }
+  },
+  "source": "Source: Nintendo, results material and policy briefing, November 2026, and price notice, May 2026; Sony, supplement, November 2026; team analysis",
+  "footnotes": [
+    "Units are sales by Nintendo, mostly to retailers. The higher price refers to the U.S. from September 2026."
+  ]
+}

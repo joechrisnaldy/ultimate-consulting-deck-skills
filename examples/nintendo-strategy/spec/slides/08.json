@@ -1,0 +1,120 @@
+{
+  "id": "signals",
+  "role": "content",
+  "section": "measures",
+  "status": "filled",
+  "title": "Nintendo's results by May 2027 will show whether Switch 2 gains while total games hold",
+  "highlight": "Switch 2",
+  "layout": "full",
+  "body": {
+    "kind": "table",
+    "columns": [
+      "Measure",
+      "Latest",
+      "Target",
+      "We change course if"
+    ],
+    "aligns": [
+      "l",
+      "l",
+      "l",
+      "l"
+    ],
+    "rows": [
+      [
+        {
+          "kind": "bold",
+          "text": "Switch 2 share of games sold"
+        },
+        {
+          "kind": "txt",
+          "text": "{sh_h1}, April to September 2026"
+        },
+        {
+          "kind": "txt",
+          "text": "Half in FY28"
+        },
+        {
+          "kind": "txt",
+          "text": "Switch 2 games end FY27 below the {fc_s2sw} forecast"
+        }
+      ],
+      [
+        {
+          "kind": "bold",
+          "text": "Games sold on both systems"
+        },
+        {
+          "kind": "txt",
+          "text": "{ttm_x}, year to September 2026"
+        },
+        {
+          "kind": "txt",
+          "text": "At least the {paid26} of FY26, in FY28"
+        },
+        {
+          "kind": "txt",
+          "text": "FY27 ends below the {paid27} forecast"
+        }
+      ],
+      [
+        {
+          "kind": "bold",
+          "text": "Switch 2 consoles sold"
+        },
+        {
+          "kind": "txt",
+          "text": "{hw_h1_27}, April to September 2026"
+        },
+        {
+          "kind": "txt",
+          "text": "{fc_hw} in FY27, as forecast"
+        },
+        {
+          "kind": "txt",
+          "text": "Fewer than about {q3_need} sell from October to December 2026"
+        }
+      ],
+      [
+        {
+          "kind": "bold",
+          "text": "Yearly players"
+        },
+        {
+          "kind": "txt",
+          "text": "{pl26}, year to September 2026"
+        },
+        {
+          "kind": "txt",
+          "text": "No fall"
+        },
+        {
+          "kind": "txt",
+          "text": "The number falls while the share rises: players leave instead of moving"
+        }
+      ],
+      [
+        {
+          "kind": "bold",
+          "text": "Moves in the test country"
+        },
+        {
+          "kind": "grey",
+          "text": "Not in our sources; Nintendo can count accounts"
+        },
+        {
+          "kind": "txt",
+          "text": "More moves, and more games per player, than in a similar country without the credit"
+        },
+        {
+          "kind": "txt",
+          "text": "The credit costs more than the extra sales bring in"
+        }
+      ]
+    ]
+  },
+  "source": "Source: Nintendo, results material and policy briefing, November 2026; team analysis",
+  "footnotes": [
+    "Games are counted outside bundles. Upgrade packs do not count as games, and downloaded Switch 2 Edition games count as Switch games."
+  ]
+}

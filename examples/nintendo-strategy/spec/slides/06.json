@@ -1,0 +1,120 @@
+{
+  "id": "leave",
+  "role": "content",
+  "section": "scope",
+  "status": "filled",
+  "title": "Leave out a price cut, which costs about {cut_cost} a year if no extra consoles sell",
+  "highlight": "Leave out",
+  "layout": "full",
+  "body": {
+    "kind": "table",
+    "columns": [
+      "Idea",
+      "Decision",
+      "Why",
+      "What would reopen it"
+    ],
+    "aligns": [
+      "l",
+      "l",
+      "l",
+      "l"
+    ],
+    "rows": [
+      [
+        {
+          "kind": "bold",
+          "text": "Cut the price by {cut}"
+        },
+        {
+          "kind": "label",
+          "text": "Leave out"
+        },
+        {
+          "kind": "txt",
+          "text": "Would take {cut_share} of forecast FY27 operating profit, and every buyer gets it, whether they own a Switch or not"
+        },
+        {
+          "kind": "grey",
+          "text": "Fewer than about {q3_need} consoles sold from October to December 2026"
+        }
+      ],
+      [
+        {
+          "kind": "bold",
+          "text": "Raise the price again"
+        },
+        {
+          "kind": "label",
+          "text": "Leave out"
+        },
+        {
+          "kind": "txt",
+          "text": "Could earn about {rise_gain} more a year if demand holds, but makes the move harder"
+        },
+        {
+          "kind": "grey",
+          "text": "Memory costs that Nintendo cannot absorb"
+        }
+      ],
+      [
+        {
+          "kind": "bold",
+          "text": "Sell games on rival devices"
+        },
+        {
+          "kind": "label",
+          "text": "Leave out"
+        },
+        {
+          "kind": "txt",
+          "text": "Removes a main reason to own a Nintendo console"
+        },
+        {
+          "kind": "grey",
+          "text": "Yearly players fall although the offer works"
+        }
+      ],
+      [
+        {
+          "kind": "bold",
+          "text": "A cheaper Switch 2 model"
+        },
+        {
+          "kind": "label",
+          "text": "Later"
+        },
+        {
+          "kind": "txt",
+          "text": "The Switch Lite reached {ltd_lite}, or {lite_share} of Switch consoles, but memory prices are rising now"
+        },
+        {
+          "kind": "grey",
+          "text": "Stable memory prices; decide in FY28"
+        }
+      ],
+      [
+        {
+          "kind": "bold",
+          "text": "Family games on Switch 2 only"
+        },
+        {
+          "kind": "label",
+          "text": "Later"
+        },
+        {
+          "kind": "txt",
+          "text": "Would cut off players who have not moved yet"
+        },
+        {
+          "kind": "grey",
+          "text": "Most players have moved"
+        }
+      ]
+    ]
+  },
+  "source": "Source: Nintendo, results material, Q&A, unit sales and price notice, May to November 2026; team analysis",
+  "footnotes": [
+    "Decisions are the team's judgment."
+  ]
+}

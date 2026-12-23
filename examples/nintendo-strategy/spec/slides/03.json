@@ -1,0 +1,73 @@
+{
+  "id": "games",
+  "role": "content",
+  "section": "today",
+  "status": "filled",
+  "title": "From October to March the forecast implies {sw_loss} fewer Switch games and only {s2_win} more on Switch 2",
+  "highlight": "{sw_loss}",
+  "layout": "split_60",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "waterfall",
+        "name": "Games sold outside bundles: Switch falls, Switch 2 rises",
+        "unit": "million games",
+        "steps": [
+          {
+            "label": "Oct 2025 to Mar 2026",
+            "point": {
+              "data_ref": "gx_h2p"
+            },
+            "move": "total"
+          },
+          {
+            "label": "Switch games",
+            "point": {
+              "data_ref": "sw_loss"
+            },
+            "move": "down"
+          },
+          {
+            "label": "Switch 2 games",
+            "point": {
+              "data_ref": "s2_win"
+            },
+            "move": "up"
+          },
+          {
+            "label": "Oct 2026 to Mar 2027",
+            "point": {
+              "data_ref": "gx_h2"
+            },
+            "move": "total"
+          }
+        ],
+        "highlight": "Switch games"
+      },
+      "right": {
+        "kind": "icon_rows",
+        "items": [
+          {
+            "icon": "alert",
+            "label": "Switch 2 does not fill the gap",
+            "text": "Its rise makes up {fill_h2} of the fall in Switch games in these six months, and {fill27} over the whole of FY27"
+          },
+          {
+            "icon": "filetext",
+            "label": "Little new for the Switch",
+            "text": "From October 2026 Nintendo lists only two titles for the Switch, both free, so its sales now lean on older games and other publishers"
+          },
+          {
+            "icon": "up",
+            "label": "The forecast may be cautious",
+            "text": "It dates from May 2026 and did not change in November, though the first half sold {gx_h1} games against {gx_h1p} a year earlier"
+          }
+        ]
+      }
+    }
+  },
+  "source": "Source: Nintendo, results material, November 2026; team analysis",
+  "footnotes": [
+    "October 2026 to March 2027 is what is left of Nintendo's yearly forecast after the first half; Nintendo gives no half-year forecast. Copies bundled with consoles are left out. Downloaded Switch 2 Edition games count as Switch games."
+  ]
+}

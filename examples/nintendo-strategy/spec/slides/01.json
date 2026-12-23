@@ -1,0 +1,63 @@
+{
+  "id": "players",
+  "role": "content",
+  "section": "users",
+  "status": "filled",
+  "title": "Most players have yet to move, as {pl26} play each year and Switch 2 has sold {ltd_sw2} consoles",
+  "highlight": "{ltd_sw2}",
+  "layout": "split_55",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "stat_rows",
+        "items": [
+          {
+            "point": {
+              "data_ref": "pl26"
+            },
+            "label": "Yearly players",
+            "text": "Year to September 2026, on either console; flat since 2024"
+          },
+          {
+            "point": {
+              "data_ref": "ltd_sw2"
+            },
+            "label": "Switch 2 consoles sold",
+            "text": "To September 2026; the forecast adds up to {sw2_mar27} by March 2027"
+          },
+          {
+            "point": {
+              "data_ref": "be_players"
+            },
+            "label": "Players per Switch 2 for half to have moved",
+            "text": "More than this many would have to share each console, so we infer that most have not moved"
+          }
+        ]
+      },
+      "right": {
+        "kind": "icon_rows",
+        "items": [
+          {
+            "icon": "heart",
+            "label": "They own games worth keeping",
+            "text": "Mario Kart 8 Deluxe has sold {mk8} and Animal Crossing: New Horizons {acnh}. A move has to bring these along"
+          },
+          {
+            "icon": "clock",
+            "label": "Little hurries them",
+            "text": "{s1_sh} of games sold from April to September 2026 were counted as Switch games, and both consoles play them"
+          },
+          {
+            "icon": "wallet",
+            "label": "Moving costs more than it did",
+            "text": "In the U.S., Switch 2 went from {price_old} to {price_new} in September 2026"
+          }
+        ]
+      }
+    }
+  },
+  "source": "Source: Nintendo, unit sales, title sales, policy briefing, results material and price notice, May to November 2026; team analysis",
+  "footnotes": [
+    "Players are Nintendo Accounts that used Switch or Switch 2 software in twelve months. The share leaves out bundled copies and counts downloaded Switch 2 Edition games as Switch games."
+  ]
+}
