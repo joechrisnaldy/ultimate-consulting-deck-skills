@@ -28,6 +28,7 @@ python -I <skill>/scripts/new_spec.py --mode quick --slug <slug> [--slides 3]
 - Two checkpoints: scope (cp1) and delivery (cp3). There is no checkpoint 2, because there is no storyline to agree.
   With two slides or more, show the titles in the same message as the scope question.
 - No ghost deck. Fill the slides, check, build and look.
+- `meta.title` is not drawn, since there is no cover. Fill it in all the same: it heads `storyline.md`.
 - `sections`, `storyline.exec_rows` and a slide's `section` stay out of the spec. The check refuses the first two,
   because a quick deck would leave them out without a word. `storyline.answer` is optional.
 
