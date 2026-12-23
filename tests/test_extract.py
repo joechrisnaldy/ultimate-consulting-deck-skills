@@ -275,20 +275,21 @@ def test_pptx_input_has_slide_locators(tmp_path, monkeypatch):
     from ucd.extract.pptx_in import read_pptx
     from ucd.extract.run import clean_text
     _write_exhibits(tmp_path / "exhibits.pptx")
-    result = read_pptx(tmp_path / "exhibits.pptx")
+    result = read_pptx(tmp_path / "exhibits.pptx", tmp_path)
     assert clean_text(result["text"]).splitlines() == [
         "[s1/Nested]", "Fuel cost is $7.5 million", "[s1/Costs]", "48.5 44.1", "[s1/Exhibit 1]",
         "Harbour Line, $ million", "Revenue: 2024 = 44.1; 2025 = 48.5", "Grant: 2025 = 48523417", "[s1/notes]",
         "Lease costs $3.2 million", "[s2/Title]", "Slide 2", "[s3/Title]", "Slide 3", "[s4/Title]", "Slide 4",
         "[s5/Title]", "Slide 5"]
-    assert [warning[:len("slide 2 holds something")] for warning in result["warnings"]] == [
-        "slide %d holds something" % number for number in (2, 3, 4, 5)], result["warnings"]
+    assert result["images"] == ["s02-1.png"] and result["warnings"][0].startswith("slide 2 holds a picture, saved in media/")
+    assert [warning[:len("slide 3 holds something")] for warning in result["warnings"][1:]] == [
+        "slide %d holds something" % number for number in (3, 4, 5)], result["warnings"]
     # a small file can unpack to far more than the memory there is, so a deck that is too large unpacked is never opened
     size = sum(part.file_size for part in zipfile.ZipFile(tmp_path / "exhibits.pptx").infolist())
     monkeypatch.setattr(pptx_in, "MAX_UNPACKED", size)
-    assert read_pptx(tmp_path / "exhibits.pptx") == result
+    assert read_pptx(tmp_path / "exhibits.pptx", tmp_path) == result
     monkeypatch.setattr(pptx_in, "MAX_UNPACKED", size - 1)
-    refused = read_pptx(tmp_path / "exhibits.pptx")
+    refused = read_pptx(tmp_path / "exhibits.pptx", tmp_path)
     assert refused["text"] is None and refused["pages"] is None
     [warning] = refused["warnings"]
     assert "too large to open" in warning and "PDF" in warning

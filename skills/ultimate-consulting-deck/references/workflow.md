@@ -13,8 +13,10 @@ python -I <skill>/scripts/extract.py case.pdf --work work
   `work/media/`, and `work/inventory.json` lists each file with its warnings.
 - Give it a sheet, such as an Excel file, as a `.csv` with a semicolon between the cells: with a comma, the cells 450
   and 380 read as the number 450,380. If the user's file has commas, convert a copy.
-- Of a PPTX, the text, the tables, the native charts and the speaker notes are read. A slide that holds anything else,
-  such as a picture or SmartArt, gets a warning.
+- Of a PPTX, the text, the tables, the native charts, the text of SmartArt and the speaker notes are read, and its
+  pictures go to `work/media/` too. A slide that is hidden, or that holds a picture, SmartArt or something that was not
+  read, gets a warning.
+- For an old deck to restyle, run the command of step 3 now instead: it reads the deck itself.
 - Read `inventory.json` first. A warning means the file gave no text or only part of it, and names the page or slide
   when only that one is affected. For a locked or unreadable file, ask for an unlocked copy, or for the text pasted
   into the chat. A PDF encrypted with AES-256, as some company reports are, counts as locked here even when it opens
@@ -61,7 +63,8 @@ python -I <skill>/scripts/extract.py case.pdf --work <slug>
 ```
 
 In strategy mode the first command is `new_spec.py --mode strategy --slug <slug> --storyline <type>`, and in quick mode
-`new_spec.py --mode quick --slug <slug> --slides <N>`.
+`new_spec.py --mode quick --slug <slug> --slides <N>`. In restyle mode it is
+`new_spec.py --mode restyle --slug <slug> --from <old>.pptx`, and there is no second one.
 
 The first command writes `<slug>/deck.json`, `<slug>/data.json` and one file per slide in `<slug>/slides/`. The second
 puts the extracted text inside the spec folder, because a path in the spec is read from there. Then list each file
@@ -164,8 +167,8 @@ python -I <skill>/scripts/qa_render.py <slug>.DRAFT.pptx --out qa-pass
 - Once only U-Q1 and U-Q2 are open and no text overruns without an accepted reason, the build audits the draft too. Its
   last line then has `audit_fails` and `audits`, which hold the failures only; warnings such as `WARN L-HALF` are on
   stderr. Step 10 says how to read them. Fix both kinds, or note the layout warnings you keep, before checkpoint 3. The
-  same line has `placeholders`, `allowed_fits`, `image_numbers`, `estimates`, `literals` and `judged_fails` for
-  checkpoint 3, `ghosts` with the slides still to fill, and `kept` with the files the build moved aside.
+  same line has `placeholders`, `allowed_fits`, `image_numbers`, `pictures`, `dropped`, `estimates`, `literals` and
+  `judged_fails` for checkpoint 3, `ghosts` with the slides still to fill, and `kept` with the files the build moved aside.
 - `FAIL BODY` names a slide whose body cannot be drawn, one slide at a time, once no rule fails but U-Q1 and U-Q2.
   Before that, the slide alone shows it: it reads "This slide could not be drawn", with the reason. Look for those words
   on every page. If you cannot view images, run
@@ -198,7 +201,8 @@ where there is none:
 
 - figures still missing, by slide;
 - slides that overrun with an accepted reason, and layout warnings you kept;
-- numbers read from pictures;
+- numbers read from pictures, and pictures shown as they are, whose numbers no one checked;
+- in a restyle, each number of the old deck left out, and each old slide that leads to no new one;
 - estimates, each by name with its assumption: every point marked `estimate`, and every assumption or inference of the
   team's that a slide or a footnote states, such as "we assume" or "we infer";
 - titles changed since checkpoint 2;

@@ -88,7 +88,7 @@ def read_one(path: Path, out_dir: Path) -> dict:
         return read_pdf(path, out_dir, lambda so_far: _leave(so_far, out_dir))
     if kind == "pptx":
         from ucd.extract.pptx_in import read_pptx
-        return read_pptx(path)
+        return read_pptx(path, out_dir)
     if kind in TEXT_KINDS:
         return _read_text(path)
     return {"text": None, "pages": None, "images": [], "tool": None, "warnings": [UNSUPPORTED]}

@@ -2,12 +2,13 @@
 Stdlib only."""
 import re
 from dataclasses import dataclass, field
-from pathlib import Path, PureWindowsPath
+from pathlib import Path
 from types import MappingProxyType
 from typing import Mapping
 
 from ucd.spec.load import Spec
 from ucd.spec.numbers import join_grouped, normalise
+from ucd.spec.paths import stays_inside
 
 # an excerpt that begins or ends with a digit, or with a point or comma beside a digit, may begin or end inside a
 # number of the text; a point or comma with no digit beside it in the excerpt ends a sentence or a clause
@@ -60,13 +61,6 @@ def _read_utf8(path: Path) -> str | None:
         return None
 
 
-def _stays_inside(text_path: str) -> bool:
-    """Whether a text_path, read from the spec folder, names a place in it. The text alone decides, by the rules of
-    Windows, which cover every system's: only looking at a path such as //server/share would already open it."""
-    path = PureWindowsPath(text_path)
-    return not path.anchor and ".." not in path.parts
-
-
 @dataclass(frozen=True)
 class ExtractIndex:
     """texts maps an input id to the text extracted from that input, as extracted."""
@@ -95,7 +89,7 @@ class ExtractIndex:
         if not named:
             return None
         read = {entry["id"]: _read_utf8(spec.root / entry["text_path"]) for entry in named
-                if _stays_inside(entry["text_path"])}
+                if stays_inside(entry["text_path"])}
         return cls.from_texts({input_id: text for input_id, text in read.items() if text is not None})
 
     def contains(self, input_id: str, excerpt: str) -> bool:

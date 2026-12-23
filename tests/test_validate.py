@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 
+from test_rule_fixtures import MODE_OF, as_mode
+
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 BASE = FIXTURES / "base-case"
 ICONS_FILE = Path(__file__).resolve().parent.parent / "tools" / "icons.json"
@@ -41,8 +43,10 @@ def _documents() -> list:
     import jsonpatch
     base = _base_document()
     patches = sorted(FIXTURES.glob("rules/*/patch.json")) + sorted(FIXTURES.glob("schema/*/patch.json"))
+    in_mode = {name: as_mode(base, mode) for name, mode in MODE_OF.items()}
     return [("base-case", base)] + [
-        (p.parent.name, jsonpatch.apply_patch(base, jsonpatch.load_patch(p))) for p in patches]
+        (p.parent.name, jsonpatch.apply_patch(in_mode.get(p.parent.name, base), jsonpatch.load_patch(p)))
+        for p in patches]
 
 
 def _walk_keywords(node, found: set) -> None:

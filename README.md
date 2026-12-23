@@ -1,8 +1,8 @@
 # Ultimate Consulting Deck Skills
 
-An agent skill that turns a business case, a brief or a single message into consulting-style PowerPoint slides. The
-title of each content slide states a conclusion, numbers carry their sources, and you can edit the text and most charts
-in PowerPoint.
+An agent skill that turns a business case, a brief, an old deck or a single message into consulting-style PowerPoint
+slides. The title of each content slide states a conclusion, numbers carry their sources, and you can edit the text and
+most charts in PowerPoint.
 
 You give your agent the material. It agrees the story with you, then writes a small JSON spec. Scripts check that spec,
 draw the slides and check the result.
@@ -67,6 +67,10 @@ Use the ultimate-consulting-deck skill to make a strategy deck from brief.pdf: s
 Use the ultimate-consulting-deck skill to make one slide from sales.csv that shows where the growth came from.
 ```
 
+```
+Use the ultimate-consulting-deck skill to restyle old-deck.pptx.
+```
+
 It reads PDF, PowerPoint (`.pptx`), text, Markdown and CSV files. It then stops for you at the scope, the
 storyline and the delivery. For one to five slides, it stops only at the scope and the delivery.
 
@@ -81,11 +85,12 @@ To look at a finished example first, open the decks in [examples/nintendo-switch
 | case | A business case with discussion questions | Ready |
 | strategy | A brief, a report, notes or data that need a storyline | Ready |
 | quick | A message or a topic, for one to five slides | Ready |
-| restyle | An existing deck to rebuild in this style | Coming in a later version |
+| restyle | An existing `.pptx` to rebuild in this style | Ready |
 | deep | A hard open problem to structure and solve | Coming in a later version |
 
 Strategy mode starts from one of ten storylines, such as a business case, a market entry or a due diligence. Quick mode
-makes the slides alone, with no cover or agenda.
+makes the slides alone, with no cover or agenda. Restyle mode keeps what the old deck says: a check compares the two, and
+each number that is not carried over is listed for you with the reason.
 
 ## The look
 
@@ -119,8 +124,8 @@ Counted from the files in this repository by `tools/readme_numbers.py`.
 <!-- numbers:start -->
 | What | How many |
 |---|---|
-| Check rules | 35 |
-| Slide components | 18 |
+| Check rules | 38 |
+| Slide components | 19 |
 | Icons | 48 |
 | Themes | 1 |
 | Slides in the Nintendo Switch example | 17 |

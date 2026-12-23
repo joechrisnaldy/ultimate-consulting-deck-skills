@@ -10,7 +10,7 @@ import re
 import unicodedata
 from dataclasses import dataclass
 from decimal import MAX_PREC, ROUND_HALF_UP, Context, Decimal
-from typing import Any, Mapping
+from typing import Any, Mapping, NamedTuple
 
 from ucd.spec.load import Spec
 
@@ -129,6 +129,13 @@ class Numeral:
     kind: str
 
 
+class Quantity(NamedTuple):
+    """A number typed in text: as written, with its sign, currency and scale, its value and the unit it is in."""
+    text: str
+    value: float
+    unit: str
+
+
 def _magnitude(value: float) -> Decimal:
     """The absolute value in the digits a spreadsheet cell keeps; a whole number typed as one keeps them all."""
     return Decimal(abs(value) if isinstance(value, int) else SIGNIFICANT % abs(value))
@@ -170,6 +177,11 @@ def unit_scale(unit: str) -> tuple[str, str]:
     ("", "") for "%" or "years". Two numbers stand side by side, or in one sum, only when both parts are the same."""
     parts = _SCALED_UNIT.match(unit)
     return (parts.group(1), _SCALE_LETTER[parts.group(2)[0].lower()] if parts.group(2) else "") if parts else ("", "")
+
+
+def unit_scale_of(unit: str) -> float:
+    """How many units one of this unit stands for: 1000000 for "$M", and 1 for a unit that names no scale."""
+    return UNIT_SCALE.get(unit.lstrip("$€£¥"), 1)
 
 
 def _stem(word: str) -> str:
@@ -279,6 +291,33 @@ def quantities(text: str, counts: bool = False) -> tuple[str, ...]:
     folded = normalise(text)
     return tuple(match.group(0) for match in _NUMERAL.finditer(folded)
                  if _is_quantity(match, folded) or (counts and _is_count(match, folded)))
+
+
+# the unit that a scale written after a number stands for, by its first letter; any other word is kept as it is written
+_TYPED_SCALE = re.compile(r" ?((?i:thousand|million|billion|trillion|per ?cent)(?![A-Za-z])|%)")
+
+
+def typed_quantities(text: str) -> tuple[Quantity, ...]:
+    """Every number typed in the text that is no label literal and has no other letters glued to it, in order:
+    ("$3.2 million", 3.2, "$M"), ("4.5 percent", 4.5, "%"), ("40k", 40, "K"), ("1,234", 1234, "")."""
+    folded, found = normalise(text), []
+    for match in _NUMERAL.finditer(folded):
+        if _numeral_kind(match) not in ("number", "year") or _is_label(
+                match, folded[max(0, match.start() - LABEL_REACH):match.start()]):
+            continue
+        after = None if match.group("post") else _TYPED_SCALE.match(folded, match.end())
+        scale = after.group(1) if after else match.group("post")
+        if scale[:1].lower() == "p":
+            scale = "%"
+        elif scale.lower() == "trillion":
+            scale = " trillion"
+        elif scale not in ("", "%", "x"):
+            scale = _SCALE_LETTER[scale[0].lower()]
+        digits = match.group("whole").replace(",", "") + (match.group("frac") or "")
+        unit = ((match.group("cur") or "") + scale).strip()
+        found.append(Quantity(folded[match.start():after.end() if after else match.end()],
+                              float((match.group("sign") or "") + digits), unit))
+    return tuple(found)
 
 
 def is_name(text: str) -> bool:

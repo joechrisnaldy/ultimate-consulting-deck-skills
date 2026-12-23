@@ -47,8 +47,12 @@ Open each `s-NN.png` on its own; text on the contact sheet is too small to judge
   about. Heights look right against the numbers. No benchmark line, arrow or rule touches a value label, and no label
   touches the edge of its bar.
 - **Tables:** numbers line up, header words match their columns, and rating words are in the right cells.
+- **Pictures:** each is sharp, whole and readable at this size, and its caption says what to see in it.
 - **Numbers:** read three on each page against `data.json`, with their units.
 - **Foot of the page:** source line, footnotes and page number are there and do not run into each other.
+
+In a restyle, open the old slide beside each new page, too. The new page says the same thing, with the same conditions,
+and nothing the old one showed has gone without a word.
 
 ## After looking
 

@@ -198,6 +198,24 @@ Options matrix: each option scored Good, Fair or Poor on each criterion, with th
 }
 ```
 
+## `picture`
+
+Picture: an exhibit that cannot be redrawn, such as a photo, a map or a diagram, shown whole in the middle of its box, with an optional caption under it.
+
+- `kind` (required): `"picture"`
+- `path` (required): text, not empty
+- `alt` (required): text, not empty
+- `caption`: text
+
+```json
+{
+  "kind": "picture",
+  "path": "media/in-1-s04-1.png",
+  "alt": "Map of the four ferry routes from the harbour to the islands",
+  "caption": "Route map from the harbour's own deck"
+}
+```
+
 ## `plan_grid`
 
 Plan grid: a phased plan, a chevron per phase over one labelled row per track with bullets under each phase. A milestone is drawn at the end of the phase it names, so name the phase that finishes when it happens; for something that opens a phase, name the phase before it. A phase takes one milestone at most.

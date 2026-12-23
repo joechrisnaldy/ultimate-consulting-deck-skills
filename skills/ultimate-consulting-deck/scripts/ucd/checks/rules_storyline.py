@@ -52,12 +52,13 @@ FORM_SHARE_LIMIT = 0.25
 
 # A-12 (check.py 388-397): shown characters per slide
 EXHIBIT_KINDS = frozenset({"table", "options_matrix", "column_bar", "waterfall", "slope", "risk_shift", "plan_grid",
-                           "chevrons", "venn", "what_changed", "risk_table", "residual_table"})
+                           "chevrons", "venn", "what_changed", "risk_table", "residual_table", "picture"})
 STATEMENT_KINDS = frozenset({"band"})
 THIN_EXHIBIT = 300
 THIN_OTHER = 450
 CROWDED = 1300
-CODE_KEYS = frozenset({"kind", "icon", "icons", "aligns", "rating", "win"})  # body values that are codes, not shown
+CODE_KEYS = frozenset({"kind", "icon", "icons", "aligns", "rating", "win", "path"})  # body values that are codes, not shown
+UNSEEN_KEYS = CODE_KEYS | {"alt"}  # and a text that only a screen reader reads out
 DRAWN_CODES = MappingProxyType({"options_matrix": frozenset({"rating"})})  # codes a body kind draws as words
 
 # U-P1 and U-P2
@@ -190,7 +191,7 @@ def _body_shown(body: Any, spec: Spec) -> list[str]:
         shown += [_shown(text, spec) for _, key, text in _leaves(rows, "") if key != "addresses"]
         drawn = DRAWN_CODES.get(part.get("kind"), frozenset())
         for _, key, text in _leaves(part, ""):
-            if key in CODE_KEYS and key not in drawn:
+            if key in UNSEEN_KEYS and key not in drawn:
                 continue
             if key == "data_ref":
                 point = spec.points.get(text)

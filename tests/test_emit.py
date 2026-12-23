@@ -16,7 +16,7 @@ BUILD_PY = REPO / "skills" / "ultimate-consulting-deck" / "scripts" / "build.py"
 BASE = Path(__file__).resolve().parent / "fixtures" / "base-case"
 SUMMARY_KEYS = {"ok", "draft", "pptx", "xlsx", "storyline", "answers", "slides", "fit_warnings", "allowed_fits",
                 "wide_words", "ink_failures", "image_numbers", "estimates", "literals", "placeholders", "ghosts",
-                "defaults_applied", "judged_fails", "pptx_mb"}
+                "pictures", "dropped", "defaults_applied", "judged_fails", "pptx_mb"}
 EN_DASH = chr(0x2013)
 EM_DASH = chr(0x2014)
 LONG_TEXT = ("Shore charging removes berth idling on every short crossing and lets the crew plan each turnaround "
@@ -207,6 +207,9 @@ def test_summary_has_every_key(tmp_path):
            {"op": "add", "path": "/data_points/6/estimate", "value": False},
            {"op": "replace", "path": "/slides/3/role", "value": "backup"},
            {"op": "replace", "path": "/slides/3/status", "value": "ghost"},
+           {"op": "replace", "path": "/slides/3/body", "value": {"slots": {
+               "left": {"kind": "band", "text": "Lease"},
+               "right": {"kind": "picture", "path": "media/a.png", "alt": "Map " + EM_DASH + " cost {refit_cost}"}}}},
            {"op": "replace", "path": "/slides/1/status", "value": "ghost"},
            {"op": "add", "path": "/slides/0/literals", "value": [{"text": "two ferries", "why": "a count"}]},
            {"op": "add", "path": "/slides/3/literals", "value": [{"text": "one", "why": "a count"},
@@ -238,6 +241,7 @@ def test_summary_has_every_key(tmp_path):
     assert found["image_numbers"] == 2 and found["literals"] == 5 and found["pptx_mb"] == 1.25
     assert found["wide_words"] == 1 and found["ghosts"] == [edited.slides[1]["id"], edited.slides[3]["id"]]
     assert found["placeholders"] == [{"slide": "money-earnings", "label": "Fares - like $48.5M"}]
+    assert found["pictures"] == [{"slide": edited.slides[3]["id"], "alt": "Map - cost $12.0M"}]
     # an estimate reads as its note prints it: tokens as values, a dash as a hyphen, no closing full stop but an
     # abbreviation's, and its id for a blank label. All of the spec's are listed, as the numbers read from images are
     assert found["estimates"] == [{"label": "Hull age - oldest pair", "basis": "a refit at $12.0M, built in the U.S."},

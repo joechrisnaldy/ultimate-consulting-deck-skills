@@ -443,12 +443,15 @@ def _table(text: str, first: str) -> list:
 def _commands(text: str) -> list:
     """The options of each new_spec.py command in a guide, with a real value for each name in angle brackets."""
     found = re.findall(r"new_spec\.py (--mode [^`\n]+)", text)
-    for name, value in (("<slug>", "deck"), ("<type>", "decision"), ("<N>", "2"), ("<folder>", "work")):
+    for name, value in (("<slug>", "deck"), ("<type>", "decision"), ("<N>", "2"), ("<folder>", "work"),
+                        ("<old>", "old")):
         found = [command.replace(name, value) for command in found]
     return [re.sub(r"(\S+?)\|\S+", r"\1", command.replace("[", "").replace("]", "")).split() for command in found]
 
 
-def test_every_scaffold_command_in_the_guides_is_one_the_script_takes(monkeypatch):
+def test_every_scaffold_command_in_the_guides_is_one_the_script_takes(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "old.pptx").touch()  # the old deck a restyle command names
     monkeypatch.syspath_prepend(str(TEMPLATES.parent / "scripts"))
     import new_spec
     guides = [TEMPLATES.parent / "SKILL.md", *sorted(REFERENCES.rglob("*.md"))]
@@ -463,6 +466,7 @@ def test_the_guides_describe_the_deck_each_mode_draws():
     order = next(part for part in guides["visual-qa"].split(" - ") if part.startswith("The order is"))
     assert "`meta.dividers` is `false`" in order and "A quick deck" in order
     assert "G-04" in guides["quick"]
+    assert "`old-deck.json`" in guides["restyle"] and "U-S4" in guides["restyle"]
     for name in ("strategy", "quick"):  # a source without it is never looked up
         assert "`input_id`" in guides[name], name
     from ucd.checks import rules_modes
@@ -475,6 +479,9 @@ def test_the_component_named_for_each_job_exists():
     bodies = {path.stem.split(".")[0] for path in (TEMPLATES.parent / "scripts/ucd/spec/schema/body").glob("*.json")}
     guide = (REFERENCES / "modes" / "strategy.md").read_text(encoding="utf-8")
     named = {name for row in _table(guide, "The section is about") for name in re.findall(r"`(\w+)`", row[-1])}
+    assert named and named <= bodies, named - bodies
+    guide = (REFERENCES / "modes" / "restyle.md").read_text(encoding="utf-8")
+    named = {name for row in _table(guide, "On the old slide") for name in re.findall(r"`(\w+)`", row[-1])}
     assert named and named <= bodies, named - bodies
 
 
@@ -496,7 +503,7 @@ def test_the_checks_guide_gives_the_modes_of_each_rule():
     assert {row[0]: row[1] for row in rows} == {rule_id: info.level for rule_id, info in REGISTRY.items()}
     modes = {rule_id: info.modes for rule_id, info in REGISTRY.items()}
     prefix = {("case",): "case: ", ("case", "strategy"): "case, strategy: ", ("strategy",): "strategy: ",
-              ("quick",): "quick: ", ("case", "strategy", "deep", "restyle"): "not quick: "}
+              ("quick",): "quick: ", ("restyle",): "restyle: ", ("case", "strategy", "deep", "restyle"): "not quick: "}
     assert set(modes.values()) <= {ALL_MODES, *prefix}  # a new set of modes needs a prefix of its own
     for rule_id, text in said.items():
         started = [start for start in prefix.values() if text.startswith(start)]

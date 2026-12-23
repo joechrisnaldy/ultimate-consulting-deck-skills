@@ -1,0 +1,9 @@
+[s1/Title]
+Harbour Line review
+[s2/Title]
+Leasing is cheaper
+[s2/Body]
+The lease costs $3.2 million a year
+A refit costs $12.0 million, 58% more than in 2020
+[s3/Chart]
+Revenue: 2024 = 71.123; 2025 = 66.5

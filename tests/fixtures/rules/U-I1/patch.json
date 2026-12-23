@@ -1,0 +1,12 @@
+[
+  {
+    "op": "replace",
+    "path": "/slides/1/body",
+    "value": {
+      "kind": "picture",
+      "path": "media/not-there.png",
+      "alt": "Map of the four ferry routes from the harbour to the islands",
+      "caption": "Route map from the harbour's own deck: every route leaves from the same berth, so one charging station can serve the whole fleet"
+    }
+  }
+]

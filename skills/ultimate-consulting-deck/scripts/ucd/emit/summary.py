@@ -16,6 +16,10 @@ summary(result, spec, audits, workbook) gives exactly KEYS:
   {"slide", "label"} entry for each placeholder point still open in a slide's body, in deck order.
 - ghosts: the ids of the content and backup slides that are not filled yet, in deck order; a deck with one is not a
   finished deck, as the rules for one did not run.
+- pictures: a {"slide", "alt"} entry for each picture a slide's body shows, in deck order; no script reads the numbers
+  in one.
+- dropped: a {"old_slide", "text", "why"} entry for each number of the old deck that a restyled deck leaves out, in the
+  order of its map; empty in every other mode.
 - defaults_applied: the default ids recorded in qa.checkpoints, in checkpoint order; a default_id that holds several,
   separated by commas, gives each its own entry.
 - judged_fails: a {"rule", "note"} entry for each judged rule whose verdict in qa.judged is fail, in the order of
@@ -30,20 +34,24 @@ from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
+from ucd.checks.carried import compare, restyle_block
 from ucd.checks.core import Finding
 from ucd.checks.judged import JUDGED_RULES
+from ucd.checks.rules_restyle import PICTURE
+from ucd.checks.rules_storyline import component_bodies
 from ucd.compile.chrome import estimate_texts
 from ucd.compile.compiler import BuildResult, plan
 from ucd.components.base import plain, shown
+from ucd.extract.text import ExtractIndex
 from ucd.spec.load import Spec
 from ucd.spec.notes import is_estimate
 from ucd.spec.numbers import listed_names
 
 KEYS = ("ok", "draft", "pptx", "xlsx", "storyline", "answers", "slides", "fit_warnings", "allowed_fits", "wide_words",
-        "ink_failures", "image_numbers", "estimates", "literals", "placeholders", "ghosts", "defaults_applied",
-        "judged_fails", "pptx_mb")
+        "ink_failures", "image_numbers", "estimates", "literals", "placeholders", "ghosts", "pictures",
+        "dropped", "defaults_applied", "judged_fails", "pptx_mb")
 LIMITS = ("allowed_fits", "wide_words", "image_numbers", "estimates", "literals", "placeholders", "ghosts",
-          "judged_fails")
+          "pictures", "dropped", "judged_fails")
 STORYLINE_MD = "storyline.md"
 ANSWERS_MD = "answers.md"
 INK = "ink"
@@ -96,6 +104,18 @@ def _ghosts(spec: Spec) -> list[Any]:
     return [slide.get("id") for slide in _slides(spec) if slide.get("status") != "filled"]
 
 
+def _pictures(spec: Spec) -> list[dict]:
+    return [{"slide": slide.get("id"), "alt": shown(part.get("alt"), spec.points)}
+            for slide in _slides(spec) for part in component_bodies(slide.get("body")) if part.get("kind") == PICTURE]
+
+
+def _dropped(spec: Spec) -> list[dict]:
+    index, block = ExtractIndex.for_spec(spec), restyle_block(spec)
+    text = index.texts.get(block.get("input_id"), "") if index else ""
+    return [{"old_slide": found.slide.number, "text": plain(number.text), "why": plain(why)}
+            for found in (compare(spec, text) if block else ()) for number, why in found.left_out]
+
+
 def _estimates(spec: Spec) -> list[dict]:
     texts = [estimate_texts(spec, ref) for ref in spec.points if is_estimate(spec, ref)]
     return [{"label": label, "basis": basis} for label, basis in texts]
@@ -142,6 +162,8 @@ def summary(result: BuildResult, spec: Spec, audits: Mapping[str, Iterable[Findi
             len(_list(slide.get("literals"))) for slide in spec.slides if isinstance(slide, Mapping)),
         "placeholders": _placeholders(spec),
         "ghosts": _ghosts(spec),
+        "pictures": _pictures(spec),
+        "dropped": _dropped(spec),
         "defaults_applied": _defaults(spec),
         "judged_fails": _judged_fails(spec),
         "pptx_mb": round(result.pptx.stat().st_size / MEGABYTE, 2),

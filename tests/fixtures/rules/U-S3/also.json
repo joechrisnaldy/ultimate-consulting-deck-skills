@@ -1,0 +1,48 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/restyle/slides/0/why",
+      "value": " "
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/restyle/input_id",
+      "value": "in-1"
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/restyle/slides/-",
+      "value": {
+        "from": 4,
+        "to": [],
+        "why": "not there"
+      }
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/restyle/slides/0/from",
+      "value": 2
+    },
+    {
+      "op": "remove",
+      "path": "/restyle/slides/1"
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/restyle/slides/2/dropped/-",
+      "value": {
+        "text": "70%",
+        "why": "not on the slide"
+      }
+    }
+  ]
+]

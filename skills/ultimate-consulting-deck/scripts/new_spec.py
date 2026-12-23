@@ -3,6 +3,7 @@
     python -I scripts/new_spec.py --mode case --slug SLUG --questions N [--slides-per-question M] [--dir PATH]
     python -I scripts/new_spec.py --mode strategy --slug SLUG --storyline TYPE [--dir PATH]
     python -I scripts/new_spec.py --mode quick --slug SLUG [--slides N] [--dir PATH]
+    python -I scripts/new_spec.py --mode restyle --slug SLUG --from OLD.pptx [--dir PATH]
 
 Writes <dir>/<slug>/ with deck.json, data.json and slides/01.json onwards, from templates. No data points are written.
 An existing folder is never touched, and nothing is written inside the skill folder.
@@ -11,7 +12,9 @@ In case mode each question gets a section, an exec row and M ghost slides: facts
 them at 3 (the default) and analysis then implications at 4. Every question is of kind analysis; change it to decision
 or risk where the case asks for a choice or its risks. In strategy mode the storyline, a file of templates/strategy,
 gives the sections, their exec rows and their ghost slides, and three options where the storyline turns on a choice.
-In quick mode the deck is N ghost slides, 1 (the default) to 5, and nothing else.
+In quick mode the deck is N ghost slides, 1 (the default) to 5, and nothing else. In restyle mode the old deck is read
+into the new folder, as extract.py does, and gives one ghost slide for each of its slides, the map from the old slides to
+the new ones, and old-deck.json, which lists the numbers and pictures of each.
 
 Diagnostics go to stderr; the last stdout line is a one-line JSON summary. Exit codes: 0 written, 2 usage or input
 error."""
@@ -26,16 +29,19 @@ from typing import Any, NoReturn
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from ucd.places import exists, in_skill_folder  # noqa: E402
+from ucd.extract.run import kind_of, run_all  # noqa: E402
+from ucd.places import exists, in_skill_folder, is_file  # noqa: E402
+from ucd.spec.from_old_deck import LISTING, restyle_files  # noqa: E402
 
 TEMPLATES = Path(__file__).resolve().parents[1] / "templates"
 CASE = "case"
 STRATEGY = "strategy"
 QUICK = "quick"
-MODES = (CASE, STRATEGY, "deep", "restyle", QUICK)
+RESTYLE = "restyle"
+MODES = (CASE, STRATEGY, "deep", RESTYLE, QUICK)
 # the options that belong to one mode, by the mode this version writes; one given with another mode is refused
 OWN_OPTIONS = {CASE: ("--questions", "--slides-per-question"), STRATEGY: ("--storyline",),
-               QUICK: ("--slides",)}
+               QUICK: ("--slides",), RESTYLE: ("--from",)}
 STORYLINES = tuple(sorted(path.stem for path in (TEMPLATES / STRATEGY).glob("*.json")))
 # the slides of one question, by how many there are; U-C1 asks for 2 to 4 per section
 SLIDE_PARTS = {2: ("facts", "verdict"), 3: ("facts", "analysis", "verdict"),
@@ -45,6 +51,8 @@ DEFAULT_SLIDES = 3
 # and the spec has no field that moves them
 MAX_QUESTIONS = 9
 MAX_QUICK_SLIDES = 5  # as U-S2 allows
+READ_SECONDS = 120  # for reading the old deck, as extract.py allows a file
+OLD_KIND = "pptx"
 SLUG = re.compile(r"[a-z0-9][a-z0-9_-]*")
 NUMBER = "{n}"  # in a template, the number of the question; a list item that holds it is written once per question
 _PLAIN_DASHES = {0x2013: "-", 0x2014: "-"}  # stderr echoes the arguments, and the skill never writes a dash
@@ -52,6 +60,10 @@ _PLAIN_DASHES = {0x2013: "-", 0x2014: "-"}  # stderr echoes the arguments, and t
 
 class _UsageError(Exception):
     """A command-line mistake argparse found, returned to main so it too ends with the JSON summary line."""
+
+
+class _OldDeckError(Exception):
+    """An old deck that cannot be read."""
 
 
 class _Parser(argparse.ArgumentParser):
@@ -70,6 +82,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--storyline", metavar="TYPE", help="the storyline of a strategy deck: " + ", ".join(STORYLINES))
     parser.add_argument("--slides", type=int, metavar="N",
                         help="how many slides a quick deck has, 1 to %d (default 1)" % MAX_QUICK_SLIDES)
+    parser.add_argument("--from", metavar="OLD", help="the old deck a restyle starts from, a .pptx file")
     parser.add_argument("--dir", default=".", metavar="PATH",
                         help="the folder to write the new folder in (default the current folder)")
     return parser
@@ -117,6 +130,15 @@ def _quick_problem(args: argparse.Namespace) -> str | None:
             % (MAX_QUICK_SLIDES, args.slides, STRATEGY))
 
 
+def _restyle_problem(args: argparse.Namespace) -> str | None:
+    old = getattr(args, "from")
+    if not old:
+        return "--mode %s needs --from, the old deck as a .pptx file" % RESTYLE
+    if kind_of(Path(old)) != OLD_KIND:
+        return "--from must be a .pptx file, not %s; save the old deck as .pptx first" % old
+    return None if is_file(Path(old)) else "no such file: %s" % old
+
+
 def _problem(args: argparse.Namespace) -> str | None:
     if args.mode not in OWN_OPTIONS:
         return "--mode %s arrives in a later version; this version writes %s" % (
@@ -124,7 +146,8 @@ def _problem(args: argparse.Namespace) -> str | None:
     if not SLUG.fullmatch(args.slug):
         return ("--slug must be lowercase letters, digits, hyphens and underscores, starting with a letter or digit, "
                 "not %r" % args.slug)
-    own = {CASE: _case_problem, STRATEGY: _strategy_problem, QUICK: _quick_problem}[args.mode]
+    own = {CASE: _case_problem, STRATEGY: _strategy_problem, QUICK: _quick_problem,
+           RESTYLE: _restyle_problem}[args.mode]
     return _stray_option(args) or own(args)
 
 
@@ -184,30 +207,51 @@ def quick_files(slides: int) -> dict[str, Any]:
     return _files(deck, [_numbered(_template(QUICK, "slide.json"), n) for n in range(1, slides + 1)])
 
 
-def _scaffold(args: argparse.Namespace) -> tuple[dict[str, Any], dict[str, Any]]:
-    """The files of the new spec, and what the summary line says of it."""
+def _from_old_deck(old: Path, root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
+    """The files of a restyle and what the summary line says of it, once the old deck is read into root."""
+    [entry] = run_all([old], root, READ_SECONDS)["inputs"]
+    for warning in entry["warnings"]:
+        print(("WARN %s: %s" % (old.name, warning)).translate(_PLAIN_DASHES), file=sys.stderr)
+    if not entry["pages"]:
+        raise _OldDeckError("cannot start from %s: %s" % (old, "; ".join(entry["warnings"]) or "it has no slides"))
+    text = (root / entry["text_path"]).read_text(encoding="utf-8") if entry["text_path"] else ""
+    files = restyle_files(_template(CASE, "deck.json"), old.name.translate(_PLAIN_DASHES), entry,
+                          text.translate(_PLAIN_DASHES))
+    listed = files[LISTING]["slides"]
+    return files, {"old_slides": len(listed), "old_numbers": sum(len(slide["numbers"]) for slide in listed),
+                   "pictures": len(entry["images"]), "warnings": len(entry["warnings"]),
+                   "sections": len(files["deck.json"]["sections"])}
+
+
+def _scaffold(args: argparse.Namespace, root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
+    """The files of the new spec, and what the summary line says of it. root is the new folder, which is there."""
     if args.mode == STRATEGY:
         files = strategy_files(args.storyline)
         told = {"storyline": args.storyline, "sections": len(files["deck.json"]["sections"])}
     elif args.mode == QUICK:
         files, told = quick_files(args.slides or 1), {}
+    elif args.mode == RESTYLE:
+        files, told = _from_old_deck(Path(getattr(args, "from")), root)
     else:
         files = case_files(args.questions, args.slides_per_question or DEFAULT_SLIDES)
         told = {"questions": args.questions}
     return files, {**told, "slides": sum(1 for name in files if name.startswith("slides/"))}
 
 
-def _write(root: Path, files: dict[str, Any]) -> None:
-    """Write the files into root, a new folder, which must not exist; a write that fails takes the folder away."""
+def _written(root: Path, args: argparse.Namespace) -> dict[str, Any]:
+    """Make root, a new folder, which must not exist, write the spec into it, and return what the summary line says of
+    it; a run that does not get to its end takes the folder away."""
     root.parent.mkdir(parents=True, exist_ok=True)
     root.mkdir()
     try:
+        files, told = _scaffold(args, root)
         (root / "slides").mkdir()
         for name, document in files.items():
             (root / name).write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    except OSError:
+    except BaseException:  # a stop from the keyboard too
         shutil.rmtree(root, ignore_errors=True)
         raise
+    return told
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -226,8 +270,9 @@ def main(argv: list[str] | None = None) -> int:
             return _input_error("new_spec.py: %s is inside the skill folder; give another --dir" % root)
         if exists(root):  # inside the try: it raises when the system refuses to look at the path
             return _input_error("new_spec.py: %s already exists; give another --slug or --dir" % root)
-        files, told = _scaffold(args)
-        _write(root, files)
+        told = _written(root, args)
+    except _OldDeckError as exc:
+        return _input_error("new_spec.py: %s" % exc)
     except OSError as exc:
         return _input_error("new_spec.py: cannot write %s: %s" % (exc.filename or root, exc.strerror or exc))
     print(json.dumps({"ok": True, "spec": str(root), **told}))

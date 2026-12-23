@@ -431,7 +431,7 @@ def _prose(spec: Spec) -> Iterator[tuple[int | None, str, str]]:
             yield index, pointer, text
 
 
-def _without(text: str, phrases: frozenset[str]) -> str:
+def without(text: str, phrases: frozenset[str]) -> str:
     """The normalised text with its {tokens} and each occurrence of a phrase replaced by REMOVED."""
     clean = normalise(TOKEN_RE.sub(REMOVED, text))
     for phrase in sorted(sorted(phrases), key=len, reverse=True):  # one order in every run
@@ -443,7 +443,7 @@ def _typed(text: str, phrases: frozenset[str]) -> list[str]:
     """The numerals typed in text, its {tokens} removed, that are neither label literals nor inside an occurrence
     of one of the normalised phrases. A removed token or phrase leaves REMOVED behind, so the words on either side
     of it never join into a label."""
-    clean = _without(text, phrases)
+    clean = without(text, phrases)
     labels = Counter(label_literals(clean))
     typed = []
     for numeral in numerals(clean):
@@ -454,7 +454,7 @@ def _typed(text: str, phrases: frozenset[str]) -> list[str]:
     return typed
 
 
-def _phrases(texts: Any) -> frozenset[str]:
+def phrases(texts: Any) -> frozenset[str]:
     return frozenset(normalise(text) for text in texts if isinstance(text, str) and text.strip())
 
 
@@ -507,8 +507,8 @@ def prose_numbers_are_tokens(spec: Spec, ctx: CheckContext) -> Iterator[Finding]
     497-536). A quantity is never a label literal, and a question's text is prose, not a name. No scale word follows a
     {token}, whose unit prints the scale, in a data point's label, basis or assumptions either, and a unit such as "of
     48 plants" holds only a number its excerpt holds."""
-    names = _phrases(name_literals(spec))
-    declared = [_phrases(literal.get("text") for literal in slide.get("literals", ())) for slide in spec.slides]
+    names = phrases(name_literals(spec))
+    declared = [phrases(literal.get("text") for literal in slide.get("literals", ())) for slide in spec.slides]
     yield from _units_out_of_nothing(spec)
     for base, point, _ in _points(spec):
         for path in POINT_PROSE:
@@ -636,10 +636,10 @@ def excerpts_are_refound(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
 def _named_quantities(spec: Spec) -> Iterator[Finding]:
     """A finding for each section title and each option, risk or lever name that types a quantity: the whole deck may
     repeat the name, so nothing else would trace the number. A name listed in meta.names is no quantity."""
-    listed = _phrases(name for name, _ in listed_names(spec))
+    listed = phrases(name for name, _ in listed_names(spec))
     for path in ["registers/%s/*/name" % key for key in NAMED_REGISTERS] + ["sections/*/title"]:
         for pointer, name in _prose_at(spec.deck, path.split("/"), ""):
-            typed = quantities(_without(name, listed), counts=True)
+            typed = quantities(without(name, listed), counts=True)
             if typed:
                 yield _finding("U-N3", "fail", pointer, "the name types %s, which reads as a quantity" % ", ".join(
                     "'%s'" % numeral for numeral in typed), QUANTITY_IN_NAME)

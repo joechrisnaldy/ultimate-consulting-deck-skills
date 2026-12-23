@@ -51,6 +51,9 @@ modes it runs in; "not quick" is every mode but quick.
 | U-R3 | fail | A risk rated higher after action has a note saying why |
 | U-S1 | fail | strategy: `storyline.type` is set, the deck has 3 to 7 sections with 1 to 5 content slides each, every content slide names one of those sections, and a `decision` deck lists options |
 | U-S2 | fail | quick: the deck has 1 to 5 content slides, and no sections and no executive summary rows, which it would not draw |
+| U-S3 | fail | restyle: `restyle` maps each slide of the old deck once, to slides of this deck or to none with a reason, and names the old deck's extracted text. A number in `dropped` is one the old slide shows, with a reason |
+| U-S4 | fail | restyle: each number an old slide shows is on a slide it maps to, on the executive summary, or in `dropped`. An old slide is compared once all its new slides are filled |
+| U-I1 | fail | Each picture a slide shows is a PNG or JPEG file inside the spec folder |
 | U-W1 | fail | Every web source has the user's recorded yes, in `meta.outside_case_approvals` in case mode and in `meta.research_approvals` in any other |
 | U-L1 | fail | Source links are plain http or https addresses |
 | U-Q1 | fail | A filled deck has a verdict, with a note, for every judged rule |

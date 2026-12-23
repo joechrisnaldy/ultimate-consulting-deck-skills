@@ -1,0 +1,14 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/restyle/slides/1/dropped",
+      "value": []
+    },
+    {
+      "op": "replace",
+      "path": "/slides/1/status",
+      "value": "ghost"
+    }
+  ]
+]

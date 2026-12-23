@@ -4,3 +4,4 @@ from ucd.checks import rules_storyline  # noqa: F401
 from ucd.checks import rules_case  # noqa: F401
 from ucd.checks import rules_numbers  # noqa: F401
 from ucd.checks import rules_modes  # noqa: F401
+from ucd.checks import rules_restyle  # noqa: F401

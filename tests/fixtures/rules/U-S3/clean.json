@@ -1,0 +1,13 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/restyle/slides/2",
+      "value": {
+        "from": 3,
+        "to": [],
+        "why": "the user cut it"
+      }
+    }
+  ]
+]

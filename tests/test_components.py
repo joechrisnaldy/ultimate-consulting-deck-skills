@@ -37,12 +37,13 @@ EDGE = 0.1  # inches a component may draw past its box, as the frame around an o
 LOWEST_Y = 6.8  # content below this fails
 NEAR = 0.01
 BUDGETS = {"band": 1, "chevrons": 1, "column_bar": 1, "four_columns": 2, "icon_rows": 0, "mitigation_levers": 0,
-           "options_matrix": 2, "plan_grid": 2, "residual_table": 0, "risk_shift": 1, "risk_table": 0, "slope": 2,
+           "options_matrix": 2, "picture": 0, "plan_grid": 2, "residual_table": 0, "risk_shift": 1, "risk_table": 0, "slope": 2,
            "stack_items": 0, "stat_rows": 0, "table": 0, "venn": 1, "waterfall": 1, "what_changed": 0}
 COUNTS = {"plan_grid": ("phases", 2, 5), "four_columns": ("columns", 3, 4), "chevrons": ("items", 2, 6),
           "slope": ("periods", 2, 2)}  # a list of the kind's body, and the fewest and most entries it may have
 # the fields whose strings the code reads, as an option's id, and does not show as written
-CODES = frozenset(("kind", "icon", "icons", "data_ref", "move", "rating", "win", "options", "risks", "aligns"))
+CODES = frozenset(("kind", "icon", "icons", "data_ref", "move", "rating", "win", "options", "risks", "aligns",
+                   "path", "alt"))
 REFS = re.compile(r'"data_ref": "([a-z0-9_]+)"|\{([a-z0-9_]+)\}')  # a body's points and its {token}s
 
 
@@ -942,6 +943,52 @@ def test_render_respects_highlight_budget(tmp_path, kind):
         _, _, deck, slide, ledger = _draw(tmp_path, kind, "filled", **_case(kind, case))
         assert list(ledger.highlights) == case["texts"], case
         assert sorted(_highlight_texts(deck, slide)) == sorted(case["texts"]), case
+
+
+def _picture(tmp_path: Path, root: Path, box=None, **changes):
+    """The picture a body draws from a spec folder at root: its shape, and the texts beside it."""
+    from ucd.spec.freeze import freeze
+    from ucd.spec.load import load_spec
+    body = freeze({**_read(EXAMPLES / "picture.json"), **changes})
+    spec = dataclasses.replace(load_spec(BASE), root=root)
+    _, _, deck, slide, _ = _draw(tmp_path, "picture", "filled", body, box, spec)
+    [shape] = [shape for shape in slide.shapes if shape.shape_type == MSO_SHAPE_TYPE.PICTURE]
+    return shape, deck
+
+
+def test_picture_is_drawn_whole_and_described(tmp_path):
+    from PIL import Image
+    from ucd.draw.geometry import BODY, Box
+    root = tmp_path / "spec"
+    root.mkdir()
+    for name, size in (("wide.png", (3000, 500)), ("tall.png", (500, 3000)), ("small.png", (72, 36))):
+        Image.new("RGB", size).save(root / name)
+    for name, aspect in (("wide.png", 6), ("tall.png", 1 / 6), ("small.png", 2)):
+        for box in (BODY, Box(1.0, 2.0, 4.0, 3.0)):
+            shape, deck = _picture(tmp_path, root, box, path=name, alt="Cost {lease_cost}")
+            assert shape.width / shape.height == pytest.approx(aspect, abs=0.01), name
+            assert _inside(_bounds(shape), (box.x, box.y, box.x + box.w, box.y + box.h)), (name, box)
+            assert shape._element.nvPicPr.cNvPr.get("descr") == "Cost $3.2M"
+            assert deck.report.warnings == ()
+    # a small picture is not blown up: it keeps 72 pixels to the inch
+    assert Emu(_picture(tmp_path, root, path="small.png")[0].width).inches == pytest.approx(1.0)
+
+
+def test_picture_outside_the_spec_folder_is_never_drawn(tmp_path):
+    from PIL import Image
+    from ucd.components.base import BodyError
+    root = tmp_path / "spec"
+    root.mkdir()
+    Image.new("RGB", (9, 9)).save(tmp_path / "secret.png")
+    (root / "link.png").symlink_to(tmp_path / "secret.png")
+    (root / "notes.png").write_text("no picture", encoding="utf-8")
+    (root / "cut.png").write_bytes((tmp_path / "secret.png").read_bytes()[:40])
+    for name, words in (("../secret.png", "leaves the spec folder"), (str(tmp_path / "secret.png"), "leaves the spec"),
+                        ("link.png", "leaves the spec folder"), ("gone.png", "is not there"),
+                        ("notes.png", "is no PNG or JPEG"), ("cut.png", "cannot be read"), ("", "leaves the spec"),
+                        ("a" + chr(0) + ".png", "is not there")):
+        with pytest.raises(BodyError, match=words):
+            _picture(tmp_path, root, path=name)
 
 
 def test_benchmark_line_stays_off_the_value_labels(tmp_path):

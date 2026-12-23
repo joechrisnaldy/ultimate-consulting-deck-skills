@@ -392,12 +392,10 @@ def test_spec_edit_rejects_bad_json_value_with_exit_2(tmp_path):
 
 
 def test_other_modes_exit_2_with_message(tmp_path):
-    for mode in ("deep", "restyle"):
-        run = _run("new_spec.py", "--mode", mode, "--slug", "harbour", "--questions", 3, "--dir", tmp_path)
-        _refused(run, mode, "arrives in a later version")
-        # the mode is refused before anything only case mode needs is asked for
-        _refused(_run("new_spec.py", "--mode", mode, "--slug", "harbour", "--dir", tmp_path),
-                 "arrives in a later version")
+    run = _run("new_spec.py", "--mode", "deep", "--slug", "harbour", "--questions", 3, "--dir", tmp_path)
+    _refused(run, "deep", "arrives in a later version")
+    # the mode is refused before anything only case mode needs is asked for
+    _refused(_run("new_spec.py", "--mode", "deep", "--slug", "harbour", "--dir", tmp_path), "arrives in a later version")
     # a mode that will never arrive is not promised
     run = _run("new_spec.py", "--mode", "caes", "--slug", "harbour", "--questions", 3, "--dir", tmp_path)
     _refused(run, "'caes'")

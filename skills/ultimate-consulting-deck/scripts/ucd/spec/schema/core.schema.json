@@ -518,6 +518,72 @@
         }
       }
     },
+    "restyle": {
+      "type": "object",
+      "required": [
+        "input_id",
+        "old_slides",
+        "slides"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "input_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "old_slides": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "slides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "from",
+              "to"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "from": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "to": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "why": {
+                "type": "string"
+              },
+              "dropped": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "text",
+                    "why"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "why": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "slides": {
       "type": "array",
       "items": {

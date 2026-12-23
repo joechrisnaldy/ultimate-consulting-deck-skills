@@ -8,6 +8,7 @@ harbour/
   data.json        data_points and sources
   slides/01.json   one file per content or backup slide, in deck order
   inputs/in-1.txt  the extracted text, written by extract.py
+  media/           pictures, written by extract.py; a slide shows one with the `picture` component
 ```
 
 The cover, executive summary, agenda, dividers and end slide are made from `deck.json`; they have no file of their
@@ -21,7 +22,7 @@ own, and a quick deck has none of them. A field that is not listed here is refus
 
 | Field | Use |
 |---|---|
-| `mode` | `case`, `strategy` or `quick` |
+| `mode` | `case`, `strategy`, `quick` or `restyle` |
 | `title` | The cover title. The end slide does not repeat it: its title is always "Thank you" |
 | `kicker` | The short line above the title on both the cover and the end slide, such as the kind of discussion |
 | `footer` | Small text at the bottom of each slide |
@@ -60,6 +61,8 @@ sections.
   `Medium`, `Medium-High` or `High`. Only `note` may be left out; `further_actions` may be an empty list.
 - `levers`: `{"id", "name", "addresses", "items"}`, each item `{"name", "desc", "addresses"}`. `addresses` lists risk
   ids. The number chips on the slide come from each item's `addresses`, so put every risk a lever covers on an item.
+
+**restyle**: restyle mode only, and required there: the map from the old deck to this one. `restyle.md` shows it.
 
 **qa**: `checkpoints` (see `defaults.md`) and `judged` (see `checks.md`).
 

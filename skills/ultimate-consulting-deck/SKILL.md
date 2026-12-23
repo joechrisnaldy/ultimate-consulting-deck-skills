@@ -1,6 +1,6 @@
 ---
 name: ultimate-consulting-deck
-description: "Consulting-style PowerPoint decks: business case discussions, strategy decks, proposals, or one to five slides. Action titles, a source for every number, editable charts and a source workbook."
+description: "Consulting-style PowerPoint decks: business case discussions, strategy decks, proposals, old decks restyled, or one to five slides. Action titles, a source for every number, editable charts."
 license: MIT
 ---
 
@@ -53,13 +53,12 @@ What the user brings decides the mode. Confirm it at checkpoint 1.
 | **case** | A business case with discussion questions | Ready: follow `references/modes/case.md` |
 | **strategy** | A brief, a report, notes or data that need a storyline, with or without the slides | Ready: follow `references/modes/strategy.md` |
 | **deep** | A hard open problem to structure and solve | coming in a later version |
-| **restyle** | An existing `.pptx` to rebuild in this style | coming in a later version |
+| **restyle** | An existing `.pptx` to rebuild in this style | Ready: follow `references/modes/restyle.md` |
 | **quick** | A message or a topic for one to five slides | Ready: follow `references/modes/quick.md` |
 
 If the material fits a mode that is not ready, say so in the first question of checkpoint 1: name that mode, say it is
-not ready, say what you can do instead, and wait for a yes. For an old deck, that is a new deck in strategy mode with the
-old one as its material: its pictures and layout are not carried over. For an open problem, it is a strategy deck on
-what is known so far, with what is not known marked as such.
+not ready, say what you can do instead, and wait for a yes. For an open problem, that is a strategy deck on what is known
+so far, with what is not known marked as such.
 
 ## Two data rules, in every mode
 
@@ -118,7 +117,8 @@ the slide titles, shown at checkpoint 1.
 2. **Checkpoint 1 (cp1): scope.** Send the user one line with what you assume, then confirm mode, audience and the
    decision they face, length cap, outside data, theme.
 3. **Scaffold.** `new_spec.py` writes a spec folder that already passes the checks. Run `extract.py` again into that
-   folder, so quotes can be found again by script.
+   folder, so quotes can be found again by script. In restyle mode, `new_spec.py` reads the old deck itself: run it at
+   step 1, and leave `extract.py` out.
 4. **Numbers first.** Put each number you will use in `data.json`, with the sentence it comes from.
    See `references/spec-guide.md`.
 5. **Storyline.** Write the answer, the executive summary rows and every slide title while the slides are still
@@ -150,6 +150,7 @@ python -I <skill>/scripts/extract.py <file>... --work <folder>
 python -I <skill>/scripts/new_spec.py --mode case --slug <slug> --questions <N> [--slides-per-question 2|3|4] [--dir <folder>]
 python -I <skill>/scripts/new_spec.py --mode strategy --slug <slug> --storyline <type> [--dir <folder>]
 python -I <skill>/scripts/new_spec.py --mode quick --slug <slug> [--slides 1|2|3|4|5] [--dir <folder>]
+python -I <skill>/scripts/new_spec.py --mode restyle --slug <slug> --from <old>.pptx [--dir <folder>]
 python -I <skill>/scripts/spec_help.py --list
 python -I <skill>/scripts/spec_help.py --kind <kind>
 python -I <skill>/scripts/spec_edit.py <spec file> <json pointer> '<json value>'
@@ -195,6 +196,8 @@ short and include:
   (`wide_words`) included;
 - each rule in `judged_fails`, with its note;
 - `image_numbers`: how many numbers were read from pictures, which no script can re-check;
+- `pictures`: each picture a slide shows, by slide, and that no script read what is in it;
+- for a restyle, each number in `dropped`, with its old slide and the reason;
 - each estimate in `estimates`, with its basis, and each assumption a slide states;
 - `literals`: how many typed numbers were declared as not being data, names that hold a number included;
 - each open placeholder in `placeholders`, by slide;
@@ -219,6 +222,7 @@ Open a file when its step needs it, not before.
 | `references/modes/case.md` | The structure of a case deck, slide by slide |
 | `references/modes/strategy.md` | The ten storylines, how to choose one, and what each section must prove |
 | `references/modes/quick.md` | One to five slides with nothing around them |
+| `references/modes/restyle.md` | An old deck in the new style: what to keep, the map, and what each old exhibit becomes |
 | `references/defaults.md` | The default for each question, with the id to record |
 | `references/spec-guide.md` | The spec format: storyline, registers, numbers, slides, layouts |
 | `references/components.md` | Every body kind, with its fields and an example |

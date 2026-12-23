@@ -82,4 +82,4 @@ def test_the_docs_name_the_modes_that_work(monkeypatch):
     assert {mode for mode, said in status.items() if said == "Ready"} == set(new_spec.OWN_OPTIONS)
     about = next(line for line in (skill / "SKILL.md").read_text(encoding="utf-8").splitlines()
                  if line.startswith("description:"))
-    assert all(kind in about for kind in ("business case", "strategy decks", "one to five slides"))
+    assert all(kind in about for kind in ("business case", "strategy decks", "old decks restyled", "one to five slides"))

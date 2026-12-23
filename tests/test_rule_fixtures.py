@@ -23,18 +23,32 @@ LEVELS = {
     "B-04": "fail", "U-T1": "fail", "U-T2": "fail", "U-T3": "fail", "U-P1": "fail", "U-P2": "fail", "U-P3": "fail",
     "U-C1": "fail", "U-C2": "fail", "U-C3": "fail", "U-C4": "fail", "U-R1": "fail", "U-R2": "fail", "U-R3": "fail",
     "U-W1": "fail", "U-Q1": "fail", "U-Q2": "fail", "U-L1": "fail", "U-S1": "fail", "U-S2": "fail",
+    "U-I1": "fail", "U-S3": "fail", "U-S4": "fail",
     "V-01": "fail", "V-02": "warn", "B-08": "fail", "D5": "fail", "U-N1": "fail", "U-N2": "warn", "U-N3": "fail",
     "U-N4": "warn",
 }
 
 # The rules that never run in case mode, each with the mode its fixtures are checked in
-MODE_OF = {"U-S1": "strategy", "U-S2": "quick"}
+MODE_OF = {"U-S1": "strategy", "U-S2": "quick", "U-S3": "restyle", "U-S4": "restyle"}
 QUICK_SLIDES = 3  # how many of its slides base-case keeps as a quick deck
+
+
+def _restyled(document):
+    """What a restyled base-case has beside another deck: the old deck among its inputs, and the map."""
+    first, second = (slide["id"] for slide in document["slides"][:2])
+    return {"inputs": [*document["inputs"], {"id": "in-2", "file": "old.pptx", "kind": "pptx",
+                                             "text_path": "inputs/in-2.txt"}],
+            "restyle": {"input_id": "in-2", "old_slides": 3, "slides": [
+                {"from": 1, "to": [], "why": "the old cover"},
+                {"from": 2, "to": [first, second], "dropped": [{"text": "58%", "why": "the refit cost shows it"}]},
+                {"from": 3, "to": [second], "dropped": [{"text": "71.123", "why": "older year"},
+                                                        {"text": "66.5", "why": "older year"}]}]}}
 
 
 def as_mode(document, mode):
     """document in that mode, with neither the case questions nor the sections' links to them; a strategy deck names
-    its storyline, and a quick deck keeps its first slides alone, with no sections and no executive summary."""
+    its storyline, a quick deck keeps its first slides alone, with no sections and no executive summary, and a restyled
+    one maps the three slides of an old deck, inputs/in-2.txt, to its first two."""
     story = {key: value for key, value in document["storyline"].items() if key != "questions"}
     if mode == "quick":
         kept = [{key: value for key, value in slide.items() if key != "section"}
@@ -43,8 +57,9 @@ def as_mode(document, mode):
                 "meta": {**document["meta"], "mode": mode}, "slides": kept,
                 "storyline": {key: value for key, value in story.items() if key != "exec_rows"}}
     story = {**story, "type": "strategy"} if mode == "strategy" else story
+    old = _restyled(document) if mode == "restyle" else {}
     sections = [{key: value for key, value in section.items() if key != "question"} for section in document["sections"]]
-    return {**document, "meta": {**document["meta"], "mode": mode}, "storyline": story, "sections": sections}
+    return {**document, "meta": {**document["meta"], "mode": mode}, "storyline": story, "sections": sections, **old}
 
 
 def _with_dashes(value):
@@ -92,7 +107,8 @@ def _check(folder, document, extras):
     from ucd.spec.load import load_spec
     folder.mkdir()
     (folder / "deck.json").write_text(json.dumps(document), encoding="utf-8")
-    shutil.copytree(BASE / "inputs", folder / "inputs")
+    for kept in ("inputs", "media"):
+        shutil.copytree(BASE / kept, folder / kept)
     for extra in extras:
         shutil.copyfile(extra, folder / "inputs" / extra.name)
     spec = load_spec(folder / "deck.json")
