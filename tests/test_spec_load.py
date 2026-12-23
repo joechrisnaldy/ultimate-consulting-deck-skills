@@ -183,6 +183,19 @@ def test_folder_and_single_file_load_equal(tmp_path):
         finally:
             (locked / "slides").chmod(0o755)
         assert caught.value.file == "slides" and "cannot read" in str(caught.value), str(caught.value)
+        # a data.json or a slides/ that links into a locked folder does not count as one that is not there
+        for name in ("data.json", "slides"):
+            linked, vault = _copy_base(tmp_path / ("linked-" + name)), tmp_path / ("vault-" + name)
+            vault.mkdir()
+            (linked / name).rename(vault / name)
+            (linked / name).symlink_to(vault / name)
+            vault.chmod(0)
+            try:
+                with pytest.raises(load.SpecError) as caught:
+                    load.load_spec(linked)
+            finally:
+                vault.chmod(0o755)
+            assert "cannot read the spec" in str(caught.value) and name in str(caught.value), str(caught.value)
 
 
 def test_json_syntax_error_reports_file_line_caret(tmp_path):

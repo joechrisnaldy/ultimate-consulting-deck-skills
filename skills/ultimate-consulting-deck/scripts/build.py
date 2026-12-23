@@ -70,7 +70,7 @@ from ucd.emit.answers import answers_md  # noqa: E402
 from ucd.emit.storyline import storyline_md  # noqa: E402
 from ucd.emit.summary import ANSWERS_MD, LIMITS, STORYLINE_MD, summary  # noqa: E402
 from ucd.extract.text import ExtractIndex  # noqa: E402
-from ucd.places import exists, in_skill_folder, kept_name, record_written  # noqa: E402
+from ucd.places import exists, in_skill_folder, is_dir, kept_name, record_written  # noqa: E402
 from ucd.spec.load import Spec, SpecError, load_spec  # noqa: E402
 from ucd.workbook.xlsx import write_workbook  # noqa: E402
 
@@ -211,7 +211,7 @@ def _move_out(staging: Path, final: Path, cache: Path) -> list[Path]:
     try:
         for name in names:
             target = final.parent / name
-            if target.is_dir():
+            if is_dir(target):
                 raise IsADirectoryError(errno.EISDIR, os.strerror(errno.EISDIR))
             if os.path.lexists(target):
                 place = kept_name(target, cache)
@@ -341,7 +341,7 @@ def _build(spec: Spec, theme: Theme, final: Path, draft_path: Path) -> int:
             error, passed = _why_not(exc), False
         if passed:
             _print_warnings(result, spec)
-            if draft_path.exists():
+            if os.path.lexists(draft_path):  # which raises nothing: the final deck is in place
                 _err("build.py: %s is the draft of an earlier run, not this deck" % draft_path)
             line = _final_summary(result, spec, counts, extra)
             _say_ghosts(line["ghosts"])
@@ -404,4 +404,5 @@ def _stop(signum: int, frame: object) -> NoReturn:
 
 if __name__ == "__main__":
     signal.signal(signal.SIGTERM, _stop)
+    os.environ.pop("SOURCE_DATE_EPOCH", None)  # from 3.14 on zipfile dates files by it, and some values stop a save
     sys.exit(main())

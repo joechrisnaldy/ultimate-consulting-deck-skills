@@ -836,7 +836,8 @@ def test_outside_case_label_drawn_for_approved_web_source(tmp_path, monkeypatch,
 def test_default_out_uses_output_dir_env(tmp_path):
     spec_dir = _base_copy(tmp_path / "harbour-line")
     output_dir = tmp_path / "output-dir"
-    run = _build(spec_dir, env={"OUTPUT_DIR": str(output_dir)})
+    # a SOURCE_DATE_EPOCH that no ZIP file can hold, which some shells export, stops no build
+    run = _build(spec_dir, env={"OUTPUT_DIR": str(output_dir), "SOURCE_DATE_EPOCH": "0"})
     assert run.returncode == 0, run.stderr
     assert sorted(p.name for p in output_dir.iterdir()) == ["answers.md", "harbour-line-sources.xlsx",
                                                             "harbour-line.pptx", "storyline.md"]
@@ -979,6 +980,21 @@ def test_last_stdout_line_is_json_summary(tmp_path, monkeypatch, capsys):
             build._move_back([out.name], staging, {}, out.parent)
         staging.chmod(0o755)
         assert out.name in before and _contents(out.parent) == before
+        # a link into a locked folder is not replaced; one at the draft's name does not stop the final deck
+        vault, linked = tmp_path / "vault", tmp_path / "linked" / "harbour.pptx"
+        draft = tmp_path / "linked-draft" / "harbour.DRAFT.pptx"
+        for link in (vault / "old.pptx", linked, draft):
+            link.parent.mkdir()
+        linked.symlink_to(vault / "old.pptx")
+        draft.symlink_to(vault / "old.pptx")
+        vault.chmod(0)
+        run = _inside(build, capsys, tmp_path / "onto-link", [], linked)
+        beside = _inside(build, capsys, tmp_path / "beside-link", [], draft.with_name("harbour.pptx"))
+        vault.chmod(0o755)
+        assert run.code == 2 and run.summary["error"] == "build.py: cannot write %s: Permission denied" % linked
+        assert [path.name for path in linked.parent.iterdir()] == ["harbour.pptx"] and linked.is_symlink()
+        assert beside.code == 0 and beside.summary["pptx"] == str(beside.out), beside.err
+        assert "build.py: %s is the draft of an earlier run" % draft in beside.err, beside.err
     # a spec folder that cannot hold the cache, read-only or with a file in the cache's place: the error names what
     # could not be written, no slide is blamed for it, and no deck is left
     for name, spoil, unwritten in (
