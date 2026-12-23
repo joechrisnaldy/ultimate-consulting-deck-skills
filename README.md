@@ -67,8 +67,8 @@ Use the ultimate-consulting-deck skill to make a strategy deck from brief.pdf: s
 Use the ultimate-consulting-deck skill to make one slide from sales.csv that shows where the growth came from.
 ```
 
-It reads PDF, PowerPoint (`.pptx`), text, Markdown and CSV files. It then stops for you at three points: the scope, the
-storyline and the delivery.
+It reads PDF, PowerPoint (`.pptx`), text, Markdown and CSV files. It then stops for you at the scope, the
+storyline and the delivery. For one to five slides, it stops only at the scope and the delivery.
 
 To look at a finished example first, open the decks in [examples/nintendo-switch/out](examples/nintendo-switch/out),
 [examples/nintendo-strategy/out](examples/nintendo-strategy/out) and
@@ -85,8 +85,7 @@ To look at a finished example first, open the decks in [examples/nintendo-switch
 | deep | A hard open problem to structure and solve | Coming in a later version |
 
 Strategy mode starts from one of ten storylines, such as a business case, a market entry or a due diligence. Quick mode
-makes the slides alone, with no cover or agenda. If you have a topic and no case, the agent can propose the questions it
-would answer and use case mode once you agree, as with the first Nintendo deck.
+makes the slides alone, with no cover or agenda.
 
 ## The look
 
@@ -96,7 +95,8 @@ only mean bad and good. More themes come in a later version.
 ## How numbers are traced
 
 1. Each number is recorded with its source and the passage it comes from, or with the formula that gives it. One read
-   from a picture names that picture instead.
+   from a picture names that picture instead. A yearly growth rate is worked out by hand, and the agent is told to say
+   so.
 2. Slides refer to that record. Most quantities typed by hand as digits in the text fail the
    check.
 3. The scripts look up each quote again in the text of your files, and work out each formula again.

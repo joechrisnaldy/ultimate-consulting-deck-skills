@@ -37,7 +37,10 @@ python3 -I skills/ultimate-consulting-deck/scripts/build.py examples/nintendo-st
   forecast for those six months.
 - That most players have not moved to the Switch 2 is an inference, and the cost of the store credit is not estimated.
 - The cost of a price cut and the consoles needed in FY28 are estimates. The workbook states what each one assumes.
-- 2 numbers were read from pictures.
+- 4 numbers were read from pictures.
+- Three facts are in words only, so the workbook does not list them. In the November 2026 results material, page 10 says
+  the yearly forecast has not changed since May, and page 17 lists the two free titles for the original Switch. In the
+  Q&A summary of the same month, answer 5 says that prices of memory are rising.
 - Company figures change. The latest here are from November 2026.
 
 ## References

@@ -69,3 +69,17 @@ def test_changelog_matches_version():
     text = (REPO / "CHANGELOG.md").read_text(encoding="utf-8")
     headings = [line for line in text.splitlines() if line.startswith("## ")]
     assert headings[0] == "## " + ucd.__version__ and ucd.__version__ == VERSION
+
+
+def test_the_docs_name_the_modes_that_work(monkeypatch):
+    skill = REPO / "skills" / "ultimate-consulting-deck"
+    monkeypatch.syspath_prepend(str(skill / "scripts"))
+    import new_spec
+    text = README.read_text(encoding="utf-8")
+    table = text.split("| Mode | You bring | Status |\n")[1].split("\n\n")[0]
+    status = {row.split("|")[1].strip(): row.split("|")[3].strip() for row in table.splitlines()[1:]}
+    assert set(status) == set(new_spec.MODES)
+    assert {mode for mode, said in status.items() if said == "Ready"} == set(new_spec.OWN_OPTIONS)
+    about = next(line for line in (skill / "SKILL.md").read_text(encoding="utf-8").splitlines()
+                 if line.startswith("description:"))
+    assert all(kind in about for kind in ("business case", "strategy decks", "one to five slides"))

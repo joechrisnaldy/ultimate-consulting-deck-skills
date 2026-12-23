@@ -54,3 +54,18 @@ def test_demo_image_numbers_marked_in_workbook(demo):
                 marked |= {record["Data point"] for record in _records(sheet, "Data point")
                            if IMAGE_NOTE in (record.get("Checks") or "").split("\n")}
         assert marked == set(EXHIBIT_3)
+
+
+@pytest.mark.parametrize("name", ["nintendo-switch", "nintendo-strategy"])
+def test_a_shipped_example_is_what_its_spec_builds(tmp_path, name):
+    example = REPO / "examples" / name
+    shutil.copytree(example / "spec", tmp_path / "spec", ignore=shutil.ignore_patterns(".ucd-cache"))
+    run = _build(tmp_path / "spec", "--out", tmp_path / "out" / (name + ".pptx"))
+    assert run.returncode == 0, run.stdout + run.stderr
+    told = _summary(run)
+    assert told["draft"] is False and told["fails"] == told["audit_fails"] == 0 and told["placeholders"] == []
+    assert _slide_texts(example / "out" / (name + ".pptx")) == _slide_texts(Path(told["pptx"]))
+    storyline = (example / "out" / "storyline.md").read_text(encoding="utf-8")
+    assert storyline == Path(told["storyline"]).read_text(encoding="utf-8")
+    assert "%d numbers were read from pictures" % told["image_numbers"] in (example / "README.md").read_text(
+        encoding="utf-8")

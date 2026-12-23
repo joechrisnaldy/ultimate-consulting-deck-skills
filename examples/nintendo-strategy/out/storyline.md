@@ -22,5 +22,5 @@ Nintendo should make moving Switch players to Switch 2 its first job until FY29
 
 ## How we will know
 
-- Start by testing the credit in one country, because new games take years to arrive
+- Start by testing the credit in one country, and widen it in May 2027 only if a move pays
 - Nintendo's results by May 2027 will show whether Switch 2 gains while total games hold

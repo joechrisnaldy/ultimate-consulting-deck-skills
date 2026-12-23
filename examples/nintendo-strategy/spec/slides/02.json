@@ -55,7 +55,7 @@
           {
             "icon": "users",
             "label": "Current players are a likely source",
-            "text": "Yearly players have not grown since 2024. Our sources do not say how many buyers already owned a Switch"
+            "text": "Yearly players have stayed at {pl24} since 2024. Our sources do not say how many buyers already owned a Switch"
           }
         ]
       }

@@ -69,6 +69,30 @@
       ]
     },
     {
+      "id": "pl24",
+      "label": "Annual playing users, year to September 2024",
+      "value": 129,
+      "unit": "M",
+      "source_id": "src-brief",
+      "decimals": 0,
+      "period": "October 2023 to September 2024",
+      "excerpt": "129M",
+      "locator": "Page 23, chart of annual playing users, column Oct. 2023 to Sep. 2024; chart marked Nintendo Estimates",
+      "excerpt_from": "image"
+    },
+    {
+      "id": "pl25",
+      "label": "Annual playing users, year to September 2025",
+      "value": 129,
+      "unit": "M",
+      "source_id": "src-brief",
+      "decimals": 0,
+      "period": "October 2024 to September 2025",
+      "excerpt": "129M",
+      "locator": "Page 23, chart of annual playing users, column Oct. 2024 to Sep. 2025; chart marked Nintendo Estimates",
+      "excerpt_from": "image"
+    },
+    {
       "id": "pl26",
       "label": "Annual playing users, year to September 2026",
       "value": 129,
