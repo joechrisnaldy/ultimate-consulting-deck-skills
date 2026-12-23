@@ -1,0 +1,81 @@
+{
+ "literals": [],
+ "id": "s2-analysis",
+ "role": "content",
+ "section": "s2",
+ "status": "filled",
+ "title": "Buying has recovered to {g_ttm} games per player, close to FY24, but it leans on one new game",
+ "source": "Source: Nintendo, results materials, policy briefing and sales by region, May 2024 to November 2026; team analysis",
+ "highlight": "{g_ttm}",
+ "layout": "split_60",
+ "body": {
+  "slots": {
+   "left": {
+    "kind": "column_bar",
+    "name": "Games sold per yearly player",
+    "unit": "games a year",
+    "categories": [
+     "FY21",
+     "FY22",
+     "FY23",
+     "FY24",
+     "FY25",
+     "FY26",
+     "To Sep 2026"
+    ],
+    "points": [
+     {
+      "data_ref": "g21"
+     },
+     {
+      "data_ref": "g22"
+     },
+     {
+      "data_ref": "g23"
+     },
+     {
+      "data_ref": "g24"
+     },
+     {
+      "data_ref": "g25"
+     },
+     {
+      "data_ref": "g26"
+     },
+     {
+      "data_ref": "g_ttm"
+     }
+    ],
+    "highlight": "To Sep 2026"
+   },
+   "right": {
+    "kind": "icon_rows",
+    "items": [
+     {
+      "icon": "users",
+      "label": "More players drove most of the fall to FY24",
+      "text": "From FY21 to FY24, players rose from {pf21} to {pf24} and games sold fell from {sw21m} to {sw24m}. Since then players stayed flat and games fell to {sw26m} in FY26"
+     },
+     {
+      "icon": "scale",
+      "label": "So the target is FY24, not the peak",
+      "text": "We infer that early buyers purchase the most games, so we aim for {g24}, not the {g21} of FY21"
+     },
+     {
+      "icon": "alert",
+      "label": "The latest gain leans on one game",
+      "text": "April to September sales rose by {h1_rise} games in a year, {s2_rise} for Switch 2. Tomodachi Life: Living the Dream alone sold {tomo} on the original Switch, where the rest fell"
+     },
+     {
+      "icon": "target",
+      "label": "Nintendo itself forecasts fewer games",
+      "text": "Its FY27 forecast, set in May 2026 and unchanged in November, is {paid27} games, below {paid26} in FY26, outside bundles"
+     }
+    ]
+   }
+  }
+ },
+ "footnotes": [
+  "Games and players cover the same twelve months; players are a Nintendo estimate. The last column is the year to September 2026 and shares six months with FY26. Bundled copies count: without them FY24 is {g24x}, FY26 {g26x} and the last column {g_ttmx}. Download-only games, add-ons and memberships are left out."
+ ]
+}

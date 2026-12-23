@@ -1,0 +1,8 @@
+{
+  "id": "s{n}-verdict",
+  "role": "content",
+  "section": "s{n}",
+  "status": "ghost",
+  "title": "[Insert the answer to this question as one full sentence]",
+  "source": "Source: [Insert the case name]"
+}

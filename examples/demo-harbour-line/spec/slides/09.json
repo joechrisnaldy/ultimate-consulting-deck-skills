@@ -1,0 +1,15 @@
+{
+  "id": "s3-facts",
+  "role": "content",
+  "section": "s3",
+  "status": "filled",
+  "title": "The grant and the delivery date are the two risks that could sink the plan",
+  "source": "Source: Harbour Line Ferries case; team analysis",
+  "body": {
+    "kind": "risk_table"
+  },
+  "highlight": "the two risks",
+  "footnotes": [
+    "Ratings are the team's judgment, before any action."
+  ]
+}

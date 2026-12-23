@@ -1,0 +1,104 @@
+{
+  "type": "object",
+  "required": [
+    "kind",
+    "columns",
+    "rows"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "table"
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "kind",
+                "text"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "const": "pill"
+                },
+                "text": {
+                  "enum": [
+                    "Expired",
+                    "Fair",
+                    "Good",
+                    "High",
+                    "Low",
+                    "Medium",
+                    "Medium-High",
+                    "Mixed",
+                    "Neutral",
+                    "No",
+                    "Partly",
+                    "Partly holds",
+                    "Poor",
+                    "Reversed",
+                    "Strong",
+                    "Weak",
+                    "Yes"
+                  ]
+                },
+                "point": {
+                  "$ref": "#/$defs/point"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "kind"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "num",
+                    "label",
+                    "bold",
+                    "txt",
+                    "grey"
+                  ]
+                },
+                "text": {
+                  "type": "string"
+                },
+                "point": {
+                  "$ref": "#/$defs/point"
+                }
+              }
+            }
+          ]
+        },
+        "minItems": 1
+      },
+      "minItems": 1
+    },
+    "aligns": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "l",
+          "c",
+          "r"
+        ]
+      }
+    }
+  }
+}

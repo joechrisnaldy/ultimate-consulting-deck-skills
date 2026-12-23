@@ -1,0 +1,15 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/slides/5/source",
+      "value": " "
+    }
+  ],
+  [
+    {
+      "op": "remove",
+      "path": "/slides/8/source"
+    }
+  ]
+]

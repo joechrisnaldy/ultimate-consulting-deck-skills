@@ -1,0 +1,48 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/slides/2/status",
+      "value": "ghost"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/2/body/text",
+      "value": "[Insert the verdict in one line]"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/5/role",
+      "value": "backup"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/5/status",
+      "value": "ghost"
+    },
+    {
+      "op": "add",
+      "path": "/slides/8/notes",
+      "value": "[Insert lessor quote here]"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/meta/mode",
+      "value": "quick"
+    },
+    {
+      "op": "replace",
+      "path": "/slides",
+      "value": []
+    },
+    {
+      "op": "replace",
+      "path": "/storyline/next_steps/0",
+      "value": "[Insert the first next step]"
+    }
+  ]
+]

@@ -1,0 +1,150 @@
+"""The rule fixture harness: every rule has a fixture, each fixture raises exactly its rule, base-case raises none.
+
+A folder fixtures/rules/<ID>/ holds patch.json, one patch that must raise exactly <ID>, and any extra input files that
+patch needs. It may also hold also.json, a list of patches that must each raise exactly <ID>, and clean.json, a list
+of patches that must each raise no finding at all; those two are applied to base-case with base-case's own inputs.
+"""
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+BASE = FIXTURES / "base-case"
+RULE_FIXTURES = sorted((FIXTURES / "rules").glob("*/patch.json"))
+PATCH_FILES = ("patch.json", "also.json", "clean.json")  # every other file of a rule folder is an input for patch.json
+# A JSON fixture never holds a dash in any spelling, so it writes a marker instead
+DASH_MARKERS = {"<EM DASH>": chr(0x2014), "<EN DASH>": chr(0x2013)}
+# The level of each rule, as the rule tables give it
+LEVELS = {
+    "A-01": "fail", "A-02": "fail", "A-04": "warn", "A-05": "warn", "A-07": "fail", "A-09": "warn", "A-12": "warn",
+    "B-04": "fail", "U-T1": "fail", "U-T2": "fail", "U-T3": "fail", "U-P1": "fail", "U-P2": "fail", "U-P3": "fail",
+    "U-C1": "fail", "U-C2": "fail", "U-C3": "fail", "U-C4": "fail", "U-R1": "fail", "U-R2": "fail", "U-R3": "fail",
+    "U-W1": "fail", "U-Q1": "fail", "U-Q2": "fail", "U-L1": "fail",
+    "V-01": "fail", "V-02": "warn", "B-08": "fail", "D5": "fail", "U-N1": "fail", "U-N2": "warn", "U-N3": "fail",
+    "U-N4": "warn",
+}
+
+
+def _with_dashes(value):
+    """value with every dash marker in every string, object keys included, swapped for its character."""
+    if isinstance(value, str):
+        for marker, dash in DASH_MARKERS.items():
+            value = value.replace(marker, dash)
+        return value
+    if isinstance(value, dict):
+        return {_with_dashes(key): _with_dashes(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_with_dashes(item) for item in value]
+    return value
+
+
+def _swap_ops(ops):
+    return [dict(op, value=_with_dashes(op["value"])) if "value" in op else op for op in ops]
+
+
+def _load_patch(path):
+    import jsonpatch
+    return _swap_ops(jsonpatch.load_patch(path))
+
+
+def _load_patches(path):
+    """The patches of an also.json or clean.json, or none when the file is absent."""
+    import jsonpatch
+    return [_swap_ops(ops) for ops in jsonpatch.load_patch(path)] if path.is_file() else []
+
+
+def _core():
+    from ucd.checks import core
+    return core
+
+
+def _context(spec):
+    """The context check.py builds: ExtractIndex.for_spec(spec), an index of the text extracted from each input that
+    has a text_path, or None when none has one."""
+    from ucd.extract.text import ExtractIndex
+    return _core().CheckContext(extracted=ExtractIndex.for_spec(spec), only_slide=None)
+
+
+def _check(folder, document, extras):
+    """Write document into folder with base-case's inputs, the extra files copied over them, and check it."""
+    from ucd.spec.load import load_spec
+    folder.mkdir()
+    (folder / "deck.json").write_text(json.dumps(document), encoding="utf-8")
+    shutil.copytree(BASE / "inputs", folder / "inputs")
+    for extra in extras:
+        shutil.copyfile(extra, folder / "inputs" / extra.name)
+    spec = load_spec(folder / "deck.json")
+    return _core().run_checks(spec, _context(spec))
+
+
+def test_every_rule_has_a_fixture():
+    registry = _core().REGISTRY
+    assert len(registry) >= 1
+    assert set(registry) == set(LEVELS)
+    assert {rule_id: info.level for rule_id, info in registry.items()} == LEVELS
+    missing = sorted(rule_id for rule_id in registry if not (FIXTURES / "rules" / rule_id / "patch.json").is_file())
+    assert missing == []
+
+
+@pytest.mark.parametrize("patch_path", RULE_FIXTURES, ids=lambda path: path.parent.name)
+def test_rule_fixture_raises_exactly_its_rule(tmp_path, patch_path):
+    import jsonpatch
+    from ucd.spec.load import read_document
+    folder, rule_id = patch_path.parent, patch_path.parent.name
+    base = read_document(BASE)
+    extras = [path for path in sorted(folder.iterdir()) if path.is_file() and path.name not in PATCH_FILES]
+    cases = [("patch", _load_patch(patch_path), extras, {rule_id})]
+    cases += [("also-%d" % k, ops, [], {rule_id}) for k, ops in enumerate(_load_patches(folder / "also.json"))]
+    cases += [("clean-%d" % k, ops, [], set()) for k, ops in enumerate(_load_patches(folder / "clean.json"))]
+    for name, ops, files, expected in cases:
+        result = _check(tmp_path / name, jsonpatch.apply_patch(base, ops), files)
+        seen = [(f.rule, f.level, f.pointer, f.message) for f in result.findings]
+        assert {f.rule for f in result.findings} == expected, (name, seen)
+        assert all(f.level == LEVELS[rule_id] for f in result.findings), (name, seen)
+
+
+def test_missing_verdicts_and_notes_make_one_finding(tmp_path):
+    import jsonpatch
+    from ucd.checks.judged import JUDGED_RULES
+    from ucd.spec.load import read_document
+    base = read_document(BASE)
+    unnoted = [{"op": "remove", "path": "/qa/judged/B-01"}, {"op": "remove", "path": "/qa/judged/G-03"},
+               {"op": "replace", "path": "/qa/judged/B-02", "value": {"verdict": "pass"}},
+               {"op": "replace", "path": "/qa/judged/G-05", "value": {"verdict": "n/a", "note": " "}}]
+    for name, ops, verdicts, notes in (
+            ("both", unnoted, ["B-01", "G-03"], ["B-02", "G-05"]), ("verdicts", unnoted[:2], ["B-01", "G-03"], []),
+            ("notes", unnoted[2:], [], ["B-02", "G-05"]),
+            ("none", [{"op": "replace", "path": "/qa/judged", "value": {}}], list(JUDGED_RULES), [])):
+        [finding] = _check(tmp_path / name, jsonpatch.apply_patch(base, ops), []).findings
+        assert (finding.rule, finding.pointer) == ("U-Q1", "/qa/judged"), name
+        said = [part for part, ids in (("no verdict for " + ", ".join(verdicts), verdicts),
+                                       ("no note for " + ", ".join(notes), notes)) if ids]
+        assert finding.message == "the filled deck has " + "; ".join(said), name
+        assert all(word in finding.fix for word in ("Read the deck against each", "pass, fail or n/a", "note")), name
+
+
+def test_base_case_has_no_findings(tmp_path):
+    import jsonpatch
+    from ucd.checks import judged, rules_storyline
+    from ucd.spec.load import load_spec, read_document
+    assert judged.JUDGED_RULES == ("B-01", "B-02", "B-03", "B-07", "B-11", "G-01", "G-02", "G-03", "G-04", "G-05",
+                                   "TITLES-ONLY", "V-02-JUDGED")
+    assert judged.CHECKPOINTS == ("cp1", "cp2", "cp3")
+    with pytest.raises(TypeError):  # read-only, so nothing can change which ids A-07 resolves
+        rules_storyline.ID_KEYS["source_id"] = "source"
+    core = _core()
+    spec = load_spec(BASE)
+    result = core.run_checks(spec, _context(spec))
+    assert result.findings == ()
+    assert result.ok and result.crashed == ()
+    assert result.rules_run + result.rules_skipped == len(core.REGISTRY)
+    assert result.rules_run == len(core.REGISTRY) == len(LEVELS)  # a case deck: every rule runs on it
+    # the estimate of A-07's clean.json rests on its assumptions alone, so it lists no inputs. Built on a data point it
+    # must list that point: A-07 finds no list, and B-08 the point the calc names
+    [[source, estimate]] = _load_patches(FIXTURES / "rules" / "A-07" / "clean.json")
+    built_on = dict(estimate, value=dict(estimate["value"], calc="lease_cost * 312.5"))
+    found = _check(tmp_path / "estimate", jsonpatch.apply_patch(read_document(BASE), [source, built_on]), []).findings
+    assert sorted((f.rule, f.pointer) for f in found) == [
+        (rule_id, "/data_points/%d/derived_from" % len(spec.points)) for rule_id in ("A-07", "B-08")], found

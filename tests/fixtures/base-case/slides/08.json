@@ -1,0 +1,60 @@
+{
+  "id": "money-electric",
+  "role": "content",
+  "section": "s3",
+  "status": "filled",
+  "title": "Electric ferries cut fuel cost by {fuel_cut} but the {elec_cost} price equals most of a year of revenue",
+  "highlight": "{elec_cost}",
+  "body": {
+    "kind": "options_matrix",
+    "options": [
+      "opt-a",
+      "opt-b",
+      "opt-c"
+    ],
+    "criteria": [
+      "Fuel cost",
+      "Capital needed"
+    ],
+    "cells": [
+      [
+        {
+          "rating": "Poor",
+          "text": "Unchanged"
+        },
+        {
+          "rating": "Good",
+          "text": "{fuel_cut} lower"
+        },
+        {
+          "rating": "Poor",
+          "text": "Unchanged"
+        }
+      ],
+      [
+        {
+          "rating": "Fair",
+          "text": "{refit_cost}"
+        },
+        {
+          "rating": "Poor",
+          "text": "{elec_cost}"
+        },
+        {
+          "rating": "Good",
+          "text": "None"
+        }
+      ]
+    ],
+    "overall": [
+      "Fair",
+      "Fair",
+      "Best"
+    ],
+    "win": "opt-c"
+  },
+  "source": "Source: Harbour Line case, made up for testing",
+  "footnotes": [
+    "Scores are the team's judgement, based on the costs the case states."
+  ]
+}

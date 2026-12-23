@@ -1,0 +1,75 @@
+{
+  "id": "choice-matrix",
+  "role": "content",
+  "section": "s1",
+  "status": "filled",
+  "title": "Leasing two ferries at {lease_cost} a year beats a {refit_cost} refit and a {elec_cost} purchase on flexibility",
+  "highlight": "{lease_cost}",
+  "body": {
+    "kind": "options_matrix",
+    "options": [
+      "opt-a",
+      "opt-b",
+      "opt-c"
+    ],
+    "criteria": [
+      "Upfront cost",
+      "Meets the 2030 limits",
+      "Flexibility"
+    ],
+    "cells": [
+      [
+        {
+          "rating": "Fair",
+          "text": "{refit_cost} up front"
+        },
+        {
+          "rating": "Poor",
+          "text": "{elec_cost} up front"
+        },
+        {
+          "rating": "Good",
+          "text": "No purchase needed"
+        }
+      ],
+      [
+        {
+          "rating": "Poor",
+          "text": "Does not meet them"
+        },
+        {
+          "rating": "Good",
+          "text": "Electric from day one"
+        },
+        {
+          "rating": "Fair",
+          "text": "Term ends before they apply"
+        }
+      ],
+      [
+        {
+          "rating": "Poor",
+          "text": "Locked in"
+        },
+        {
+          "rating": "Poor",
+          "text": "Locked in"
+        },
+        {
+          "rating": "Good",
+          "text": "Can switch in 2029"
+        }
+      ]
+    ],
+    "overall": [
+      "Weak",
+      "Fair",
+      "Best"
+    ],
+    "win": "opt-c"
+  },
+  "source": "Source: Harbour Line case, made up for testing",
+  "footnotes": [
+    "Scores are the team's judgement."
+  ]
+}

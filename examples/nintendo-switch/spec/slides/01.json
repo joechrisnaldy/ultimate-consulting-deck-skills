@@ -1,0 +1,72 @@
+{
+ "literals": [],
+ "id": "s1-facts",
+ "role": "content",
+ "section": "s1",
+ "status": "filled",
+ "title": "Switch is Nintendo's best-selling console ever, at {ltd_switch} sold against {ltd_wiiu} for the Wii U before it",
+ "source": "Source: Nintendo, unit sales, September 2026, and statements of income, March 2026; team analysis",
+ "highlight": "{ltd_switch}",
+ "layout": "split_60",
+ "body": {
+  "slots": {
+   "left": {
+    "kind": "column_bar",
+    "name": "Selected consoles sold, total to September 2026",
+    "unit": "million units",
+    "categories": [
+     "Switch",
+     "DS",
+     "Game Boy",
+     "Wii",
+     "3DS",
+     "Wii U"
+    ],
+    "points": [
+     {
+      "data_ref": "ltd_switch"
+     },
+     {
+      "data_ref": "ltd_ds"
+     },
+     {
+      "data_ref": "ltd_gb"
+     },
+     {
+      "data_ref": "ltd_wii"
+     },
+     {
+      "data_ref": "ltd_3ds"
+     },
+     {
+      "data_ref": "ltd_wiiu"
+     }
+    ],
+    "highlight": "Switch"
+   },
+   "right": {
+    "kind": "icon_rows",
+    "items": [
+     {
+      "icon": "up",
+      "label": "One console replaced two",
+      "text": "The Wii U sold {ltd_wiiu} and the 3DS {ltd_3ds}; the Switch, which replaced both, sold {ltd_switch}"
+     },
+     {
+      "icon": "coins",
+      "label": "Profit followed, then eased",
+      "text": "Yearly operating profit rose from {op17} in FY17 to a peak of {op21} in FY21, and was {op26} in FY26"
+     },
+     {
+      "icon": "rocket",
+      "label": "The formula carries on",
+      "text": "Switch 2 keeps the hybrid design and has sold {ltd_sw2} since June 2025"
+     }
+    ]
+   }
+  }
+ },
+ "footnotes": [
+  "FY means the fiscal year ending in March of that year. Units are sales by Nintendo, mostly to retailers. Systems not shown sold fewer than the Switch."
+ ]
+}

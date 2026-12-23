@@ -1,0 +1,99 @@
+{
+  "type": "object",
+  "required": [
+    "kind",
+    "columns"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "four_columns"
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "head",
+          "icon",
+          "bullets"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "head": {
+            "type": "string",
+            "minLength": 1
+          },
+          "icon": {
+            "enum": [
+              "alert",
+              "badge",
+              "ban",
+              "bot",
+              "building",
+              "calendar",
+              "chart",
+              "check",
+              "clock",
+              "cog",
+              "coins",
+              "compass",
+              "cpu",
+              "dollar",
+              "down",
+              "factory",
+              "filecheck",
+              "filetext",
+              "flag",
+              "gavel",
+              "globe",
+              "handshake",
+              "heart",
+              "key",
+              "landmark",
+              "leaf",
+              "lock",
+              "mappin",
+              "megaphone",
+              "microscope",
+              "package",
+              "percent",
+              "pill",
+              "quote",
+              "receipt",
+              "rocket",
+              "route",
+              "scale",
+              "search",
+              "shield",
+              "split",
+              "stetho",
+              "target",
+              "truck",
+              "up",
+              "users",
+              "wallet",
+              "x"
+            ]
+          },
+          "bullets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "implication": {
+            "type": "string"
+          }
+        }
+      },
+      "minItems": 3,
+      "maxItems": 4
+    },
+    "highlight": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

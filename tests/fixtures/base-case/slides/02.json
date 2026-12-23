@@ -1,0 +1,75 @@
+{
+  "id": "choice-refit",
+  "role": "content",
+  "section": "s1",
+  "status": "filled",
+  "title": "Refitting costs {refit_cost} but extends ferry life by only {refit_life} and misses the proposed 2030 limits",
+  "highlight": "{refit_cost}",
+  "body": {
+    "kind": "table",
+    "columns": [
+      "Option",
+      "Cost",
+      "Meets 2030 limits"
+    ],
+    "rows": [
+      [
+        {
+          "kind": "bold",
+          "text": "Refit both ferries"
+        },
+        {
+          "kind": "bold",
+          "point": {
+            "data_ref": "refit_cost"
+          }
+        },
+        {
+          "kind": "grey",
+          "text": "No"
+        }
+      ],
+      [
+        {
+          "kind": "bold",
+          "text": "Buy two electric ferries"
+        },
+        {
+          "kind": "bold",
+          "point": {
+            "data_ref": "elec_cost"
+          }
+        },
+        {
+          "kind": "txt",
+          "text": "Yes"
+        }
+      ],
+      [
+        {
+          "kind": "bold",
+          "text": "Lease two diesel ferries"
+        },
+        {
+          "kind": "bold",
+          "point": {
+            "data_ref": "lease_cost"
+          }
+        },
+        {
+          "kind": "txt",
+          "text": "Term ends first"
+        }
+      ]
+    ],
+    "aligns": [
+      "l",
+      "c",
+      "l"
+    ]
+  },
+  "source": "Source: Harbour Line case, made up for testing",
+  "footnotes": [
+    "Costs are the amounts the case states, before any financing."
+  ]
+}

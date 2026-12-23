@@ -1,0 +1,105 @@
+{
+  "id": "s2-analysis",
+  "role": "content",
+  "section": "s2",
+  "status": "filled",
+  "title": "Electric ferries win on cost and rules, but need the most money up front",
+  "source": "Source: Harbour Line Ferries case; team analysis",
+  "body": {
+    "kind": "options_matrix",
+    "options": [
+      "opt-a",
+      "opt-b",
+      "opt-c"
+    ],
+    "win": "opt-b",
+    "criteria": [
+      "Cost over ten years",
+      "2030 emission limits",
+      "Years of service",
+      "Money needed up front",
+      "Ready for April 2028"
+    ],
+    "cells": [
+      [
+        {
+          "rating": "Fair",
+          "text": "{refit_ten}"
+        },
+        {
+          "rating": "Good",
+          "text": "{elec_ten} with the grant"
+        },
+        {
+          "rating": "Poor",
+          "text": "{lease_ten}"
+        }
+      ],
+      [
+        {
+          "rating": "Poor",
+          "text": "Missed, so the charge applies"
+        },
+        {
+          "rating": "Good",
+          "text": "Met, with no charge"
+        },
+        {
+          "rating": "Poor",
+          "text": "Missed, so the charge applies"
+        }
+      ],
+      [
+        {
+          "rating": "Fair",
+          "text": "{refit_life}"
+        },
+        {
+          "rating": "Good",
+          "text": "{elec_life}"
+        },
+        {
+          "rating": "Poor",
+          "text": "Ten years, with no early exit"
+        }
+      ],
+      [
+        {
+          "rating": "Fair",
+          "text": "{refit_price}, from cash in hand"
+        },
+        {
+          "rating": "Poor",
+          "text": "{need} after the grant, mostly a loan"
+        },
+        {
+          "rating": "Good",
+          "text": "Nothing to buy"
+        }
+      ],
+      [
+        {
+          "rating": "Good",
+          "text": "Done over two winters"
+        },
+        {
+          "rating": "Fair",
+          "text": "{build_months} to build, little slack"
+        },
+        {
+          "rating": "Good",
+          "text": "Available within weeks"
+        }
+      ]
+    ],
+    "overall": [
+      "Fallback",
+      "Best",
+      "Weak"
+    ]
+  },
+  "highlight": "Buy two electric ferries",
+  "footnotes": [
+    "Ratings are the team's judgment. Ten-year costs are at constant prices, not discounted; the utility fixes the power price for {power_fix} only."
+  ]
+}

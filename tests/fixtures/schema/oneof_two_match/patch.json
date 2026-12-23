@@ -1,0 +1,7 @@
+[
+  {
+    "op": "add",
+    "path": "/qa/checkpoints/cp1/default_id",
+    "value": "opt-c"
+  }
+]

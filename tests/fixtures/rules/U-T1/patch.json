@@ -1,0 +1,7 @@
+[
+  {
+    "op": "replace",
+    "path": "/slides/0/title",
+    "value": "Leasing two ferries at {lease_cost} a year beats a {refit_cost} refit and a {elec_cost} purchase on flexibility."
+  }
+]

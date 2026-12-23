@@ -1,0 +1,72 @@
+{
+ "literals": [],
+ "id": "s1-verdict",
+ "role": "content",
+ "section": "s1",
+ "status": "filled",
+ "title": "Popularity now means {pl26} yearly players, but that audience has been flat since 2024",
+ "source": "Source: Nintendo, policy briefing, November 2026",
+ "highlight": "{pl26}",
+ "layout": "split_60",
+ "body": {
+  "slots": {
+   "left": {
+    "kind": "column_bar",
+    "name": "Yearly players on Switch and Switch 2, year to September",
+    "unit": "million players",
+    "categories": [
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "points": [
+     {
+      "data_ref": "pl21"
+     },
+     {
+      "data_ref": "pl22"
+     },
+     {
+      "data_ref": "pl23"
+     },
+     {
+      "data_ref": "pl24"
+     },
+     {
+      "data_ref": "pl25"
+     },
+     {
+      "data_ref": "pl26"
+     }
+    ],
+    "highlight": "2026"
+   },
+   "right": {
+    "kind": "icon_rows",
+    "items": [
+     {
+      "icon": "users",
+      "label": "The audience is the real asset",
+      "text": "An estimated {pl26} accounts played in the year to September 2026, many years after the first launch"
+     },
+     {
+      "icon": "alert",
+      "label": "Growth has stopped",
+      "text": "Yearly players have stayed at {pl24} since 2024, even with a new console on sale"
+     },
+     {
+      "icon": "receipt",
+      "label": "Most players do not subscribe",
+      "text": "Over {nso} hold a paid online membership; most yearly players do not"
+     }
+    ]
+   }
+  }
+ },
+ "footnotes": [
+  "Yearly players are Nintendo Accounts that used Switch or Switch 2 software at least once in twelve months, as estimated by Nintendo. Nintendo revises past figures."
+ ]
+}

@@ -1,0 +1,17 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/storyline/questions/0/kind",
+      "value": "analysis"
+    },
+    {
+      "op": "remove",
+      "path": "/registers/options/1"
+    },
+    {
+      "op": "remove",
+      "path": "/registers/options/1/winner"
+    }
+  ]
+]

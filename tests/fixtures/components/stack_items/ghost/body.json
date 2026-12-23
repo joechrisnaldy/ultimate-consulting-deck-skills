@@ -1,0 +1,13 @@
+{
+  "kind": "stack_items",
+  "items": [
+    {
+      "name": "First lever",
+      "desc": "What it does and the risk it addresses"
+    },
+    {
+      "name": "Second lever",
+      "desc": "What it does and the risk it addresses"
+    }
+  ]
+}

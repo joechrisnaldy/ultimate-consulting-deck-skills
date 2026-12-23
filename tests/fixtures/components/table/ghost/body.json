@@ -1,0 +1,51 @@
+{
+  "kind": "table",
+  "columns": [
+    "#",
+    "Option",
+    "Upfront cost",
+    "Meets the limits"
+  ],
+  "rows": [
+    [
+      {
+        "kind": "num"
+      },
+      {
+        "kind": "bold",
+        "text": "Refit both ferries"
+      },
+      {
+        "kind": "txt",
+        "point": {
+          "placeholder": true,
+          "label": "Refit cost"
+        }
+      },
+      {
+        "kind": "pill",
+        "text": "No"
+      }
+    ],
+    [
+      {
+        "kind": "num"
+      },
+      {
+        "kind": "bold",
+        "text": "Buy two electric ferries"
+      },
+      {
+        "kind": "txt",
+        "point": {
+          "placeholder": true,
+          "label": "Electric ferry price"
+        }
+      },
+      {
+        "kind": "pill",
+        "text": "Yes"
+      }
+    ]
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "op": "replace",
+    "path": "/registers/risks/5/residual",
+    "value": "Medium"
+  }
+]

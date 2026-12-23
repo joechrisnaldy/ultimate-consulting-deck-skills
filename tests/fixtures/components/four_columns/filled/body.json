@@ -1,0 +1,33 @@
+{
+  "kind": "four_columns",
+  "columns": [
+    {
+      "head": "Cost",
+      "icon": "coins",
+      "bullets": [
+        "Leasing costs {lease_cost} a year",
+        "A refit costs {refit_cost} up front"
+      ],
+      "implication": "A lease keeps cash free for a later purchase"
+    },
+    {
+      "head": "Rules",
+      "icon": "gavel",
+      "bullets": [
+        "Emission limits tighten in 2030",
+        "Diesel ferries may not meet them"
+      ],
+      "implication": "Keep any diesel commitment short"
+    },
+    {
+      "head": "Fleet",
+      "icon": "cog",
+      "bullets": [
+        "The two oldest ferries are {age_old} old",
+        "Insurers raised their premium by {ins_up}"
+      ],
+      "implication": "Replace the two oldest ferries soon"
+    }
+  ],
+  "highlight": "Cost"
+}

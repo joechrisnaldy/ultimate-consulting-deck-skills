@@ -1,0 +1,381 @@
+{
+ "spec_version": "1.0",
+ "meta": {
+  "mode": "case",
+  "title": "Nintendo Switch: why it is popular and what Nintendo should do next",
+  "kicker": "Business analysis and recommendation",
+  "footer": "Sample analysis, not affiliated with Nintendo",
+  "theme": "jc",
+  "max_slides": 17,
+  "outside_case_allowed": true,
+  "outside_case_approvals": [
+   {
+    "source_id": "src-fy24",
+    "note": "User approved official filings and press on 2026-12-22"
+   },
+   {
+    "source_id": "src-h1p",
+    "note": "User approved official filings and press on 2026-12-22"
+   },
+   {
+    "source_id": "src-units",
+    "note": "User approved official filings and press on 2026-12-22"
+   },
+   {
+    "source_id": "src-titles",
+    "note": "User approved official filings and press on 2026-12-22"
+   },
+   {
+    "source_id": "src-explain",
+    "note": "User approved official filings and press on 2026-12-22"
+   },
+   {
+    "source_id": "src-brief",
+    "note": "User approved official filings and press on 2026-12-22"
+   },
+   {
+    "source_id": "src-qa",
+    "note": "User approved official filings and press on 2026-12-22"
+   },
+   {
+    "source_id": "src-fy26",
+    "note": "User approved official filings and press on 2026-12-22"
+   },
+   {
+    "source_id": "src-hist",
+    "note": "User approved official filings and press on 2026-12-22"
+   },
+   {
+    "source_id": "src-sales",
+    "note": "User approved official filings and press on 2026-12-22"
+   },
+   {
+    "source_id": "src-price",
+    "note": "User approved official filings and press on 2026-12-22"
+   },
+   {
+    "source_id": "src-sony",
+    "note": "User approved official filings and press on 2026-12-22"
+   },
+   {
+    "source_id": "src-ps",
+    "note": "User approved official filings and press on 2026-12-22"
+   },
+   {
+    "source_id": "src-qa-may",
+    "note": "User approved official filings and press on 2026-12-22. The document is in Japanese and was read only as a search excerpt"
+   }
+  ],
+  "names": [
+   "Switch 2",
+   "PS5",
+   "3DS",
+   "Mario Kart 8 Deluxe"
+  ]
+ },
+ "inputs": [],
+ "storyline": {
+  "answer": "Nintendo should hold the Switch 2 price and sell more games to each player",
+  "questions": [
+   {
+    "id": "q1",
+    "text": "Why did the Nintendo Switch become so popular?",
+    "kind": "analysis",
+    "section": "s1"
+   },
+   {
+    "id": "q2",
+    "text": "What should Nintendo do next?",
+    "kind": "decision",
+    "section": "s2"
+   },
+   {
+    "id": "q3",
+    "text": "What could go wrong, and how can it be managed?",
+    "kind": "risk",
+    "section": "s3"
+   }
+  ],
+  "exec_rows": [
+   {
+    "label": "Popularity",
+    "text": "We see four reasons for the {ltd_switch} Switch consoles sold: one hybrid system, lasting games, three models and wider reach. Switch and Switch 2 together have an estimated {pl26} yearly players",
+    "section": "s1"
+   },
+   {
+    "label": "Choice",
+    "text": "Grow games per player from {g26} in FY26 (the year to March 2026) back to the {g24} of FY24: worth over {gain} of yearly sales before costs, of which {back_share} was already back by September 2026. A {cut} price cut costs about {cut_cost} of profit if no extra consoles sell. On money alone, a price rise could earn more",
+    "section": "s2"
+   },
+   {
+    "label": "Risks",
+    "text": "Memory costs and holiday sales are the most urgent risks. After action, these two and late games are the largest",
+    "section": "s3"
+   },
+   {
+    "label": "Bottom line",
+    "text": "Choose to grow games per player: keep Switch 2 at {price_new} in the U.S., commit the release plan by May 2027 and reach the FY24 rate of {g24} in FY29"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "s1",
+   "title": "Why the Switch is popular",
+   "question": "q1"
+  },
+  {
+   "id": "s2",
+   "title": "What to do next",
+   "question": "q2"
+  },
+  {
+   "id": "s3",
+   "title": "Risks and how to manage them",
+   "question": "q3"
+  }
+ ],
+ "registers": {
+  "options": [
+   {
+    "id": "opt-a",
+    "name": "Cut the Switch 2 price",
+    "winner": false
+   },
+   {
+    "id": "opt-b",
+    "name": "Raise the Switch 2 price again",
+    "winner": false
+   },
+   {
+    "id": "opt-c",
+    "name": "Grow games per player",
+    "winner": true
+   },
+   {
+    "id": "opt-d",
+    "name": "Sell on rival devices",
+    "winner": false
+   }
+  ],
+  "risks": [
+   {
+    "id": "r1",
+    "name": "Memory costs keep rising",
+    "inherent": "High",
+    "residual": "Medium-High",
+    "evidence": "The FY27 forecast includes about {comp_cost} of component and tariff cost, with a larger effect from October 2026; memory prices above that plan would cut profit",
+    "further_actions": [
+     "Review contracts every quarter"
+    ],
+    "note": "Supply deals start in 2027 and smooth the cost; they do not remove it"
+   },
+   {
+    "id": "r2",
+    "name": "Holiday sales miss the forecast",
+    "inherent": "High",
+    "residual": "Medium-High",
+    "evidence": "The forecast needs {h2_need} Switch 2 consoles from October to March, against {h2_last} a year earlier, when the price was lower",
+    "further_actions": [
+     "Slow production if stock stays high"
+    ],
+    "note": "Bundles from January protect only the last quarter of FY27; games for both systems can cost some console sales"
+   },
+   {
+    "id": "r3",
+    "name": "Big games arrive late",
+    "inherent": "Medium-High",
+    "residual": "Medium-High",
+    "evidence": "Analysts asked about longer development times; Nintendo answered that new and unique products are its top priority",
+    "further_actions": [
+     "Keep one finished game in reserve"
+    ],
+    "note": "Spacing helps, but rushing a game would hurt trust"
+   },
+   {
+    "id": "r4",
+    "name": "Players stay on the original Switch",
+    "inherent": "Medium-High",
+    "residual": "Medium",
+    "evidence": "Only {ltd_sw2} Switch 2 consoles have been sold, against an estimated {pl26} yearly players; {old_share} of games sold from April to September 2026 were made for the original Switch, which both consoles can play",
+    "further_actions": [
+     "Track upgrades by account"
+    ],
+    "note": "Upgrade packs and store credit lower this, and players who do not upgrade still buy games"
+   },
+   {
+    "id": "r5",
+    "name": "Rivals win more players",
+    "inherent": "Medium",
+    "residual": "Medium",
+    "evidence": "Estimated PlayStation monthly users rose from {mau_p} to {mau} in a year, while yearly Nintendo players stayed flat; April to September PS5 sales fell from {ps5_h1p} to {ps5_h1}",
+    "further_actions": [
+     "Compare player numbers each quarter"
+    ],
+    "note": "Free entertainment also competes and is outside Nintendo's control"
+   }
+  ],
+  "levers": [
+   {
+    "id": "l1",
+    "name": "Protect the console margin",
+    "addresses": [
+     "r1",
+     "r2"
+    ],
+    "items": [
+     {
+      "name": "Lock in memory supply",
+      "desc": "Sign longer supply contracts in early 2027, before the next yearly forecast is set",
+      "addresses": [
+       "r1"
+      ]
+     },
+     {
+      "name": "Bundle, do not discount",
+      "desc": "If December sales are weak, start game bundles in January 2027, before any price review",
+      "addresses": [
+       "r2"
+      ]
+     },
+     {
+      "name": "Match production to demand",
+      "desc": "Set monthly output from store sales, so unsold consoles do not pile up",
+      "addresses": [
+       "r1",
+       "r2"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "l2",
+    "name": "Serve both generations",
+    "addresses": [
+     "r2",
+     "r4"
+    ],
+    "items": [
+     {
+      "name": "Release on both systems",
+      "desc": "Keep family games playable on the original Switch through FY29, first with ports and partner games",
+      "addresses": [
+       "r4"
+      ]
+     },
+     {
+      "name": "Sell upgrades",
+      "desc": "Extend paid upgrade packs to more best sellers; they add sales, not game units",
+      "addresses": [
+       "r2",
+       "r4"
+      ]
+     },
+     {
+      "name": "Reward the move",
+      "desc": "Give account holders store credit when they move from the original Switch to Switch 2",
+      "addresses": [
+       "r2",
+       "r4"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "l3",
+    "name": "Keep games coming",
+    "addresses": [
+     "r3",
+     "r5"
+    ],
+    "items": [
+     {
+      "name": "Space out big releases",
+      "desc": "Agree by May 2027 on one major game each quarter from FY29",
+      "addresses": [
+       "r3"
+      ]
+     },
+     {
+      "name": "Fill gaps with partners",
+      "desc": "Schedule games from other publishers between major Nintendo releases",
+      "addresses": [
+       "r3",
+       "r5"
+      ]
+     },
+     {
+      "name": "Give members offers",
+      "desc": "After each free online game trial, offer members a discount on that game",
+      "addresses": [
+       "r5"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "qa": {
+  "judged": {
+   "B-01": {
+    "verdict": "pass",
+    "note": "Weakest: page 14. Its title gives the conclusion on its own, 'the two risks that could undo the plan first', and the 'Before action' column rates only those two High. It says what to fear, not what to do; the page 15 title says where to start"
+   },
+   "B-02": {
+    "verdict": "pass",
+    "note": "Weakest: page 12, with two columns and a band. Each panel opens with its own point ('Yearly sales above FY26, before costs', 'The price still compares well'), the big figures stand first on the left, and the band closes with the choice"
+   },
+   "B-03": {
+    "verdict": "pass",
+    "note": "Weakest: page 12, the fullest page. The money, the U.S. price gap and the three tests serve one topic, why to hold the price and sell more games, as the band says: 'Keep Switch 2 at $499.99 in the U.S.' and 'reach 1.54 games per player in FY29'"
+   },
+   "B-07": {
+    "verdict": "pass",
+    "note": "Weakest: page 10. Without its figure the title still says that buying has recovered 'close to FY24, but it leans on one new game'. Page 12 without its figure still says 'Hold the price and finish the return to FY24 buying'"
+   },
+   "B-11": {
+    "verdict": "pass",
+    "note": "Weakest: page 6, 'Mario Kart 8 Deluxe has sold 72.0 million'. Alone it gives the game and the units; the end date is in the footnote, 'Unit totals run to the end of September 2026'"
+   },
+   "G-01": {
+    "verdict": "pass",
+    "note": "Longest jump: page 7 to page 9, from a flat audience to console sales. Page 9 opens the second part with 'Selling more consoles is getting harder', so neither players nor consoles drive growth; page 10 then turns to games per player"
+   },
+   "G-02": {
+    "verdict": "pass",
+    "note": "Checked each claim in the ten titles against its page. Page 10: '1.50 games per player' is the last column, 'close to FY24' is the 1.54 column, and 'one new game' is the third row: Tomodachi Life sold 8.8 million on the original Switch, 'where the rest fell'. Page 11: only column C has no Poor cell, and option B reads 'About ¥124B more profit from another $50, if demand holds'. Page 16: only memory costs, holiday sales and late games are rated Medium-High. Weakest: page 6, where the footnote says the four strengths are 'our reading of Nintendo sales data, not the result of a customer survey'"
+   },
+   "G-03": {
+    "verdict": "pass",
+    "note": "Strongest objection: another price rise could earn more. Page 11 says so in its title and answers in the audience row, 'A higher price brings no one in'; page 2 says it too. Second: the gain is small and mostly back already; page 11 says '64% of it is already back' and page 12 says '2% of forecast FY27 sales'. Third: game sales in yen rose more than the goal; the page 12 footnote gives it with its causes, '¥108B on FY26: weaker yen, more Nintendo games'. Not covered, and said on page 12: 'Costs and lever effects are not estimated'"
+   },
+   "G-04": {
+    "verdict": "pass",
+    "note": "Page 2, the page 11 title and the page 12 title and band all point to more games per player; the page 2 Bottom line and page 12 hold the price. ¥40B is called sales before costs on pages 2, 11 and 12, and ¥124B is called profit on the same pages. The 64% already back is on the same three pages"
+   },
+   "G-05": {
+    "verdict": "pass",
+    "note": "Three charts, one message each. Page 5: Switch above the other consoles. Page 7: growth, then a flat line at 129 million. Page 10: a fall from 2.59 to 1.20, then a recovery to 1.50; the last column shares six months with FY26, as the footnote says"
+   },
+   "TITLES-ONLY": {
+    "verdict": "pass",
+    "note": "Read alone, the ten titles give the reasons, the choice and the main risks. Weakest: page 15, which starts 'with memory costs and holiday sales' but does not name the levers. The price rise that could earn more is in the page 11 title, so the titles do not hide it"
+   },
+   "V-02-JUDGED": {
+    "verdict": "pass",
+    "note": "Page 10: games and players cover the same twelve months in every column, April to March for FY21 to FY26 and October 2025 to September 2026 for the last, and all games include bundled copies; without them FY24 is 1.51, FY26 1.33 and the last column 1.45, as the footnote says. Pages 2, 11 and 12: the ¥40B multiplies a gap with bundled copies by sales per game without them; the slides say 'over', and the page 12 footnote gives the first without bundled copies, 'about ¥75B'. It uses the players of the year to March 2026. The 64% on pages 2, 11 and 12 is counted in games, bundled copies in, and the ¥26B on page 12 values those games at FY26 sales per game, as the ¥40B does. The ¥108B on page 12 is packaged and downloadable game sales as published, bundled copies out, at each year's exchange rate; the footnote names the 'weaker yen, more Nintendo games'. Pages 2, 11 and 12: ¥40B is sales and ¥124B is profit, each labelled, and the ¥124B assumes unchanged console sales. Pages 2, 7, 12 and 14: 129 million yearly players is the year to September 2026; the count for FY26 is also 129 million. Page 14: PlayStation counts one month and Nintendo twelve, as its footnote says, and PS5 sales compare the same six months"
+   }
+  },
+  "checkpoints": {
+   "cp1": {
+    "default_id": "cp1-audience, cp1-mode"
+   },
+   "cp2": {
+    "answer": "The owner approved the storyline on 2026-12-22 and on the same day asked for this correction"
+   },
+   "cp3": {
+    "answer": "The owner asked for the corrected copy on 2026-12-22"
+   }
+  }
+ }
+}

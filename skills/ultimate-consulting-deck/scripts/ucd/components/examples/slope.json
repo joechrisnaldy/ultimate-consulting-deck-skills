@@ -1,0 +1,21 @@
+{
+  "kind": "slope",
+  "name": "Revenue against operating cost",
+  "unit": "$M, 2025",
+  "periods": [
+    "Revenue",
+    "Cost"
+  ],
+  "lines": [
+    {
+      "label": "Harbour Line",
+      "from": {
+        "data_ref": "rev_25"
+      },
+      "to": {
+        "data_ref": "cost_25"
+      }
+    }
+  ],
+  "highlight": "Harbour Line"
+}

@@ -1,0 +1,19 @@
+{
+  "kind": "stat_rows",
+  "items": [
+    {
+      "point": {
+        "placeholder": true,
+        "label": "Revenue"
+      },
+      "label": "Revenue in 2025"
+    },
+    {
+      "point": {
+        "placeholder": true,
+        "label": "Fleet age"
+      },
+      "label": "Age of the two oldest ferries"
+    }
+  ]
+}

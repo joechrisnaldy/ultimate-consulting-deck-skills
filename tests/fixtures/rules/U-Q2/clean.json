@@ -1,0 +1,42 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/qa/checkpoints/cp3",
+      "value": {
+        "default_id": "D-storyline-order"
+      }
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/2/status",
+      "value": "ghost"
+    },
+    {
+      "op": "remove",
+      "path": "/qa/checkpoints/cp2"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/8/role",
+      "value": "backup"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/8/status",
+      "value": "ghost"
+    },
+    {
+      "op": "remove",
+      "path": "/qa/judged/G-03"
+    },
+    {
+      "op": "remove",
+      "path": "/qa/checkpoints/cp2"
+    }
+  ]
+]

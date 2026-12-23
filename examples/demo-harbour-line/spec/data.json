@@ -1,0 +1,1100 @@
+{
+  "data_points": [
+    {
+      "id": "pax_21",
+      "label": "Passengers in 2021",
+      "value": 2.4,
+      "unit": "M",
+      "period": "2021",
+      "source_id": "src-case",
+      "excerpt": "Passengers (million) 2.4 3.2",
+      "locator": "Exhibit 1, page 1",
+      "decimals": 1
+    },
+    {
+      "id": "pax_25",
+      "label": "Passengers in 2025",
+      "value": 3.2,
+      "unit": "M",
+      "period": "2025",
+      "source_id": "src-case",
+      "excerpt": "Passengers (million) 2.4 3.2",
+      "locator": "Exhibit 1, page 1",
+      "decimals": 1
+    },
+    {
+      "id": "rev_21",
+      "label": "Revenue in 2021",
+      "value": 37.2,
+      "unit": "$M",
+      "period": "2021",
+      "source_id": "src-case",
+      "excerpt": "Revenue 37.2 48.5",
+      "locator": "Exhibit 1, page 1",
+      "decimals": 1
+    },
+    {
+      "id": "rev_25",
+      "label": "Revenue in 2025",
+      "value": 48.5,
+      "unit": "$M",
+      "period": "2025",
+      "source_id": "src-case",
+      "excerpt": "Revenue 37.2 48.5",
+      "locator": "Exhibit 1, page 1",
+      "decimals": 1
+    },
+    {
+      "id": "fuel_21",
+      "label": "Fuel cost in 2021",
+      "value": 6.1,
+      "unit": "$M",
+      "period": "2021",
+      "source_id": "src-case",
+      "excerpt": "Fuel 6.1 9.6",
+      "locator": "Exhibit 1, page 1",
+      "decimals": 1
+    },
+    {
+      "id": "fuel_25",
+      "label": "Fuel cost in 2025",
+      "value": 9.6,
+      "unit": "$M",
+      "period": "2025",
+      "source_id": "src-case",
+      "excerpt": "Fuel 6.1 9.6",
+      "locator": "Exhibit 1, page 1",
+      "decimals": 1
+    },
+    {
+      "id": "crew_21",
+      "label": "Crew cost in 2021",
+      "value": 13.4,
+      "unit": "$M",
+      "period": "2021",
+      "source_id": "src-case",
+      "excerpt": "Crew 13.4 17.3",
+      "locator": "Exhibit 1, page 1",
+      "decimals": 1
+    },
+    {
+      "id": "crew_25",
+      "label": "Crew cost in 2025",
+      "value": 17.3,
+      "unit": "$M",
+      "period": "2025",
+      "source_id": "src-case",
+      "excerpt": "Crew 13.4 17.3",
+      "locator": "Exhibit 1, page 1",
+      "decimals": 1
+    },
+    {
+      "id": "maint_21",
+      "label": "Maintenance cost in 2021",
+      "value": 4.6,
+      "unit": "$M",
+      "period": "2021",
+      "source_id": "src-case",
+      "excerpt": "Maintenance 4.6 7.8",
+      "locator": "Exhibit 1, page 1",
+      "decimals": 1
+    },
+    {
+      "id": "maint_25",
+      "label": "Maintenance cost in 2025",
+      "value": 7.8,
+      "unit": "$M",
+      "period": "2025",
+      "source_id": "src-case",
+      "excerpt": "Maintenance 4.6 7.8",
+      "locator": "Exhibit 1, page 1",
+      "decimals": 1
+    },
+    {
+      "id": "other_21",
+      "label": "Other operating cost in 2021",
+      "value": 7.3,
+      "unit": "$M",
+      "period": "2021",
+      "source_id": "src-case",
+      "excerpt": "Other operating cost 7.3 9.4",
+      "locator": "Exhibit 1, page 1",
+      "decimals": 1
+    },
+    {
+      "id": "other_25",
+      "label": "Other operating cost in 2025",
+      "value": 9.4,
+      "unit": "$M",
+      "period": "2025",
+      "source_id": "src-case",
+      "excerpt": "Other operating cost 7.3 9.4",
+      "locator": "Exhibit 1, page 1",
+      "decimals": 1
+    },
+    {
+      "id": "cost_21",
+      "label": "Operating cost in 2021",
+      "value": 31.4,
+      "unit": "$M",
+      "period": "2021",
+      "source_id": "src-case",
+      "excerpt": "Total operating cost 31.4 44.1",
+      "locator": "Exhibit 1, page 1",
+      "decimals": 1
+    },
+    {
+      "id": "cost_25",
+      "label": "Operating cost in 2025",
+      "value": 44.1,
+      "unit": "$M",
+      "period": "2025",
+      "source_id": "src-case",
+      "excerpt": "Total operating cost 31.4 44.1",
+      "locator": "Exhibit 1, page 1",
+      "decimals": 1
+    },
+    {
+      "id": "profit_21",
+      "label": "Operating profit in 2021",
+      "value": 5.8,
+      "unit": "$M",
+      "period": "2021",
+      "source_id": "src-case",
+      "excerpt": "Operating profit 5.8 4.4",
+      "locator": "Exhibit 1, page 1",
+      "decimals": 1
+    },
+    {
+      "id": "profit_25",
+      "label": "Operating profit in 2025",
+      "value": 4.4,
+      "unit": "$M",
+      "period": "2025",
+      "source_id": "src-case",
+      "excerpt": "Operating profit 5.8 4.4",
+      "locator": "Exhibit 1, page 1",
+      "decimals": 1
+    },
+    {
+      "id": "margin_21",
+      "label": "Operating margin in 2021",
+      "value": 15.5914,
+      "unit": "%",
+      "decimals": 1,
+      "period": "2021",
+      "source_id": "src-calc",
+      "calc": "profit_21 / rev_21 * 100",
+      "derived_from": [
+        "profit_21",
+        "rev_21"
+      ]
+    },
+    {
+      "id": "margin_25",
+      "label": "Operating margin in 2025",
+      "value": 9.0722,
+      "unit": "%",
+      "decimals": 1,
+      "period": "2025",
+      "source_id": "src-calc",
+      "calc": "profit_25 / rev_25 * 100",
+      "derived_from": [
+        "profit_25",
+        "rev_25"
+      ]
+    },
+    {
+      "id": "g_rev",
+      "label": "Growth in revenue, 2021 to 2025",
+      "value": 30.3763,
+      "unit": "%",
+      "decimals": 0,
+      "period": "2021 to 2025",
+      "source_id": "src-calc",
+      "calc": "(rev_25 / rev_21 - 1) * 100",
+      "derived_from": [
+        "rev_25",
+        "rev_21"
+      ]
+    },
+    {
+      "id": "g_fuel",
+      "label": "Growth in fuel cost, 2021 to 2025",
+      "value": 57.377,
+      "unit": "%",
+      "decimals": 0,
+      "period": "2021 to 2025",
+      "source_id": "src-calc",
+      "calc": "(fuel_25 / fuel_21 - 1) * 100",
+      "derived_from": [
+        "fuel_25",
+        "fuel_21"
+      ]
+    },
+    {
+      "id": "g_maint",
+      "label": "Growth in maintenance cost, 2021 to 2025",
+      "value": 69.5652,
+      "unit": "%",
+      "decimals": 0,
+      "period": "2021 to 2025",
+      "source_id": "src-calc",
+      "calc": "(maint_25 / maint_21 - 1) * 100",
+      "derived_from": [
+        "maint_25",
+        "maint_21"
+      ]
+    },
+    {
+      "id": "g_crew",
+      "label": "Growth in crew cost, 2021 to 2025",
+      "value": 29.1045,
+      "unit": "%",
+      "decimals": 0,
+      "period": "2021 to 2025",
+      "source_id": "src-calc",
+      "calc": "(crew_25 / crew_21 - 1) * 100",
+      "derived_from": [
+        "crew_25",
+        "crew_21"
+      ]
+    },
+    {
+      "id": "g_other",
+      "label": "Growth in other operating cost, 2021 to 2025",
+      "value": 28.7671,
+      "unit": "%",
+      "decimals": 0,
+      "period": "2021 to 2025",
+      "source_id": "src-calc",
+      "calc": "(other_25 / other_21 - 1) * 100",
+      "derived_from": [
+        "other_25",
+        "other_21"
+      ]
+    },
+    {
+      "id": "squeeze",
+      "label": "Fuel and maintenance beyond growth in line with revenue",
+      "value": 3.4497,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "2025",
+      "source_id": "src-calc",
+      "calc": "fuel_25 + maint_25 - (fuel_21 + maint_21) * rev_25 / rev_21",
+      "derived_from": [
+        "fuel_25",
+        "maint_25",
+        "fuel_21",
+        "maint_21",
+        "rev_25",
+        "rev_21"
+      ]
+    },
+    {
+      "id": "run_25",
+      "label": "Fuel and maintenance cost of the fleet",
+      "value": 17.4,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "2025",
+      "source_id": "src-calc",
+      "calc": "fuel_25 + maint_25",
+      "derived_from": [
+        "fuel_25",
+        "maint_25"
+      ]
+    },
+    {
+      "id": "f_island",
+      "label": "Fuel cost of the Island route",
+      "value": 4.3,
+      "unit": "$M",
+      "period": "2025",
+      "source_id": "src-case",
+      "excerpt": "Island 4.3",
+      "locator": "Exhibit 3, bar chart, page 3",
+      "excerpt_from": "image",
+      "decimals": 1
+    },
+    {
+      "id": "f_airport",
+      "label": "Fuel cost of the Airport route",
+      "value": 2.6,
+      "unit": "$M",
+      "period": "2025",
+      "source_id": "src-case",
+      "excerpt": "Airport 2.6",
+      "locator": "Exhibit 3, bar chart, page 3",
+      "excerpt_from": "image",
+      "decimals": 1
+    },
+    {
+      "id": "f_north",
+      "label": "Fuel cost of the North Shore route",
+      "value": 1.5,
+      "unit": "$M",
+      "period": "2025",
+      "source_id": "src-case",
+      "excerpt": "North Shore 1.5",
+      "locator": "Exhibit 3, bar chart, page 3",
+      "excerpt_from": "image",
+      "decimals": 1
+    },
+    {
+      "id": "f_old_town",
+      "label": "Fuel cost of the Old Town route",
+      "value": 1.2,
+      "unit": "$M",
+      "period": "2025",
+      "source_id": "src-case",
+      "excerpt": "Old Town 1.2",
+      "locator": "Exhibit 3, bar chart, page 3",
+      "excerpt_from": "image",
+      "decimals": 1
+    },
+    {
+      "id": "island_share",
+      "label": "Island route's share of fuel cost",
+      "value": 44.7917,
+      "unit": "%",
+      "decimals": 0,
+      "period": "2025",
+      "source_id": "src-calc",
+      "calc": "f_island / fuel_25 * 100",
+      "derived_from": [
+        "f_island",
+        "fuel_25"
+      ]
+    },
+    {
+      "id": "f_next_two",
+      "label": "Fuel cost of the Airport and North Shore routes",
+      "value": 4.1,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "2025",
+      "source_id": "src-calc",
+      "calc": "f_airport + f_north",
+      "derived_from": [
+        "f_airport",
+        "f_north"
+      ]
+    },
+    {
+      "id": "age_old",
+      "label": "Age of the two oldest ferries",
+      "value": 28,
+      "unit": "years",
+      "period": "2026",
+      "source_id": "src-case",
+      "excerpt": "Two of the six ferries are 28 years old.",
+      "locator": "page 1, The two oldest ferries"
+    },
+    {
+      "id": "fuel_old",
+      "label": "Fuel cost of the two oldest ferries",
+      "value": 3.8,
+      "unit": "$M",
+      "period": "2025",
+      "source_id": "src-case",
+      "excerpt": "the two of them burned $3.8 million of fuel",
+      "locator": "page 1, The two oldest ferries",
+      "decimals": 1
+    },
+    {
+      "id": "maint_old",
+      "label": "Maintenance cost of the two oldest ferries",
+      "value": 3.9,
+      "unit": "$M",
+      "period": "2025",
+      "source_id": "src-case",
+      "excerpt": "needed $3.9 million of maintenance",
+      "locator": "page 1, The two oldest ferries",
+      "decimals": 1
+    },
+    {
+      "id": "run_old",
+      "label": "Fuel and maintenance cost of the two oldest ferries",
+      "value": 7.7,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "2025",
+      "source_id": "src-calc",
+      "calc": "fuel_old + maint_old",
+      "derived_from": [
+        "fuel_old",
+        "maint_old"
+      ]
+    },
+    {
+      "id": "run_old_share",
+      "label": "The two oldest ferries' share of fuel and maintenance",
+      "value": 44.2529,
+      "unit": "%",
+      "decimals": 0,
+      "period": "2025",
+      "source_id": "src-calc",
+      "calc": "run_old / run_25 * 100",
+      "derived_from": [
+        "run_old",
+        "run_25"
+      ]
+    },
+    {
+      "id": "maint_old_share",
+      "label": "The two oldest ferries' share of maintenance",
+      "value": 50,
+      "unit": "%",
+      "decimals": 0,
+      "period": "2025",
+      "source_id": "src-calc",
+      "calc": "maint_old / maint_25 * 100",
+      "derived_from": [
+        "maint_old",
+        "maint_25"
+      ]
+    },
+    {
+      "id": "insure_age",
+      "label": "Age at which the insurer stops renewing cover",
+      "value": 30,
+      "unit": "years",
+      "period": "from 2028",
+      "source_id": "src-case",
+      "excerpt": "will not renew cover on any ferry once it reaches 30 years of age",
+      "locator": "page 2, The two oldest ferries"
+    },
+    {
+      "id": "charge",
+      "label": "Emission charge per ferry",
+      "value": 0.9,
+      "unit": "$M",
+      "period": "per year from 2030",
+      "source_id": "src-case",
+      "excerpt": "a charge of $0.9 million per ferry for each year of service",
+      "locator": "page 2, New rules on the water",
+      "decimals": 1
+    },
+    {
+      "id": "refit_price",
+      "label": "Price of refitting both ferries",
+      "value": 12.0,
+      "unit": "$M",
+      "period": "one time",
+      "source_id": "src-case",
+      "excerpt": "Purchase or refit price 12.0 41.0 none",
+      "locator": "Exhibit 2, page 2",
+      "decimals": 1
+    },
+    {
+      "id": "elec_price",
+      "label": "Price of two electric ferries",
+      "value": 41.0,
+      "unit": "$M",
+      "period": "one time",
+      "source_id": "src-case",
+      "excerpt": "Purchase or refit price 12.0 41.0 none",
+      "locator": "Exhibit 2, page 2",
+      "decimals": 1
+    },
+    {
+      "id": "charging",
+      "label": "Charging equipment and grid connection",
+      "value": 9.0,
+      "unit": "$M",
+      "period": "one time",
+      "source_id": "src-case",
+      "excerpt": "Charging equipment and grid connection none 9.0 none",
+      "locator": "Exhibit 2, page 2",
+      "decimals": 1
+    },
+    {
+      "id": "lease_fee",
+      "label": "Lease payment for two diesel ferries",
+      "value": 3.2,
+      "unit": "$M",
+      "period": "per year",
+      "source_id": "src-case",
+      "excerpt": "Lease payment per year none none 3.2",
+      "locator": "Exhibit 2, page 2",
+      "decimals": 1
+    },
+    {
+      "id": "refit_energy",
+      "label": "Fuel or power cost of two refitted ferries",
+      "value": 3.4,
+      "unit": "$M",
+      "period": "per year",
+      "source_id": "src-case",
+      "excerpt": "Fuel or power per year 3.4 2.2 3.0",
+      "locator": "Exhibit 2, page 2",
+      "decimals": 1
+    },
+    {
+      "id": "elec_energy",
+      "label": "Fuel or power cost of two electric ferries",
+      "value": 2.2,
+      "unit": "$M",
+      "period": "per year",
+      "source_id": "src-case",
+      "excerpt": "Fuel or power per year 3.4 2.2 3.0",
+      "locator": "Exhibit 2, page 2",
+      "decimals": 1
+    },
+    {
+      "id": "lease_energy",
+      "label": "Fuel or power cost of two leased ferries",
+      "value": 3.0,
+      "unit": "$M",
+      "period": "per year",
+      "source_id": "src-case",
+      "excerpt": "Fuel or power per year 3.4 2.2 3.0",
+      "locator": "Exhibit 2, page 2",
+      "decimals": 1
+    },
+    {
+      "id": "refit_maint",
+      "label": "Maintenance cost of two refitted ferries",
+      "value": 1.9,
+      "unit": "$M",
+      "period": "per year",
+      "source_id": "src-case",
+      "excerpt": "Maintenance per year 1.9 0.7 1.1",
+      "locator": "Exhibit 2, page 2",
+      "decimals": 1
+    },
+    {
+      "id": "elec_maint",
+      "label": "Maintenance cost of two electric ferries",
+      "value": 0.7,
+      "unit": "$M",
+      "period": "per year",
+      "source_id": "src-case",
+      "excerpt": "Maintenance per year 1.9 0.7 1.1",
+      "locator": "Exhibit 2, page 2",
+      "decimals": 1
+    },
+    {
+      "id": "lease_maint",
+      "label": "Maintenance cost of two leased ferries",
+      "value": 1.1,
+      "unit": "$M",
+      "period": "per year",
+      "source_id": "src-case",
+      "excerpt": "Maintenance per year 1.9 0.7 1.1",
+      "locator": "Exhibit 2, page 2",
+      "decimals": 1
+    },
+    {
+      "id": "refit_life",
+      "label": "Service from a refit",
+      "value": 10,
+      "unit": "years",
+      "period": "from 2028",
+      "source_id": "src-case",
+      "excerpt": "Years of service 10 30 10",
+      "locator": "Exhibit 2, page 2"
+    },
+    {
+      "id": "elec_life",
+      "label": "Service life of an electric ferry",
+      "value": 30,
+      "unit": "years",
+      "period": "from 2028",
+      "source_id": "src-case",
+      "excerpt": "Years of service 10 30 10",
+      "locator": "Exhibit 2, page 2"
+    },
+    {
+      "id": "grant_rate",
+      "label": "Grant as a share of the electric ferry price",
+      "value": 30,
+      "unit": "%",
+      "period": "contracts signed by December 2026",
+      "source_id": "src-case",
+      "excerpt": "It pays 30 percent of the price of an electric ferry",
+      "locator": "page 3, Paying for it"
+    },
+    {
+      "id": "cash",
+      "label": "Cash the company can spend",
+      "value": 14.0,
+      "unit": "$M",
+      "period": "2026",
+      "source_id": "src-case",
+      "excerpt": "holds $14.0 million of cash that it can spend",
+      "locator": "page 3, Paying for it",
+      "decimals": 1
+    },
+    {
+      "id": "loan",
+      "label": "State loan on offer, free of interest to 2037",
+      "value": 30.0,
+      "unit": "$M",
+      "period": "free of interest to 2037",
+      "source_id": "src-case",
+      "excerpt": "lend it up to $30.0 million for ferries that meet the 2030 limits, free of interest until the end of 2037",
+      "locator": "page 3, Paying for it",
+      "decimals": 1
+    },
+    {
+      "id": "grant",
+      "label": "State grant for two electric ferries",
+      "value": 12.3,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "one time",
+      "source_id": "src-calc",
+      "calc": "elec_price * grant_rate / 100",
+      "derived_from": [
+        "elec_price",
+        "grant_rate"
+      ]
+    },
+    {
+      "id": "elec_total",
+      "label": "Electric ferries and charging before the grant",
+      "value": 50.0,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "one time",
+      "source_id": "src-calc",
+      "calc": "elec_price + charging",
+      "derived_from": [
+        "elec_price",
+        "charging"
+      ]
+    },
+    {
+      "id": "need",
+      "label": "Money to raise for the electric ferries after the grant",
+      "value": 37.7,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "one time",
+      "source_id": "src-calc",
+      "calc": "elec_total - grant",
+      "derived_from": [
+        "elec_total",
+        "grant"
+      ]
+    },
+    {
+      "id": "funds",
+      "label": "Cash and state loan together",
+      "value": 44.0,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "2026",
+      "source_id": "src-calc",
+      "calc": "cash + loan",
+      "derived_from": [
+        "cash",
+        "loan"
+      ]
+    },
+    {
+      "id": "spare",
+      "label": "Money left after buying with the grant",
+      "value": 6.3,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "one time",
+      "source_id": "src-calc",
+      "calc": "funds - need",
+      "derived_from": [
+        "funds",
+        "need"
+      ]
+    },
+    {
+      "id": "spare_low",
+      "label": "Money left with the grant if the loan pays only for the ferries",
+      "value": 5.0,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "one time",
+      "source_id": "src-calc",
+      "calc": "cash - charging",
+      "derived_from": [
+        "cash",
+        "charging"
+      ]
+    },
+    {
+      "id": "short",
+      "label": "Money missing if the grant is refused",
+      "value": 6.0,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "one time",
+      "source_id": "src-calc",
+      "calc": "elec_total - funds",
+      "derived_from": [
+        "elec_total",
+        "funds"
+      ]
+    },
+    {
+      "id": "refit_run",
+      "label": "Yearly fuel and maintenance after a refit",
+      "value": 5.3,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "per year",
+      "source_id": "src-calc",
+      "calc": "refit_energy + refit_maint",
+      "derived_from": [
+        "refit_energy",
+        "refit_maint"
+      ]
+    },
+    {
+      "id": "elec_run",
+      "label": "Yearly power and maintenance of two electric ferries",
+      "value": 2.9,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "per year",
+      "source_id": "src-calc",
+      "calc": "elec_energy + elec_maint",
+      "derived_from": [
+        "elec_energy",
+        "elec_maint"
+      ]
+    },
+    {
+      "id": "refit_ten",
+      "label": "Ten-year cost of the refit",
+      "value": 79.4,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "2028 to 2037",
+      "source_id": "src-calc",
+      "calc": "refit_price + 10 * refit_run + 8 * 2 * charge",
+      "derived_from": [
+        "refit_price",
+        "refit_run",
+        "charge"
+      ]
+    },
+    {
+      "id": "lease_ten",
+      "label": "Ten-year cost of the lease",
+      "value": 87.4,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "2028 to 2037",
+      "source_id": "src-calc",
+      "calc": "10 * (lease_fee + lease_energy + lease_maint) + 8 * 2 * charge",
+      "derived_from": [
+        "lease_fee",
+        "lease_energy",
+        "lease_maint",
+        "charge"
+      ]
+    },
+    {
+      "id": "elec_ten",
+      "label": "Ten-year cost of electric with the grant",
+      "value": 66.7,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "2028 to 2037",
+      "source_id": "src-calc",
+      "calc": "need + 10 * elec_run",
+      "derived_from": [
+        "need",
+        "elec_run"
+      ]
+    },
+    {
+      "id": "elec_ten_full",
+      "label": "Ten-year cost of electric without the grant",
+      "value": 79.0,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "2028 to 2037",
+      "source_id": "src-calc",
+      "calc": "elec_total + 10 * elec_run",
+      "derived_from": [
+        "elec_total",
+        "elec_run"
+      ]
+    },
+    {
+      "id": "saving",
+      "label": "Ten-year saving of electric with the grant over a refit",
+      "value": 12.7,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "2028 to 2037",
+      "source_id": "src-calc",
+      "calc": "refit_ten - elec_ten",
+      "derived_from": [
+        "refit_ten",
+        "elec_ten"
+      ]
+    },
+    {
+      "id": "life_left",
+      "label": "Electric ferry service left after ten years",
+      "value": 20,
+      "unit": "years",
+      "decimals": 0,
+      "period": "from 2038",
+      "source_id": "src-calc",
+      "calc": "elec_life - 10",
+      "derived_from": [
+        "elec_life"
+      ]
+    },
+    {
+      "id": "build_months",
+      "label": "Time from order to delivery quoted by the yard",
+      "value": 15,
+      "unit": "months",
+      "period": "2026 quote",
+      "source_id": "src-case",
+      "excerpt": "The yard quotes 15 months from order to delivery.",
+      "locator": "page 2, Three options"
+    },
+    {
+      "id": "late_months",
+      "label": "Delay on the yard's last electric ferry",
+      "value": 4,
+      "unit": "months",
+      "period": "last delivery",
+      "source_id": "src-case",
+      "excerpt": "arrived 4 months late",
+      "locator": "page 2, Three options"
+    },
+    {
+      "id": "grid_months",
+      "label": "Time the utility needs for the grid connection",
+      "value": 12,
+      "unit": "months",
+      "period": "after a signed request",
+      "source_id": "src-case",
+      "excerpt": "takes 12 months once it has a signed request",
+      "locator": "page 2, Three options"
+    },
+    {
+      "id": "charter",
+      "label": "Charter cost of one ferry",
+      "value": 0.5,
+      "unit": "$M",
+      "period": "per month",
+      "source_id": "src-case",
+      "excerpt": "could charter one for $0.5 million a month",
+      "locator": "page 4, Doubts in the wheelhouse",
+      "decimals": 1
+    },
+    {
+      "id": "charter_cost",
+      "label": "Charter cover for both ferries over a delay like the last one",
+      "value": 4.0,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "2028",
+      "source_id": "src-calc",
+      "calc": "2 * late_months * charter",
+      "derived_from": [
+        "late_months",
+        "charter"
+      ]
+    },
+    {
+      "id": "trip_use",
+      "label": "Battery used by an Island round trip",
+      "value": 55,
+      "unit": "%",
+      "period": "full battery",
+      "source_id": "src-case",
+      "excerpt": "uses 55 percent of a full battery",
+      "locator": "page 4, Doubts in the wheelhouse"
+    },
+    {
+      "id": "winter_loss",
+      "label": "Battery capacity lost in winter",
+      "value": 20,
+      "unit": "%",
+      "period": "winter",
+      "source_id": "src-case",
+      "excerpt": "holds 20 percent less in winter",
+      "locator": "page 4, Doubts in the wheelhouse"
+    },
+    {
+      "id": "winter_use",
+      "label": "Share of the winter battery an Island round trip uses",
+      "value": 68.75,
+      "unit": "%",
+      "decimals": 0,
+      "period": "winter",
+      "source_id": "src-calc",
+      "calc": "trip_use / (100 - winter_loss) * 100",
+      "derived_from": [
+        "trip_use",
+        "winter_loss"
+      ]
+    },
+    {
+      "id": "crew",
+      "label": "Crew employed",
+      "value": 140,
+      "period": "2026",
+      "source_id": "src-case",
+      "excerpt": "None of the 140 crew holds the certificate",
+      "locator": "page 4, Doubts in the wheelhouse",
+      "unit": "crew"
+    },
+    {
+      "id": "course",
+      "label": "Length of the high-voltage course",
+      "value": 3,
+      "unit": "weeks",
+      "period": "2026",
+      "source_id": "src-case",
+      "excerpt": "the course takes 3 weeks",
+      "locator": "page 4, Doubts in the wheelhouse"
+    },
+    {
+      "id": "power_fix",
+      "label": "Time the utility will fix the power price",
+      "value": 5,
+      "unit": "years",
+      "period": "from delivery",
+      "source_id": "src-case",
+      "excerpt": "at a price the utility will fix for 5 years",
+      "locator": "page 4, Doubts in the wheelhouse"
+    },
+    {
+      "id": "run_21",
+      "label": "Fuel and maintenance cost of the fleet in 2021",
+      "value": 10.7,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "2021",
+      "source_id": "src-calc",
+      "calc": "fuel_21 + maint_21",
+      "derived_from": [
+        "fuel_21",
+        "maint_21"
+      ]
+    },
+    {
+      "id": "old_each",
+      "label": "Fuel and maintenance per ferry, two oldest",
+      "value": 3.85,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "2025",
+      "source_id": "src-calc",
+      "calc": "run_old / 2",
+      "derived_from": [
+        "run_old"
+      ]
+    },
+    {
+      "id": "young_each",
+      "label": "Fuel and maintenance per ferry, other four",
+      "value": 2.425,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "2025",
+      "source_id": "src-calc",
+      "calc": "(run_25 - run_old) / 4",
+      "derived_from": [
+        "run_25",
+        "run_old"
+      ]
+    },
+    {
+      "id": "old_ratio",
+      "label": "Cost of an old ferry against a younger one",
+      "value": 1.5876,
+      "unit": "x",
+      "decimals": 1,
+      "period": "2025",
+      "source_id": "src-calc",
+      "calc": "old_each / young_each",
+      "derived_from": [
+        "old_each",
+        "young_each"
+      ]
+    },
+    {
+      "id": "up_rev",
+      "label": "Rise in revenue, 2021 to 2025",
+      "value": 11.3,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "2021 to 2025",
+      "source_id": "src-calc",
+      "calc": "rev_25 - rev_21",
+      "derived_from": [
+        "rev_25",
+        "rev_21"
+      ]
+    },
+    {
+      "id": "up_fuel",
+      "label": "Rise in fuel cost, 2021 to 2025",
+      "value": 3.5,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "2021 to 2025",
+      "source_id": "src-calc",
+      "calc": "fuel_25 - fuel_21",
+      "derived_from": [
+        "fuel_25",
+        "fuel_21"
+      ]
+    },
+    {
+      "id": "up_maint",
+      "label": "Rise in maintenance cost, 2021 to 2025",
+      "value": 3.2,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "2021 to 2025",
+      "source_id": "src-calc",
+      "calc": "maint_25 - maint_21",
+      "derived_from": [
+        "maint_25",
+        "maint_21"
+      ]
+    },
+    {
+      "id": "up_rest",
+      "label": "Rise in crew and other cost, 2021 to 2025",
+      "value": 6.0,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "2021 to 2025",
+      "source_id": "src-calc",
+      "calc": "crew_25 + other_25 - crew_21 - other_21",
+      "derived_from": [
+        "crew_25",
+        "other_25",
+        "crew_21",
+        "other_21"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-case",
+      "kind": "case",
+      "name": "Harbour Line Ferries case",
+      "input_id": "in-1"
+    },
+    {
+      "id": "src-calc",
+      "kind": "derived",
+      "name": "Team calculations"
+    }
+  ]
+}

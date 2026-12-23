@@ -1,0 +1,17 @@
+[
+  {
+    "op": "replace",
+    "path": "/slides/0/title",
+    "value": "On flexibility: leasing two ferries at {lease_cost} a year beats a {refit_cost} refit and a {elec_cost} purchase"
+  },
+  {
+    "op": "replace",
+    "path": "/slides/1/title",
+    "value": "Refitting: it costs {refit_cost} but extends ferry life by only {refit_life} and misses the proposed 2030 limits"
+  },
+  {
+    "op": "replace",
+    "path": "/slides/2/title",
+    "value": "Our advice: lease two ferries at {lease_cost} a year and revisit a purchase before the 2030 limits start"
+  }
+]

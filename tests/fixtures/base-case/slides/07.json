@@ -1,0 +1,61 @@
+{
+  "id": "money-earnings",
+  "role": "content",
+  "section": "s3",
+  "status": "filled",
+  "title": "Operating cost of {cost_25} against revenue of {rev_25} leaves little room for a large capital purchase",
+  "highlight": "{cost_25}",
+  "body": {
+    "kind": "table",
+    "columns": [
+      "Measure",
+      "Value"
+    ],
+    "rows": [
+      [
+        {
+          "kind": "bold",
+          "text": "Revenue"
+        },
+        {
+          "kind": "bold",
+          "point": {
+            "data_ref": "rev_25"
+          }
+        }
+      ],
+      [
+        {
+          "kind": "bold",
+          "text": "Operating cost"
+        },
+        {
+          "kind": "bold",
+          "point": {
+            "data_ref": "cost_25"
+          }
+        }
+      ],
+      [
+        {
+          "kind": "bold",
+          "text": "Passengers carried"
+        },
+        {
+          "kind": "bold",
+          "point": {
+            "data_ref": "pax_25"
+          }
+        }
+      ]
+    ],
+    "aligns": [
+      "l",
+      "r"
+    ]
+  },
+  "source": "Source: Harbour Line case, made up for testing",
+  "footnotes": [
+    "Revenue and cost are for the full year as the case reports them, with no adjustment for inflation or one off items."
+  ]
+}

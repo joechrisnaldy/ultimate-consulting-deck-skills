@@ -1,0 +1,33 @@
+[
+  [
+    {
+      "op": "add",
+      "path": "/meta/names",
+      "value": [
+        "Pier 9",
+        "MV7",
+        "3DS",
+        "7-Eleven",
+        "Mario Kart 8 Deluxe",
+        "\u4efb\u5929\u5802 2",
+        "Harbour Line",
+        "20th Century Fund",
+        "S&P 500 Index",
+        "2028 Olympics",
+        {
+          "text": "3M",
+          "why": "Company name"
+        },
+        {
+          "text": "Industry 4.0",
+          "why": "Programme name"
+        },
+        "PS5 Pro",
+        "X5M",
+        "MV7T",
+        "AutoCAD 2025",
+        "Audi RS 6"
+      ]
+    }
+  ]
+]

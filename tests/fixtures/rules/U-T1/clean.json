@@ -1,0 +1,42 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/slides/5/title",
+      "value": "A standby vessel protects {pax_25} passengers from delays"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/5/title",
+      "value": "A standby vessel protects service for {pax_25} passengers if the leased ferries arrive late and the routes still need cover"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/data_points/5/unit",
+      "value": "yrs."
+    },
+    {
+      "op": "replace",
+      "path": "/slides/1/title",
+      "value": "Refitting costs {refit_cost} and misses the proposed 2030 limits while extending ferry life by only {refit_life}"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/5/title",
+      "value": "A standby vessel protects service for {pax_25} passengers if the leased \u0002 ferries arrive late and the routes still need cover"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/5/title",
+      "value": "Standby keeps {pax_25} passengers sailing for {refit_life}"
+    }
+  ]
+]

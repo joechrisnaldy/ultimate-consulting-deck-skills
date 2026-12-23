@@ -1,0 +1,24 @@
+[
+  {
+    "op": "add",
+    "path": "/data_points/-",
+    "value": {
+      "id": "fuel_cut_30",
+      "label": "Fuel saved over thirty years, as a share of one year of fuel cost",
+      "value": 1050,
+      "unit": "%",
+      "decimals": 0,
+      "period": "thirty years",
+      "source_id": "src-case",
+      "estimate": true,
+      "calc": "fuel_cut * 30",
+      "derived_from": [
+        "fuel_cut"
+      ],
+      "assumptions": [
+        "The yearly saving the case states holds for thirty years."
+      ],
+      "basis": "The yearly fuel saving, summed over thirty years."
+    }
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "kind": "options_matrix",
+  "options": [
+    "opt-a",
+    "opt-b",
+    "opt-c"
+  ],
+  "criteria": [
+    "Upfront cost",
+    "Meets the emission limits"
+  ],
+  "cells": [
+    [
+      {
+        "rating": "Fair"
+      },
+      {
+        "rating": "Fair"
+      },
+      {
+        "rating": "Fair"
+      }
+    ],
+    [
+      {
+        "rating": "Fair"
+      },
+      {
+        "rating": "Fair"
+      },
+      {
+        "rating": "Fair"
+      }
+    ]
+  ],
+  "overall": [
+    "To score",
+    "To score",
+    "To score"
+  ],
+  "win": "opt-c"
+}

@@ -1,0 +1,167 @@
+[
+  [
+    {
+      "op": "add",
+      "path": "/data_points/-",
+      "value": {
+        "id": "half_lease",
+        "label": "Lease cost of the first half year",
+        "value": 1.6,
+        "unit": "$M",
+        "decimals": 1,
+        "period": "half year",
+        "source_id": "src-case",
+        "calc": "lease_cost / 2"
+      }
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-calc",
+        "kind": "derived",
+        "name": "Calculations"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/data_points/-",
+      "value": {
+        "id": "lease_saving",
+        "label": "Cash kept by leasing in the first year",
+        "value": 8.8,
+        "unit": "$M",
+        "decimals": 1,
+        "period": "first year",
+        "source_id": "src-calc",
+        "calc": "refit_cost - lease_cost",
+        "derived_from": [
+          "refit_cost"
+        ]
+      }
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-calc",
+        "kind": "derived",
+        "name": "Calculations"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/data_points/-",
+      "value": {
+        "id": "day_margin",
+        "label": "Operating margin per sailing day",
+        "value": 0.02,
+        "unit": "$M",
+        "decimals": 2,
+        "period": "2025",
+        "source_id": "src-calc",
+        "calc": "(rev_25 - cost_25) / 180",
+        "derived_from": [
+          "rev_25",
+          "cost_25"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/data_points/-",
+      "value": {
+        "id": "year_margin",
+        "label": "Operating margin over a full year of sailing",
+        "value": 7.3,
+        "unit": "$M",
+        "decimals": 1,
+        "period": "2025",
+        "source_id": "src-calc",
+        "calc": "day_margin * 365",
+        "derived_from": [
+          "day_margin"
+        ]
+      }
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-calc",
+        "kind": "derived",
+        "name": "Calculations"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/data_points/-",
+      "value": {
+        "id": "margin",
+        "label": "Operating margin",
+        "value": 4.4,
+        "unit": "$M",
+        "decimals": 1,
+        "period": "2025",
+        "source_id": "src-calc",
+        "calc": "rev_25 * margin_pct / 100",
+        "derived_from": [
+          "rev_25",
+          "margin_pct"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/data_points/-",
+      "value": {
+        "id": "margin_pct",
+        "label": "Operating margin as a share of revenue",
+        "value": 9.1,
+        "unit": "%",
+        "decimals": 1,
+        "period": "2025",
+        "source_id": "src-calc",
+        "calc": "margin / rev_25 * 100",
+        "derived_from": [
+          "margin",
+          "rev_25"
+        ]
+      }
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-calc",
+        "kind": "derived",
+        "name": "Calculations"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/data_points/-",
+      "value": {
+        "id": "margin",
+        "label": "Operating margin",
+        "value": 4.4,
+        "unit": "$M",
+        "decimals": 1,
+        "period": "2025",
+        "source_id": "src-calc",
+        "calc": "margin * 1",
+        "derived_from": [
+          "margin"
+        ]
+      }
+    }
+  ]
+]

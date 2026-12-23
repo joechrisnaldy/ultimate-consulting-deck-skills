@@ -1,0 +1,15 @@
+{
+  "id": "s3-implications",
+  "role": "content",
+  "section": "s3",
+  "status": "filled",
+  "title": "No risk stays High after action, but three remain at Medium",
+  "source": "Source: Harbour Line Ferries case; team analysis",
+  "body": {
+    "kind": "residual_table"
+  },
+  "highlight": "three remain at Medium",
+  "footnotes": [
+    "Ratings are the team's judgment, after the three levers and the further actions."
+  ]
+}

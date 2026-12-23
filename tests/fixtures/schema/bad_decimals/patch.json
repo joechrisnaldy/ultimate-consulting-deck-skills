@@ -1,0 +1,7 @@
+[
+  {
+    "op": "replace",
+    "path": "/data_points/0/decimals",
+    "value": 4
+  }
+]

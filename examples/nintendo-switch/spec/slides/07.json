@@ -1,0 +1,69 @@
+{
+ "literals": [],
+ "id": "s2-verdict",
+ "role": "content",
+ "section": "s2",
+ "status": "filled",
+ "title": "Hold the price and finish the return to FY24 buying, worth over {gain} a year, with {back_share} already back",
+ "source": "Source: Nintendo, results materials, policy briefing, Q&A, price notice and sales by region, May 2024 to November 2026; PlayStation Blog; team analysis",
+ "highlight": "{gain}",
+ "layout": "split_band",
+ "body": {
+  "slots": {
+   "left": {
+    "kind": "stat_rows",
+    "items": [
+     {
+      "point": {
+       "data_ref": "gain"
+      },
+      "label": "Yearly sales above FY26, before costs",
+      "text": "By September 2026, {back_share} of the gap in games was closed: {back_yen} of the {gain}, at FY26 sales per game. {gain} is {gain_share} of forecast FY27 sales. Costs and lever effects are not estimated"
+     },
+     {
+      "point": {
+       "data_ref": "cut_cost"
+      },
+      "label": "Yearly profit at risk from a {cut} cut",
+      "text": "If no extra consoles sell; {cut_share} of forecast FY27 operating profit"
+     },
+     {
+      "point": {
+       "data_ref": "cut_games"
+      },
+      "label": "Extra games needed to match the cut",
+      "text": "In sales; matching the lost profit takes more"
+     }
+    ]
+   },
+   "right": {
+    "kind": "icon_rows",
+    "items": [
+     {
+      "icon": "shield",
+      "label": "The price still compares well",
+      "text": "In the U.S., Switch 2 costs {ps_gap_dig} to {ps_gap} less than the two standard PS5 models, at list prices since September and April 2026. Nintendo says costs it cannot absorb could force another price change"
+     },
+     {
+      "icon": "users",
+      "label": "Growth does not wait for upgrades",
+      "text": "Games for both systems can reach an estimated {pl26} yearly players. That is a change of course: from October 2026 Nintendo lists only two titles for the original Switch, both free"
+     },
+     {
+      "icon": "compass",
+      "label": "What would change our mind",
+      "text": "Review a cut if fewer than about {q3_need} Switch 2 consoles sell from October to December 2026 and bundles do not help; a rise if memory costs cannot be absorbed; the plan if games per player are under {g_ttm} at the May 2028 results"
+     }
+    ]
+   },
+   "band": {
+    "kind": "band",
+    "icon": "flag",
+    "text": "Keep Switch 2 at {price_new} in the U.S., commit the release plan by May 2027 and reach {g24} games per player in FY29"
+   }
+  }
+ },
+ "footnotes": [
+  "Game sales in the year to September 2026 rose {ttm_yen} on FY26: weaker yen, more Nintendo games. Without bundled copies, {gain} is about {gain_x}."
+ ]
+}

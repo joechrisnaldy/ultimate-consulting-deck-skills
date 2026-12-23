@@ -1,0 +1,20 @@
+[
+  [
+    {
+      "op": "add",
+      "path": "/storyline/exec_rows/3/section",
+      "value": "s1"
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/storyline/exec_rows/3",
+      "value": {
+        "label": "Timing",
+        "text": "The lease ends before the new limits apply.",
+        "section": "s9"
+      }
+    }
+  ]
+]

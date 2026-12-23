@@ -1,0 +1,34 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/slides/1/status",
+      "value": "ghost"
+    },
+    {
+      "op": "remove",
+      "path": "/slides/1/highlight"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/1/highlight",
+      "value": "{elec_cost}"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/1/highlight",
+      "value": "refitting COSTS {refit_cost}"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/1/highlight",
+      "value": "Buy Two Electric Ferries"
+    }
+  ]
+]

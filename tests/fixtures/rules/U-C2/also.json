@@ -1,0 +1,29 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/storyline/exec_rows",
+      "value": []
+    },
+    {
+      "op": "replace",
+      "path": "/storyline/questions",
+      "value": []
+    },
+    {
+      "op": "replace",
+      "path": "/sections",
+      "value": []
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/storyline/exec_rows/-",
+      "value": {
+        "label": "Next step",
+        "text": "Lease two diesel ferries and ask two lessors for quotes."
+      }
+    }
+  ]
+]

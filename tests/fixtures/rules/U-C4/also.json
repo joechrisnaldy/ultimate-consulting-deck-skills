@@ -1,0 +1,39 @@
+[
+  [
+    {
+      "op": "remove",
+      "path": "/registers/options/2/winner"
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/registers/options/0/winner",
+      "value": true
+    },
+    {
+      "op": "replace",
+      "path": "/storyline/exec_rows/3/text",
+      "value": "Lease two diesel ferries now, and refit both ferries if the lease falls through."
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/0/body/win",
+      "value": "opt-b"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/7/status",
+      "value": "filled"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/7/body/win",
+      "value": "opt-a"
+    }
+  ]
+]

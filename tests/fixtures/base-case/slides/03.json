@@ -1,0 +1,15 @@
+{
+  "id": "choice-verdict",
+  "role": "content",
+  "section": "s1",
+  "status": "filled",
+  "title": "The board should lease two ferries at {lease_cost} a year and revisit a purchase before the 2030 limits start",
+  "highlight": "{lease_cost}",
+  "body": {
+    "kind": "band",
+    "text": "Lease now, decide on a purchase in 2028",
+    "icon": "calendar"
+  },
+  "source": "Source: Harbour Line case, made up for testing",
+  "footnotes": []
+}

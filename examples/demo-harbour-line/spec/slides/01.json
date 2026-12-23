@@ -1,0 +1,91 @@
+{
+  "id": "s1-facts",
+  "role": "content",
+  "section": "s1",
+  "status": "filled",
+  "title": "Harbour Line carried more passengers yet kept less: its margin fell from {margin_21} to {margin_25}",
+  "source": "Source: Harbour Line Ferries case; team analysis",
+  "layout": "split_60",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "waterfall",
+        "name": "Operating profit, 2021 to 2025",
+        "unit": "$M",
+        "highlight": "2025",
+        "steps": [
+          {
+            "label": "2021",
+            "point": {
+              "data_ref": "profit_21"
+            },
+            "move": "total"
+          },
+          {
+            "label": "Revenue",
+            "point": {
+              "data_ref": "up_rev"
+            },
+            "move": "up"
+          },
+          {
+            "label": "Crew, other",
+            "point": {
+              "data_ref": "up_rest"
+            },
+            "move": "down"
+          },
+          {
+            "label": "Fuel",
+            "point": {
+              "data_ref": "up_fuel"
+            },
+            "move": "down"
+          },
+          {
+            "label": "Maintenance",
+            "point": {
+              "data_ref": "up_maint"
+            },
+            "move": "down"
+          },
+          {
+            "label": "2025",
+            "point": {
+              "data_ref": "profit_25"
+            },
+            "move": "total"
+          }
+        ]
+      },
+      "right": {
+        "kind": "stat_rows",
+        "items": [
+          {
+            "point": {
+              "data_ref": "pax_25"
+            },
+            "label": "Passengers in 2025",
+            "text": "Up from {pax_21} in 2021, the most in any year"
+          },
+          {
+            "point": {
+              "data_ref": "profit_25"
+            },
+            "label": "Operating profit in 2025",
+            "text": "Down from {profit_21} in 2021"
+          },
+          {
+            "point": {
+              "data_ref": "margin_25"
+            },
+            "label": "Operating margin in 2025",
+            "text": "Down from {margin_21}: cost grew faster than revenue"
+          }
+        ]
+      }
+    }
+  },
+  "highlight": "2025",
+  "footnotes": []
+}

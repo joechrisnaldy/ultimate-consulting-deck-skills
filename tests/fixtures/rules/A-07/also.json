@@ -1,0 +1,173 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/storyline/exec_rows/0/text",
+      "value": "Leasing two diesel ferries for {lease_cst} a year costs less than a {refit_cost} refit and keeps the purchase decision open."
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/data_points/0/source_id",
+      "value": "src-cse"
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-note",
+        "kind": "case",
+        "name": "Harbour Line board note",
+        "input_id": "in-2"
+      }
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-calc",
+        "kind": "derived",
+        "name": "Calculations"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/data_points/-",
+      "value": {
+        "id": "crossings",
+        "label": "Crossings a year",
+        "value": 1000,
+        "unit": "crossings",
+        "period": "2025",
+        "source_id": "src-calc",
+        "calc": "4 * 250",
+        "derived_from": [
+          "rev_24"
+        ]
+      }
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/storyline/exec_rows/0/text",
+      "value": "Leasing two diesel ferries for {LeaseCost} a year costs less than a {refit_cost} refit and keeps the purchase decision open."
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/0/body/cells/0/0/text",
+      "value": "{Refit_cost} up front"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/storyline/exec_rows/0/text",
+      "value": "Leasing two diesel ferries for lease_cost} a year costs less than a {refit_cost} refit and keeps the purchase decision open."
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-calc",
+        "kind": "derived",
+        "name": "Calculations"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/data_points/-",
+      "value": {
+        "id": "margin",
+        "label": "Operating margin",
+        "value": 4.4,
+        "unit": "$M",
+        "decimals": 1,
+        "period": "2025",
+        "source_id": "src-calc"
+      }
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-calc",
+        "kind": "derived",
+        "name": "Calculations"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/data_points/-",
+      "value": {
+        "id": "margin",
+        "label": "Operating margin",
+        "value": 4.4,
+        "unit": "$M",
+        "decimals": 1,
+        "period": "2025",
+        "source_id": "src-calc",
+        "derived_from": []
+      }
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-calc",
+        "kind": "derived",
+        "name": "Calculations"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/data_points/-",
+      "value": {
+        "id": "crossings",
+        "label": "Crossings a year",
+        "value": 1000,
+        "unit": "crossings",
+        "period": "2025",
+        "source_id": "src-calc",
+        "calc": "4 * 250"
+      }
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/data_points/9/label",
+      "value": "Premium rise after {ferries}"
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/data_points/9/basis",
+      "value": "The case's rise, before the {refit_cost refit"
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/data_points/9/assumptions",
+      "value": [
+        "The rise holds for a year",
+        "A refit costs {refit_cst}"
+      ]
+    }
+  ]
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "op": "add",
+    "path": "/sources/-",
+    "value": {
+      "id": "src-web",
+      "kind": "web",
+      "name": "Harbour authority emission notice",
+      "url": "https://example.org/harbour-emission-notice"
+    }
+  }
+]

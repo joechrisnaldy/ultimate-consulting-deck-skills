@@ -1,0 +1,47 @@
+{
+  "spec_version": "1.0",
+  "meta": {
+    "mode": "case",
+    "title": "[Insert the title of the deck]",
+    "theme": "jc"
+  },
+  "inputs": [],
+  "storyline": {
+    "answer": "[Insert the answer to the case as one sentence]",
+    "questions": [
+      {
+        "id": "q{n}",
+        "text": "[Insert the case question as the case words it]",
+        "kind": "analysis",
+        "section": "s{n}"
+      }
+    ],
+    "exec_rows": [
+      {
+        "label": "[Insert the topic]",
+        "text": "[Insert the answer to this question with the number behind it]",
+        "section": "s{n}"
+      },
+      {
+        "label": "Bottom line",
+        "text": "[Insert the recommendation in one sentence]"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "s{n}",
+      "title": "[Insert a short section title]",
+      "question": "q{n}"
+    }
+  ],
+  "registers": {
+    "options": [],
+    "risks": [],
+    "levers": []
+  },
+  "qa": {
+    "judged": {},
+    "checkpoints": {}
+  }
+}

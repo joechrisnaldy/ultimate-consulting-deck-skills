@@ -1,0 +1,9 @@
+{
+  "kind": "risk_shift",
+  "risks": [
+    "r1",
+    "r2",
+    "r3",
+    "r5"
+  ]
+}

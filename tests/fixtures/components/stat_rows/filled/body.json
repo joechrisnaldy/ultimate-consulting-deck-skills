@@ -1,0 +1,26 @@
+{
+  "kind": "stat_rows",
+  "items": [
+    {
+      "point": {
+        "data_ref": "rev_25"
+      },
+      "label": "Revenue in 2025",
+      "text": "Fares from three routes cover the running cost with little to spare"
+    },
+    {
+      "point": {
+        "data_ref": "age_old"
+      },
+      "label": "Age of the two oldest ferries",
+      "text": "Both are near the end of their working life"
+    },
+    {
+      "point": {
+        "data_ref": "ins_up"
+      },
+      "label": "Rise in their insurance premium",
+      "text": "Insurers now price in the age of the fleet"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+ "literals": [],
+ "id": "s2-options",
+ "role": "content",
+ "section": "s2",
+ "status": "filled",
+ "title": "Growing games per player is the only option with no Poor rating, though a price rise could earn more money",
+ "source": "Source: Nintendo, results materials, Q&A, price notice and sales by region, March to November 2026; team analysis",
+ "highlight": "Growing games per player",
+ "layout": "full",
+ "body": {
+  "kind": "options_matrix",
+  "options": [
+   "opt-a",
+   "opt-b",
+   "opt-c",
+   "opt-d"
+  ],
+  "criteria": [
+   "Effect on yearly money",
+   "Grows the audience",
+   "Keeps console and games together",
+   "Quick to start, easy to reverse"
+  ],
+  "cells": [
+   [
+    {
+     "rating": "Poor",
+     "text": "About {cut_cost} less profit from a {cut} cut, if no extra consoles sell"
+    },
+    {
+     "rating": "Good",
+     "text": "About {rise_gain} more profit from another {cut}, if demand holds"
+    },
+    {
+     "rating": "Fair",
+     "text": "Over {gain} more sales than in FY26, before costs; {back_share} of it is already back"
+    },
+    {
+     "rating": "Fair",
+     "text": "New sales, but weaker console demand; not sized"
+    }
+   ],
+   [
+    {
+     "rating": "Good",
+     "text": "A cheaper console brings people in"
+    },
+    {
+     "rating": "Poor",
+     "text": "A higher price brings no one in; sales settled after the last rise, mostly in Japan"
+    },
+    {
+     "rating": "Fair",
+     "text": "Mostly deepens existing players"
+    },
+    {
+     "rating": "Good",
+     "text": "Reaches people with no Nintendo console"
+    }
+   ],
+   [
+    {
+     "rating": "Good",
+     "text": "Supports the system"
+    },
+    {
+     "rating": "Fair",
+     "text": "Fewer consoles to sell games on"
+    },
+    {
+     "rating": "Good",
+     "text": "Games stay on Nintendo consoles, but some buyers may put off Switch 2"
+    },
+    {
+     "rating": "Poor",
+     "text": "Removes the main reason to buy a Nintendo console"
+    }
+   ],
+   [
+    {
+     "rating": "Fair",
+     "text": "Fast, but hard to raise again"
+    },
+    {
+     "rating": "Fair",
+     "text": "Fast, but trust is hard to regain"
+    },
+    {
+     "rating": "Fair",
+     "text": "Old games now; new ones take years"
+    },
+    {
+     "rating": "Poor",
+     "text": "Exclusivity is hard to win back"
+    }
+   ]
+  ],
+  "overall": [
+   "Fair",
+   "Fair",
+   "Best",
+   "Weak"
+  ],
+  "win": "opt-c"
+ },
+ "footnotes": [
+  "Ratings are the team's judgment; the best option has no Poor rating. A and B assume that console sales do not change, C that the target is reached. Films, licensing and memberships are not scored."
+ ]
+}

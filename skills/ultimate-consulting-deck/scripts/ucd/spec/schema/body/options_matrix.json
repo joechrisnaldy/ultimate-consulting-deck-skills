@@ -1,0 +1,69 @@
+{
+  "type": "object",
+  "required": [
+    "kind",
+    "options",
+    "criteria",
+    "cells",
+    "overall",
+    "win"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "options_matrix"
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 2,
+      "maxItems": 5
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "rating"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "rating": {
+              "enum": [
+                "Good",
+                "Fair",
+                "Poor"
+              ]
+            },
+            "text": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "overall": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "win": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

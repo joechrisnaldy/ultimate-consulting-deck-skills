@@ -1,0 +1,8 @@
+{
+  "id": "s{n}-facts",
+  "role": "content",
+  "section": "s{n}",
+  "status": "ghost",
+  "title": "[Insert the fact from the case that matters most to this question]",
+  "source": "Source: [Insert the case name]"
+}

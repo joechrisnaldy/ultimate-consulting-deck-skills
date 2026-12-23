@@ -1,0 +1,43 @@
+{
+ "literals": [],
+ "id": "s2-facts",
+ "role": "content",
+ "section": "s2",
+ "status": "filled",
+ "title": "Selling more consoles is getting harder: Switch 2 units fell {hw_drop} while price and component costs rose",
+ "source": "Source: Nintendo, results material, November 2026, and price notice and results Q&A, May 2026; team analysis",
+ "highlight": "{hw_drop}",
+ "layout": "full",
+ "body": {
+  "kind": "what_changed",
+  "rows": [
+   {
+    "label": "Console demand",
+    "from": "{hw_h1_26} Switch 2 units, from launch in June to September 2025",
+    "to": "{hw_h1_27} units, April to September 2026",
+    "why": "The launch rush has passed"
+   },
+   {
+    "label": "Console price",
+    "from": "{price_old} in the U.S. until August 2026",
+    "to": "{price_new} from September 2026",
+    "why": "Nintendo passed on part of its higher costs"
+   },
+   {
+    "label": "Component cost",
+    "from": "Tariff costs, but no large effect from memory prices in FY26",
+    "to": "About {comp_cost} of component and tariff cost in the FY27 forecast",
+    "why": "Memory prices are rising, and Nintendo expects this to continue"
+   },
+   {
+    "label": "Sales mix",
+    "from": "Software made {soft_mixp} of platform sales in the first half of FY26",
+    "to": "Software made {soft_mix} in the first half of FY27",
+    "why": "Fewer consoles, more games"
+   }
+  ]
+ },
+ "footnotes": [
+  "The first half runs from April to September. Nintendo does not split the {comp_cost}, and it paid tariffs in FY26 too. First-half operating profit rose {op_up}, but a U.S. tariff refund of about {refund} and a weaker yen (about {fx_op}) match most of that rise."
+ ]
+}

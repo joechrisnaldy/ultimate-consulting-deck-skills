@@ -1,0 +1,63 @@
+{
+  "kind": "options_matrix",
+  "options": [
+    "opt-a",
+    "opt-b",
+    "opt-c"
+  ],
+  "criteria": [
+    "Upfront cost",
+    "Meets the emission limits",
+    "Room to change course"
+  ],
+  "cells": [
+    [
+      {
+        "rating": "Fair",
+        "text": "{refit_cost} up front"
+      },
+      {
+        "rating": "Poor",
+        "text": "{elec_cost} up front"
+      },
+      {
+        "rating": "Good",
+        "text": "{lease_cost} a year, no purchase"
+      }
+    ],
+    [
+      {
+        "rating": "Poor",
+        "text": "Misses the proposed limits"
+      },
+      {
+        "rating": "Good",
+        "text": "Electric from day one"
+      },
+      {
+        "rating": "Fair",
+        "text": "Term ends before they apply"
+      }
+    ],
+    [
+      {
+        "rating": "Poor",
+        "text": "Old ferries kept for a decade"
+      },
+      {
+        "rating": "Poor",
+        "text": "Capital tied up for decades"
+      },
+      {
+        "rating": "Good",
+        "text": "Free to switch when the lease ends"
+      }
+    ]
+  ],
+  "overall": [
+    "Weak",
+    "Fair",
+    "Best"
+  ],
+  "win": "opt-c"
+}

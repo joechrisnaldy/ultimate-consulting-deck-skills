@@ -1,0 +1,14 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/registers/risks/5/residual",
+      "value": "Medium"
+    },
+    {
+      "op": "add",
+      "path": "/registers/risks/5/note",
+      "value": "Leased ferries bring engines the crews have not run before."
+    }
+  ]
+]

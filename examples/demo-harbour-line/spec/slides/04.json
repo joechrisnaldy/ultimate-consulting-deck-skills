@@ -1,0 +1,66 @@
+{
+  "id": "s1-verdict",
+  "role": "content",
+  "section": "s1",
+  "status": "filled",
+  "title": "Replace the two oldest ferries first: each costs {old_ratio} as much to fuel and maintain as the others",
+  "source": "Source: Harbour Line Ferries case; team analysis",
+  "layout": "split_band",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "column_bar",
+        "name": "Fuel and maintenance per ferry, 2025",
+        "unit": "$M",
+        "categories": [
+          "Each of the two oldest",
+          "Each of the other four"
+        ],
+        "points": [
+          {
+            "data_ref": "old_each"
+          },
+          {
+            "data_ref": "young_each"
+          }
+        ],
+        "highlight": "Each of the two oldest"
+      },
+      "right": {
+        "kind": "stat_rows",
+        "items": [
+          {
+            "point": {
+              "data_ref": "run_old_share"
+            },
+            "label": "Share of fuel and maintenance",
+            "text": "{run_old} of {run_25}, from two of the six ferries"
+          },
+          {
+            "point": {
+              "data_ref": "maint_old_share"
+            },
+            "label": "Share of maintenance alone",
+            "text": "{maint_old} of {maint_25} in 2025"
+          },
+          {
+            "point": {
+              "data_ref": "insure_age"
+            },
+            "label": "Age limit for insurance",
+            "text": "Both reach it in 2028, so carrying on is not an option"
+          }
+        ]
+      },
+      "band": {
+        "kind": "band",
+        "icon": "target",
+        "text": "The squeeze sits in two ferries on one route, so the next decision is how to replace them"
+      }
+    }
+  },
+  "highlight": "Each of the two oldest",
+  "footnotes": [
+    "The two oldest ferries also sail the longest route, which raises their fuel use."
+  ]
+}

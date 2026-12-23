@@ -1,0 +1,20 @@
+[
+  {
+    "op": "add",
+    "path": "/slides/0/literals",
+    "value": [
+      {
+        "text": "3 criteria",
+        "why": "The count of criteria the matrix shows."
+      },
+      {
+        "text": "2 lessors",
+        "why": "The lessors the team asked for quotes."
+      },
+      {
+        "text": "1 standby vessel",
+        "why": "The vessel held back for the first season."
+      }
+    ]
+  }
+]

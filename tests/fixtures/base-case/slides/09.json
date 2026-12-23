@@ -1,0 +1,15 @@
+{
+  "id": "money-lease",
+  "role": "content",
+  "section": "s3",
+  "status": "filled",
+  "title": "A two year lease costs about {lease_cost} a year, far less than the {refit_cost} refit spend up front",
+  "highlight": "{lease_cost}",
+  "body": {
+    "kind": "band",
+    "text": "Cash stays free for the 2028 purchase decision",
+    "icon": "coins"
+  },
+  "source": "Source: Harbour Line case, made up for testing",
+  "footnotes": []
+}

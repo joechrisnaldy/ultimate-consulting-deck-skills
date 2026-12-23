@@ -1,0 +1,49 @@
+{
+  "kind": "plan_grid",
+  "phases": [
+    "Prepare",
+    "Lease",
+    "Decide"
+  ],
+  "tracks": [
+    {
+      "label": "Fleet",
+      "bullets": [
+        [
+          "Ask two lessors for quotes"
+        ],
+        [
+          "Take delivery of two ferries",
+          "Keep one older ferry on standby"
+        ],
+        [
+          "Choose a purchase before 2030"
+        ]
+      ]
+    },
+    {
+      "label": "Finance",
+      "bullets": [
+        [
+          "Agree a fixed lease rate"
+        ],
+        [
+          "Pay {lease_cost} a year"
+        ],
+        [
+          "Set aside cash for a purchase"
+        ]
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "phase": "Prepare",
+      "label": "Lease signed"
+    },
+    {
+      "phase": "Decide",
+      "label": "Board decision"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "jc",
+  "font": "Arial",
+  "roles": {
+    "structure": "#0D2B43",
+    "highlight": "#1AB3E7",
+    "secondary": "#0E7B98",
+    "ghost": "#98DDEC",
+    "link": "#4D39FD",
+    "caution": "#EAB258",
+    "negative": "#E66D81",
+    "accent": "#4C89A9",
+    "extra": "#7783F4",
+    "wash_good": "#EBF8E7",
+    "wash_caution": "#FEE8BE",
+    "wash_bad": "#FEE5E4",
+    "wash_worst": "#ED969A",
+    "text": "#000000",
+    "inverse": "#FFFFFF",
+    "panel": "#F2F2F2",
+    "rule": "#D9D9D9",
+    "light": "#E6E6E6",
+    "muted": "#7F7F7F",
+    "good": "#00B050",
+    "bad": "#C00000"
+  }
+}

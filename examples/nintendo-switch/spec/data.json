@@ -1,0 +1,1890 @@
+{
+ "data_points": [
+  {
+   "id": "ltd_switch",
+   "label": "Nintendo Switch consoles sold, life to date",
+   "value": 157.2,
+   "unit": "million",
+   "source_id": "src-units",
+   "decimals": 1,
+   "period": "as of September 30, 2026",
+   "excerpt": "Nintendo Switch Hardware: 157.20 million units",
+   "locator": "Total Unit Sales"
+  },
+  {
+   "id": "ltd_sw2",
+   "label": "Nintendo Switch 2 consoles sold, life to date",
+   "value": 26.35,
+   "unit": "million",
+   "source_id": "src-units",
+   "decimals": 1,
+   "period": "as of September 30, 2026",
+   "excerpt": "Nintendo Switch 2 Hardware: 26.35 million units",
+   "locator": "Total Unit Sales"
+  },
+  {
+   "id": "ltd_ds",
+   "label": "Nintendo DS consoles sold, life to date",
+   "value": 154.02,
+   "unit": "million",
+   "source_id": "src-units",
+   "decimals": 1,
+   "period": "as of September 30, 2026",
+   "excerpt": "Nintendo DS Hardware: 154.02 million units",
+   "locator": "Total Unit Sales"
+  },
+  {
+   "id": "ltd_gb",
+   "label": "Game Boy consoles sold, life to date",
+   "value": 118.69,
+   "unit": "million",
+   "source_id": "src-units",
+   "decimals": 1,
+   "period": "as of September 30, 2026",
+   "excerpt": "Game Boy Hardware 118.69 million units",
+   "locator": "Total Unit Sales"
+  },
+  {
+   "id": "ltd_wii",
+   "label": "Wii consoles sold, life to date",
+   "value": 101.63,
+   "unit": "million",
+   "source_id": "src-units",
+   "decimals": 1,
+   "period": "as of September 30, 2026",
+   "excerpt": "Wii Hardware: 101.63 million units",
+   "locator": "Total Unit Sales"
+  },
+  {
+   "id": "ltd_3ds",
+   "label": "Nintendo 3DS consoles sold, life to date",
+   "value": 75.94,
+   "unit": "million",
+   "source_id": "src-units",
+   "decimals": 1,
+   "period": "as of September 30, 2026",
+   "excerpt": "Nintendo 3DS Hardware: 75.94 million units",
+   "locator": "Total Unit Sales"
+  },
+  {
+   "id": "ltd_wiiu",
+   "label": "Wii U consoles sold, life to date",
+   "value": 13.56,
+   "unit": "million",
+   "source_id": "src-units",
+   "decimals": 1,
+   "period": "as of September 30, 2026",
+   "excerpt": "Wii U Hardware: 13.56 million units",
+   "locator": "Total Unit Sales"
+  },
+  {
+   "id": "mk8",
+   "label": "Mario Kart 8 Deluxe units, life to date",
+   "value": 72.0,
+   "unit": "million",
+   "source_id": "src-titles",
+   "decimals": 1,
+   "period": "as of September 30, 2026",
+   "excerpt": "Mario Kart 8 Deluxe 72.00 million pcs.",
+   "locator": "Nintendo Switch titles"
+  },
+  {
+   "id": "acnh",
+   "label": "Animal Crossing: New Horizons units, life to date",
+   "value": 50.63,
+   "unit": "million",
+   "source_id": "src-titles",
+   "decimals": 1,
+   "period": "as of September 30, 2026",
+   "excerpt": "Animal Crossing: New Horizons 50.63 million pcs.",
+   "locator": "Nintendo Switch titles"
+  },
+  {
+   "id": "ltd_lite_raw",
+   "label": "Nintendo Switch Lite units, life to date, as printed",
+   "value": 2672,
+   "unit": "ten thousand units",
+   "source_id": "src-explain",
+   "decimals": 0,
+   "period": "as of September 30, 2026",
+   "excerpt": "Total 43 29 2,672",
+   "locator": "Page 15, Sales Units table, block of which Nintendo Switch Lite, life to date; units in ten thousands"
+  },
+  {
+   "id": "ltd_lite",
+   "label": "Switch Lite units, converted from ten thousands",
+   "value": 26.72,
+   "unit": "million",
+   "source_id": "src-calc",
+   "decimals": 1,
+   "period": "as of September 30, 2026",
+   "calc": "ltd_lite_raw / 100",
+   "derived_from": [
+    "ltd_lite_raw"
+   ]
+  },
+  {
+   "id": "ltd_oled_raw",
+   "label": "Nintendo Switch OLED Model units, life to date, as printed",
+   "value": 3254,
+   "unit": "ten thousand units",
+   "source_id": "src-explain",
+   "decimals": 0,
+   "period": "as of September 30, 2026",
+   "excerpt": "Total 91 63 3,254",
+   "locator": "Page 15, Sales Units table, block of which Nintendo Switch OLED Model, life to date; units in ten thousands"
+  },
+  {
+   "id": "ltd_oled",
+   "label": "Switch OLED Model units, converted from ten thousands",
+   "value": 32.54,
+   "unit": "million",
+   "source_id": "src-calc",
+   "decimals": 1,
+   "period": "as of September 30, 2026",
+   "calc": "ltd_oled_raw / 100",
+   "derived_from": [
+    "ltd_oled_raw"
+   ]
+  },
+  {
+   "id": "other17",
+   "label": "Platform sales in the Other region, FY17",
+   "value": 24.9,
+   "unit": "¥B",
+   "source_id": "src-brief",
+   "decimals": 1,
+   "period": "FY17",
+   "excerpt": "from 24.9 billion yen in the fiscal year ended March 2017",
+   "locator": "Page 16"
+  },
+  {
+   "id": "other25_raw",
+   "label": "Platform sales in the Other region, FY25, as printed",
+   "value": 87931,
+   "unit": "million yen",
+   "source_id": "src-fy26",
+   "decimals": 0,
+   "period": "FY25",
+   "excerpt": "Dedicated video game platform 237,177 477,804 280,621 87,931 1,083,534",
+   "locator": "Page 24, Sales Breakdown (by Region), FY25, column Other; million yen"
+  },
+  {
+   "id": "other25",
+   "label": "Other region sales, FY25, converted from millions of yen",
+   "value": 87.9,
+   "unit": "¥B",
+   "source_id": "src-calc",
+   "decimals": 1,
+   "period": "FY25",
+   "calc": "other25_raw / 1000",
+   "derived_from": [
+    "other25_raw"
+   ]
+  },
+  {
+   "id": "plat25_raw",
+   "label": "Platform sales, all regions, FY25, as printed",
+   "value": 1083534,
+   "unit": "million yen",
+   "source_id": "src-fy26",
+   "decimals": 0,
+   "period": "FY25",
+   "excerpt": "Dedicated video game platform 237,177 477,804 280,621 87,931 1,083,534",
+   "locator": "Page 24, Sales Breakdown (by Region), FY25, column Total; million yen"
+  },
+  {
+   "id": "other_share",
+   "label": "Other region share of platform sales, FY25",
+   "value": 8.1,
+   "unit": "%",
+   "decimals": 0,
+   "period": "FY25",
+   "source_id": "src-calc",
+   "calc": "other25_raw / plat25_raw * 100",
+   "derived_from": [
+    "other25_raw",
+    "plat25_raw"
+   ]
+  },
+  {
+   "id": "pl21",
+   "label": "Annual playing users, year to September 2021",
+   "value": 94,
+   "unit": "million",
+   "source_id": "src-brief",
+   "decimals": 0,
+   "period": "October 2020 to September 2021",
+   "excerpt": "94M",
+   "locator": "Page 23, chart of annual playing users, column Oct. 2020 to Sep. 2021; chart marked Nintendo Estimates",
+   "excerpt_from": "image"
+  },
+  {
+   "id": "pl22",
+   "label": "Annual playing users, year to September 2022",
+   "value": 111,
+   "unit": "million",
+   "source_id": "src-brief",
+   "decimals": 0,
+   "period": "October 2021 to September 2022",
+   "excerpt": "111M",
+   "locator": "Page 23, chart of annual playing users, column Oct. 2021 to Sep. 2022; chart marked Nintendo Estimates",
+   "excerpt_from": "image"
+  },
+  {
+   "id": "pl23",
+   "label": "Annual playing users, year to September 2023",
+   "value": 123,
+   "unit": "million",
+   "source_id": "src-brief",
+   "decimals": 0,
+   "period": "October 2022 to September 2023",
+   "excerpt": "123M",
+   "locator": "Page 23, chart of annual playing users, column Oct. 2022 to Sep. 2023; chart marked Nintendo Estimates",
+   "excerpt_from": "image"
+  },
+  {
+   "id": "pl24",
+   "label": "Annual playing users, year to September 2024",
+   "value": 129,
+   "unit": "million",
+   "source_id": "src-brief",
+   "decimals": 0,
+   "period": "October 2023 to September 2024",
+   "excerpt": "129M",
+   "locator": "Page 23, chart of annual playing users, column Oct. 2023 to Sep. 2024; chart marked Nintendo Estimates",
+   "excerpt_from": "image"
+  },
+  {
+   "id": "pl25",
+   "label": "Annual playing users, year to September 2025",
+   "value": 129,
+   "unit": "million",
+   "source_id": "src-brief",
+   "decimals": 0,
+   "period": "October 2024 to September 2025",
+   "excerpt": "129M",
+   "locator": "Page 23, chart of annual playing users, column Oct. 2024 to Sep. 2025; chart marked Nintendo Estimates",
+   "excerpt_from": "image"
+  },
+  {
+   "id": "pl26",
+   "label": "Annual playing users, year to September 2026",
+   "value": 129,
+   "unit": "million",
+   "source_id": "src-brief",
+   "decimals": 0,
+   "period": "October 2025 to September 2026",
+   "excerpt": "129 million annual playing users (Nintendo Estimates)",
+   "locator": "Page 23, callout on the chart of annual playing users, last column, Oct. 2025 to Sep. 2026",
+   "excerpt_from": "image"
+  },
+  {
+   "id": "pf21",
+   "label": "Annual playing users, year to March 2021",
+   "value": 89,
+   "unit": "million",
+   "source_id": "src-fy26",
+   "decimals": 0,
+   "period": "April 2020 to March 2021",
+   "excerpt": "89M",
+   "locator": "Page 15, chart Annual Playing Users, column Apr. 2020 to Mar. 2021; page marked Nintendo estimates",
+   "excerpt_from": "image"
+  },
+  {
+   "id": "pf22",
+   "label": "Annual playing users, year to March 2022",
+   "value": 105,
+   "unit": "million",
+   "source_id": "src-fy26",
+   "decimals": 0,
+   "period": "April 2021 to March 2022",
+   "excerpt": "105M",
+   "locator": "Page 15, chart Annual Playing Users, column Apr. 2021 to Mar. 2022; page marked Nintendo estimates",
+   "excerpt_from": "image"
+  },
+  {
+   "id": "pf23",
+   "label": "Annual playing users, year to March 2023",
+   "value": 119,
+   "unit": "million",
+   "source_id": "src-fy26",
+   "decimals": 0,
+   "period": "April 2022 to March 2023",
+   "excerpt": "119M",
+   "locator": "Page 15, chart Annual Playing Users, column Apr. 2022 to Mar. 2023; page marked Nintendo estimates",
+   "excerpt_from": "image"
+  },
+  {
+   "id": "pf24",
+   "label": "Annual playing users, year to March 2024",
+   "value": 130,
+   "unit": "million",
+   "source_id": "src-fy26",
+   "decimals": 0,
+   "period": "April 2023 to March 2024",
+   "excerpt": "130M",
+   "locator": "Page 15, chart Annual Playing Users, column Apr. 2023 to Mar. 2024; page marked Nintendo estimates",
+   "excerpt_from": "image"
+  },
+  {
+   "id": "pf25",
+   "label": "Annual playing users, year to March 2025",
+   "value": 129,
+   "unit": "million",
+   "source_id": "src-fy26",
+   "decimals": 0,
+   "period": "April 2024 to March 2025",
+   "excerpt": "129M",
+   "locator": "Page 15, chart Annual Playing Users, column Apr. 2024 to Mar. 2025; page marked Nintendo estimates",
+   "excerpt_from": "image"
+  },
+  {
+   "id": "pf26",
+   "label": "Annual playing users, year to March 2026",
+   "value": 129,
+   "unit": "million",
+   "source_id": "src-fy26",
+   "decimals": 0,
+   "period": "April 2025 to March 2026",
+   "excerpt": "129M",
+   "locator": "Page 15, chart Annual Playing Users, column Apr. 2025 to Mar. 2026; page marked Nintendo estimates",
+   "excerpt_from": "image"
+  },
+  {
+   "id": "nso",
+   "label": "Nintendo Switch Online paid subscribers",
+   "value": 34,
+   "unit": "million",
+   "source_id": "src-brief",
+   "decimals": 0,
+   "period": "as of September 30, 2026",
+   "excerpt": "Nintendo Switch Online paid subscribers: over 34 million as of September 30, 2026",
+   "locator": "Page 17, words on the picture",
+   "excerpt_from": "image"
+  },
+  {
+   "id": "tomo",
+   "label": "Tomodachi Life: Living the Dream units, April to September 2026",
+   "value": 8.81,
+   "unit": "million",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "April to September 2026",
+   "excerpt": "Tomodachi Life: Living the Dream sold 8.81 million units",
+   "locator": "Page 5; page 16 gives 881 ten thousands for the half and the release date, April 16, 2026"
+  },
+  {
+   "id": "op17_raw",
+   "label": "Operating profit, FY17, as printed",
+   "value": 29362,
+   "unit": "million yen",
+   "source_id": "src-hist",
+   "decimals": 0,
+   "period": "FY17",
+   "excerpt": "29362 177557 249701 352370 640634 592760 504375 528941 282553 360117",
+   "locator": "Row Operating profit, column FY3/2017; in millions of yen"
+  },
+  {
+   "id": "op17",
+   "label": "Operating profit, FY17, converted from millions of yen",
+   "value": 29.4,
+   "unit": "¥B",
+   "source_id": "src-calc",
+   "decimals": 1,
+   "period": "FY17",
+   "calc": "op17_raw / 1000",
+   "derived_from": [
+    "op17_raw"
+   ]
+  },
+  {
+   "id": "op21_raw",
+   "label": "Operating profit, FY21, as printed",
+   "value": 640634,
+   "unit": "million yen",
+   "source_id": "src-hist",
+   "decimals": 0,
+   "period": "FY21",
+   "excerpt": "29362 177557 249701 352370 640634 592760 504375 528941 282553 360117",
+   "locator": "Row Operating profit, column FY3/2021; in millions of yen"
+  },
+  {
+   "id": "op21",
+   "label": "Operating profit, FY21, converted from millions of yen",
+   "value": 640.6,
+   "unit": "¥B",
+   "source_id": "src-calc",
+   "decimals": 1,
+   "period": "FY21",
+   "calc": "op21_raw / 1000",
+   "derived_from": [
+    "op21_raw"
+   ]
+  },
+  {
+   "id": "op26_raw",
+   "label": "Operating profit, FY26, as printed",
+   "value": 360117,
+   "unit": "million yen",
+   "source_id": "src-hist",
+   "decimals": 0,
+   "period": "FY26",
+   "excerpt": "29362 177557 249701 352370 640634 592760 504375 528941 282553 360117",
+   "locator": "Row Operating profit, column FY3/2026; in millions of yen"
+  },
+  {
+   "id": "op26",
+   "label": "Operating profit, FY26, converted from millions of yen",
+   "value": 360.1,
+   "unit": "¥B",
+   "source_id": "src-calc",
+   "decimals": 1,
+   "period": "FY26",
+   "calc": "op26_raw / 1000",
+   "derived_from": [
+    "op26_raw"
+   ]
+  },
+  {
+   "id": "sw21",
+   "label": "Switch software units, FY21",
+   "value": 23088,
+   "unit": "ten thousand units",
+   "source_id": "src-sales",
+   "decimals": 0,
+   "period": "FY21",
+   "excerpt": "Total 546 6351 11855 16872 23088 23507 21396 19967 15541 13691 152814",
+   "locator": "Sheet Nintendo Switch and after, Nintendo Switch, Software, column FY3/2021; units in ten thousands"
+  },
+  {
+   "id": "sw22",
+   "label": "Switch software units, FY22",
+   "value": 23507,
+   "unit": "ten thousand units",
+   "source_id": "src-sales",
+   "decimals": 0,
+   "period": "FY22",
+   "excerpt": "Total 546 6351 11855 16872 23088 23507 21396 19967 15541 13691 152814",
+   "locator": "Sheet Nintendo Switch and after, Nintendo Switch, Software, column FY3/2022; units in ten thousands"
+  },
+  {
+   "id": "sw23",
+   "label": "Switch software units, FY23",
+   "value": 21396,
+   "unit": "ten thousand units",
+   "source_id": "src-sales",
+   "decimals": 0,
+   "period": "FY23",
+   "excerpt": "Total 546 6351 11855 16872 23088 23507 21396 19967 15541 13691 152814",
+   "locator": "Sheet Nintendo Switch and after, Nintendo Switch, Software, column FY3/2023; units in ten thousands"
+  },
+  {
+   "id": "sw24",
+   "label": "Switch software units, FY24",
+   "value": 19967,
+   "unit": "ten thousand units",
+   "source_id": "src-sales",
+   "decimals": 0,
+   "period": "FY24",
+   "excerpt": "Total 546 6351 11855 16872 23088 23507 21396 19967 15541 13691 152814",
+   "locator": "Sheet Nintendo Switch and after, Nintendo Switch, Software, column FY3/2024; units in ten thousands"
+  },
+  {
+   "id": "sw25",
+   "label": "Switch software units, FY25",
+   "value": 15541,
+   "unit": "ten thousand units",
+   "source_id": "src-sales",
+   "decimals": 0,
+   "period": "FY25",
+   "excerpt": "Total 546 6351 11855 16872 23088 23507 21396 19967 15541 13691 152814",
+   "locator": "Sheet Nintendo Switch and after, Nintendo Switch, Software, column FY3/2025; units in ten thousands"
+  },
+  {
+   "id": "sw26",
+   "label": "Switch software units, FY26",
+   "value": 13691,
+   "unit": "ten thousand units",
+   "source_id": "src-sales",
+   "decimals": 0,
+   "period": "FY26",
+   "excerpt": "Total 546 6351 11855 16872 23088 23507 21396 19967 15541 13691 152814",
+   "locator": "Sheet Nintendo Switch and after, Nintendo Switch, Software, column FY3/2026; units in ten thousands"
+  },
+  {
+   "id": "s2sw26",
+   "label": "Switch 2 software units, FY26",
+   "value": 4871,
+   "unit": "ten thousand units",
+   "source_id": "src-sales",
+   "decimals": 0,
+   "period": "FY26",
+   "excerpt": "Total 4871 4871",
+   "locator": "Sheet Nintendo Switch and after, Nintendo Switch 2, Software, column FY3/2026; units in ten thousands"
+  },
+  {
+   "id": "sw21m",
+   "label": "Switch game units, FY21, converted from ten thousands",
+   "value": 230.88,
+   "unit": "million",
+   "source_id": "src-calc",
+   "decimals": 0,
+   "period": "FY21",
+   "calc": "sw21 / 100",
+   "derived_from": [
+    "sw21"
+   ]
+  },
+  {
+   "id": "sw24m",
+   "label": "Switch game units, FY24, converted from ten thousands",
+   "value": 199.67,
+   "unit": "million",
+   "source_id": "src-calc",
+   "decimals": 0,
+   "period": "FY24",
+   "calc": "sw24 / 100",
+   "derived_from": [
+    "sw24"
+   ]
+  },
+  {
+   "id": "sw26m",
+   "label": "Game units on both systems, FY26, converted from ten thousands",
+   "value": 185.62,
+   "unit": "million",
+   "decimals": 0,
+   "period": "FY26",
+   "source_id": "src-calc",
+   "calc": "(sw26 + s2sw26) / 100",
+   "derived_from": [
+    "sw26",
+    "s2sw26"
+   ]
+  },
+  {
+   "id": "g21",
+   "label": "Games sold per yearly player, FY21",
+   "value": 2.59,
+   "unit": "",
+   "source_id": "src-calc",
+   "decimals": 2,
+   "period": "FY21",
+   "calc": "sw21 / (pf21 * 100)",
+   "derived_from": [
+    "sw21",
+    "pf21"
+   ]
+  },
+  {
+   "id": "g22",
+   "label": "Games sold per yearly player, FY22",
+   "value": 2.24,
+   "unit": "",
+   "source_id": "src-calc",
+   "decimals": 2,
+   "period": "FY22",
+   "calc": "sw22 / (pf22 * 100)",
+   "derived_from": [
+    "sw22",
+    "pf22"
+   ]
+  },
+  {
+   "id": "g23",
+   "label": "Games sold per yearly player, FY23",
+   "value": 1.8,
+   "unit": "",
+   "source_id": "src-calc",
+   "decimals": 2,
+   "period": "FY23",
+   "calc": "sw23 / (pf23 * 100)",
+   "derived_from": [
+    "sw23",
+    "pf23"
+   ]
+  },
+  {
+   "id": "g24",
+   "label": "Games sold per yearly player, FY24",
+   "value": 1.54,
+   "unit": "",
+   "source_id": "src-calc",
+   "decimals": 2,
+   "period": "FY24",
+   "calc": "sw24 / (pf24 * 100)",
+   "derived_from": [
+    "sw24",
+    "pf24"
+   ]
+  },
+  {
+   "id": "g25",
+   "label": "Games sold per yearly player, FY25",
+   "value": 1.2,
+   "unit": "",
+   "source_id": "src-calc",
+   "decimals": 2,
+   "period": "FY25",
+   "calc": "sw25 / (pf25 * 100)",
+   "derived_from": [
+    "sw25",
+    "pf25"
+   ]
+  },
+  {
+   "id": "g26",
+   "label": "Games sold per yearly player, FY26",
+   "value": 1.44,
+   "unit": "",
+   "source_id": "src-calc",
+   "decimals": 2,
+   "period": "FY26",
+   "calc": "(sw26 + s2sw26) / (pf26 * 100)",
+   "derived_from": [
+    "sw26",
+    "s2sw26",
+    "pf26"
+   ]
+  },
+  {
+   "id": "g_ttm",
+   "label": "Games sold per yearly player, year to September 2026",
+   "value": 1.5,
+   "unit": "",
+   "decimals": 2,
+   "period": "October 2025 to September 2026",
+   "source_id": "src-calc",
+   "calc": "ttm_games / pl26",
+   "derived_from": [
+    "ttm_games",
+    "pl26"
+   ]
+  },
+  {
+   "id": "g26x",
+   "label": "Games sold per yearly player outside bundles, FY26",
+   "value": 1.33,
+   "unit": "",
+   "source_id": "src-calc",
+   "decimals": 2,
+   "period": "FY26",
+   "calc": "paid26 / pf26",
+   "derived_from": [
+    "paid26",
+    "pf26"
+   ]
+  },
+  {
+   "id": "hw_h1_26",
+   "label": "Switch 2 consoles, April to September 2025",
+   "value": 10.36,
+   "unit": "million",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "April to September 2025",
+   "excerpt": "Nintendo Switch 2 10.36 mil units 6.49 mil units -37.4 %",
+   "locator": "Page 5, Hardware, column FY26/Q1-Q2"
+  },
+  {
+   "id": "hw_h1_27",
+   "label": "Switch 2 consoles, April to September 2026",
+   "value": 6.49,
+   "unit": "million",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "April to September 2026",
+   "excerpt": "Nintendo Switch 2 sales decreased by 37.4% year-on-year to 6.49 million units",
+   "locator": "Page 5"
+  },
+  {
+   "id": "hw_drop",
+   "label": "Fall in Switch 2 consoles sold, first half on first half",
+   "value": 37.4,
+   "unit": "%",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "April to September 2026",
+   "excerpt": "Nintendo Switch 2 sales decreased by 37.4% year-on-year to 6.49 million units",
+   "locator": "Page 5"
+  },
+  {
+   "id": "op_up",
+   "label": "Rise in operating profit, first half on first half",
+   "value": 49.1,
+   "unit": "%",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "April to September 2026",
+   "excerpt": "operating profit increased by 49.1% to 216.5 billion yen",
+   "locator": "Page 3"
+  },
+  {
+   "id": "refund",
+   "label": "U.S. tariff refund booked in the first half of FY27",
+   "value": 300,
+   "unit": "$M",
+   "source_id": "src-explain",
+   "decimals": 0,
+   "period": "April to June 2026",
+   "excerpt": "We recorded approximately 300 million U.S. dollars as a reduction of cost of sales in connection with refunds of IEEPA tariffs during the first quarter",
+   "locator": "Page 3"
+  },
+  {
+   "id": "fx_op",
+   "label": "Effect of exchange rates on operating profit, first half of FY27",
+   "value": 22.2,
+   "unit": "¥B",
+   "source_id": "src-explain",
+   "decimals": 0,
+   "period": "April to September 2026",
+   "excerpt": "Effect of changes in foreign exchange rates on operating profit: approx. + 22.2 billion yen",
+   "locator": "Page 8"
+  },
+  {
+   "id": "s2soft_h1",
+   "label": "Switch 2 software units, April to September 2026",
+   "value": 24.49,
+   "unit": "million",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "April to September 2026",
+   "excerpt": "Nintendo Switch 2 software sales increased by 18.8% year-on-year to 24.49 million units",
+   "locator": "Page 5"
+  },
+  {
+   "id": "s1soft_h1",
+   "label": "Switch software units, April to September 2026",
+   "value": 65.73,
+   "unit": "million",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "April to September 2026",
+   "excerpt": "Nintendo Switch software sales increased by 6.8% year-on-year to 65.73 million units",
+   "locator": "Page 5"
+  },
+  {
+   "id": "s2soft_h1p",
+   "label": "Switch 2 software units, April to September 2025",
+   "value": 20.62,
+   "unit": "million",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "April to September 2025",
+   "excerpt": "Nintendo Switch 2 20.62 mil units 24.49 mil units +18.8 %",
+   "locator": "Page 5, Software, column FY26/Q1-Q2"
+  },
+  {
+   "id": "s1soft_h1p",
+   "label": "Switch software units, April to September 2025",
+   "value": 61.56,
+   "unit": "million",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "April to September 2025",
+   "excerpt": "Nintendo Switch 61.56 mil units 65.73 mil units +6.8 %",
+   "locator": "Page 5, Software, column FY26/Q1-Q2"
+  },
+  {
+   "id": "h1p_games",
+   "label": "Game units on both systems, April to September 2025",
+   "value": 82.18,
+   "unit": "million",
+   "decimals": 1,
+   "period": "April to September 2025",
+   "source_id": "src-calc",
+   "calc": "s2soft_h1p + s1soft_h1p",
+   "derived_from": [
+    "s2soft_h1p",
+    "s1soft_h1p"
+   ]
+  },
+  {
+   "id": "h1_games",
+   "label": "Game units on both systems, April to September 2026",
+   "value": 90.22,
+   "unit": "million",
+   "decimals": 1,
+   "period": "April to September 2026",
+   "source_id": "src-calc",
+   "calc": "s2soft_h1 + s1soft_h1",
+   "derived_from": [
+    "s2soft_h1",
+    "s1soft_h1"
+   ]
+  },
+  {
+   "id": "h1_rise",
+   "label": "Rise in game units, April to September, 2026 on 2025",
+   "value": 8.04,
+   "unit": "million",
+   "decimals": 1,
+   "period": "April to September 2026",
+   "source_id": "src-calc",
+   "calc": "h1_games - h1p_games",
+   "derived_from": [
+    "h1_games",
+    "h1p_games"
+   ]
+  },
+  {
+   "id": "ttm_games",
+   "label": "Game units on both systems, October 2025 to September 2026",
+   "value": 193.66,
+   "unit": "million",
+   "decimals": 0,
+   "period": "October 2025 to September 2026",
+   "source_id": "src-calc",
+   "calc": "sw26m - h1p_games + h1_games",
+   "derived_from": [
+    "sw26m",
+    "h1p_games",
+    "h1_games"
+   ]
+  },
+  {
+   "id": "old_share",
+   "label": "Share of first-half software units made for the original Switch",
+   "value": 72.9,
+   "unit": "%",
+   "source_id": "src-calc",
+   "decimals": 0,
+   "period": "April to September 2026",
+   "calc": "s1soft_h1 / (s2soft_h1 + s1soft_h1) * 100",
+   "derived_from": [
+    "s1soft_h1",
+    "s2soft_h1"
+   ]
+  },
+  {
+   "id": "soft_mix",
+   "label": "Software share of platform sales, first half FY27",
+   "value": 45.5,
+   "unit": "%",
+   "source_id": "src-calc",
+   "decimals": 1,
+   "period": "April to September 2026",
+   "calc": "100 - hw_mix",
+   "derived_from": [
+    "hw_mix"
+   ]
+  },
+  {
+   "id": "soft_mixp",
+   "label": "Software share of platform sales, first half FY26",
+   "value": 26.8,
+   "unit": "%",
+   "source_id": "src-calc",
+   "decimals": 1,
+   "period": "April to September 2025",
+   "calc": "100 - hw_mixp",
+   "derived_from": [
+    "hw_mixp"
+   ]
+  },
+  {
+   "id": "hw_mix",
+   "label": "Hardware share of platform sales, first half FY27",
+   "value": 54.5,
+   "unit": "%",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "April to September 2026",
+   "excerpt": "Proportion of hardware sales*1 73.2 % 54.5 % -18.7 pt. ... *1 Proportion of sales to total dedicated video game platform sales",
+   "locator": "Page 7, column FY27/Q1-Q2"
+  },
+  {
+   "id": "hw_mixp",
+   "label": "Hardware share of platform sales, first half FY26",
+   "value": 73.2,
+   "unit": "%",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "April to September 2025",
+   "excerpt": "Proportion of hardware sales*1 73.2 % 54.5 % -18.7 pt. ... *1 Proportion of sales to total dedicated video game platform sales",
+   "locator": "Page 7, column FY26/Q1-Q2"
+  },
+  {
+   "id": "comp_cost",
+   "label": "Component price and tariff cost in the FY27 forecast",
+   "value": 100.0,
+   "unit": "¥B",
+   "source_id": "src-explain",
+   "decimals": 0,
+   "period": "FY27",
+   "excerpt": "An impact of approximately 100.0 billion yen due to rising component prices, particularly for memory, and tariff measures has been factored into cost of sales",
+   "locator": "Page 10"
+  },
+  {
+   "id": "op27",
+   "label": "Operating profit forecast, FY27",
+   "value": 370.0,
+   "unit": "¥B",
+   "source_id": "src-explain",
+   "decimals": 0,
+   "period": "FY27",
+   "excerpt": "Operating profit 360.1 bn yen 370.0 bn yen +2.7 %",
+   "locator": "Page 10"
+  },
+  {
+   "id": "sales27",
+   "label": "Net sales forecast, FY27",
+   "value": 2050.0,
+   "unit": "¥B",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "FY27",
+   "excerpt": "Net sales 2,313.0 bn yen 2,050.0 bn yen -11.4 %",
+   "locator": "Page 10, column FY27 (Forecast)"
+  },
+  {
+   "id": "fc_hw",
+   "label": "Switch 2 console forecast, FY27",
+   "value": 16.5,
+   "unit": "million",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "FY27",
+   "excerpt": "Hardware 19.86 mil units 16.50 mil units -16.9 %",
+   "locator": "Page 11, Nintendo Switch 2, column FY27 (Forecast)"
+  },
+  {
+   "id": "hw26",
+   "label": "Switch 2 consoles sold, FY26",
+   "value": 19.86,
+   "unit": "million",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "FY26",
+   "excerpt": "Hardware 19.86 mil units 16.50 mil units -16.9 %",
+   "locator": "Page 11, Nintendo Switch 2, column FY26 (Actual)"
+  },
+  {
+   "id": "fc_s2sw",
+   "label": "Switch 2 software forecast, FY27, excluding bundles",
+   "value": 60.0,
+   "unit": "million",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "FY27",
+   "excerpt": "Software 48.71 mil units*1 60.00 mil units*2 +23.2 % ... *2 Forecasted software sales units do not include the quantity bundled with hardware or other products during the fiscal year.",
+   "locator": "Page 11, Nintendo Switch 2, column FY27 (Forecast)"
+  },
+  {
+   "id": "fc_s1sw",
+   "label": "Switch software forecast, FY27, excluding bundles",
+   "value": 105.0,
+   "unit": "million",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "FY27",
+   "excerpt": "Software 136.91 mil units*1 105.00 mil units*2 -23.3 % ... *2 Forecasted software sales units do not include the quantity bundled with hardware or other products during the fiscal year.",
+   "locator": "Page 11, Nintendo Switch, column FY27 (Forecast)"
+  },
+  {
+   "id": "s2swm",
+   "label": "Switch 2 software units, FY26, including bundles",
+   "value": 48.71,
+   "unit": "million",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "FY26",
+   "excerpt": "Software 48.71 mil units*1 60.00 mil units*2 +23.2 % ... *1 FY26 software sales units include software bundled with hardware or other products",
+   "locator": "Page 11, Nintendo Switch 2, column FY26 (Actual)"
+  },
+  {
+   "id": "s1swm",
+   "label": "Switch software units, FY26, including bundles",
+   "value": 136.91,
+   "unit": "million",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "FY26",
+   "excerpt": "Software 136.91 mil units*1 105.00 mil units*2 -23.3 % ... *1 FY26 software sales units include software bundled with hardware or other products",
+   "locator": "Page 11, Nintendo Switch, column FY26 (Actual)"
+  },
+  {
+   "id": "bun2",
+   "label": "Bundled Switch 2 software units, FY26",
+   "value": 12.6,
+   "unit": "million",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "FY26",
+   "excerpt": "approx. 12.60 million units of Nintendo Switch 2 software and 0.96 million units of Nintendo Switch software",
+   "locator": "Page 11, note 1"
+  },
+  {
+   "id": "bun1",
+   "label": "Bundled Switch software units, FY26",
+   "value": 0.96,
+   "unit": "million",
+   "source_id": "src-explain",
+   "decimals": 2,
+   "period": "FY26",
+   "excerpt": "approx. 12.60 million units of Nintendo Switch 2 software and 0.96 million units of Nintendo Switch software",
+   "locator": "Page 11, note 1"
+  },
+  {
+   "id": "paid26",
+   "label": "Software units sold outside bundles, FY26",
+   "value": 172.06,
+   "unit": "million",
+   "source_id": "src-calc",
+   "decimals": 0,
+   "period": "FY26",
+   "calc": "s2swm + s1swm - bun2 - bun1",
+   "derived_from": [
+    "s2swm",
+    "s1swm",
+    "bun2",
+    "bun1"
+   ]
+  },
+  {
+   "id": "paid27",
+   "label": "Software units forecast outside bundles, FY27",
+   "value": 165.0,
+   "unit": "million",
+   "source_id": "src-calc",
+   "decimals": 0,
+   "period": "FY27",
+   "calc": "fc_s2sw + fc_s1sw",
+   "derived_from": [
+    "fc_s2sw",
+    "fc_s1sw"
+   ]
+  },
+  {
+   "id": "h2_need",
+   "label": "Switch 2 consoles needed from October to March to meet the forecast",
+   "value": 10.01,
+   "unit": "million",
+   "source_id": "src-calc",
+   "decimals": 1,
+   "period": "second half FY27",
+   "calc": "fc_hw - hw_h1_27",
+   "derived_from": [
+    "fc_hw",
+    "hw_h1_27"
+   ]
+  },
+  {
+   "id": "h2_last",
+   "label": "Switch 2 consoles sold from October 2025 to March 2026",
+   "value": 9.5,
+   "unit": "million",
+   "source_id": "src-calc",
+   "decimals": 1,
+   "period": "second half FY26",
+   "calc": "hw26 - hw_h1_26",
+   "derived_from": [
+    "hw26",
+    "hw_h1_26"
+   ]
+  },
+  {
+   "id": "hw_q3",
+   "label": "Switch 2 consoles sold from October to December 2025",
+   "value": 7.01,
+   "unit": "million",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "October to December 2025",
+   "excerpt": "7.01",
+   "locator": "Page 5, chart Hardware Quarterly Unit Sales Trends, column FY26/Q3, Nintendo Switch 2",
+   "excerpt_from": "image"
+  },
+  {
+   "id": "q3_need",
+   "label": "Switch 2 consoles needed from October to December 2026",
+   "value": 7.39,
+   "unit": "million",
+   "decimals": 1,
+   "period": "October to December 2026",
+   "source_id": "src-calc",
+   "calc": "h2_need * hw_q3 / h2_last",
+   "derived_from": [
+    "h2_need",
+    "hw_q3",
+    "h2_last"
+   ],
+   "assumptions": [
+    "October to December brings the same share of the October to March sales as a year earlier"
+   ]
+  },
+  {
+   "id": "fx",
+   "label": "Exchange rate assumed in the FY27 forecast, yen per U.S. dollar",
+   "value": 150,
+   "unit": "yen",
+   "source_id": "src-explain",
+   "decimals": 0,
+   "period": "FY27",
+   "excerpt": "Assumed exchange rates are 150 yen per U.S. dollar and 175 yen per euro",
+   "locator": "Page 10"
+  },
+  {
+   "id": "price_old",
+   "label": "Switch 2 U.S. list price before September 2026",
+   "value": 449.99,
+   "unit": "$",
+   "source_id": "src-price",
+   "decimals": 2,
+   "excerpt": "Nintendo Switch 2 $449.99 $499.99",
+   "locator": "United States table, column Current Price; revised prices effective September 1, 2026",
+   "period": "until August 2026"
+  },
+  {
+   "id": "price_new",
+   "label": "Switch 2 U.S. list price from September 2026",
+   "value": 499.99,
+   "unit": "$",
+   "source_id": "src-price",
+   "decimals": 2,
+   "excerpt": "Nintendo Switch 2 $449.99 $499.99",
+   "locator": "United States table, column Revised Price; effective September 1, 2026",
+   "period": "from September 2026"
+  },
+  {
+   "id": "ps5",
+   "label": "PS5 with a disc drive, U.S. recommended retail price",
+   "value": 649.99,
+   "unit": "$",
+   "source_id": "src-ps",
+   "decimals": 2,
+   "excerpt": "$649.99",
+   "locator": "U.S. list, PS5",
+   "period": "from April 2026, announced in March 2026"
+  },
+  {
+   "id": "ps5_dig",
+   "label": "PS5 Digital Edition, U.S. recommended retail price",
+   "value": 599.99,
+   "unit": "$",
+   "source_id": "src-ps",
+   "decimals": 2,
+   "period": "from April 2026, announced in March 2026",
+   "excerpt": "$599.99",
+   "locator": "U.S. list, PS5 Digital Edition"
+  },
+  {
+   "id": "ps_gap",
+   "label": "Price gap to the PS5 with a disc drive",
+   "value": 150.0,
+   "unit": "$",
+   "source_id": "src-calc",
+   "decimals": 0,
+   "calc": "ps5 - price_new",
+   "derived_from": [
+    "ps5",
+    "price_new"
+   ]
+  },
+  {
+   "id": "ps_gap_dig",
+   "label": "Price gap to the PS5 Digital Edition",
+   "value": 100.0,
+   "unit": "$",
+   "source_id": "src-calc",
+   "decimals": 0,
+   "calc": "ps5_dig - price_new",
+   "derived_from": [
+    "ps5_dig",
+    "price_new"
+   ]
+  },
+  {
+   "id": "cut",
+   "label": "The price cut tested, equal to the September 2026 U.S. rise, applied to every region",
+   "value": 50.0,
+   "unit": "$",
+   "source_id": "src-calc",
+   "decimals": 0,
+   "calc": "price_new - price_old",
+   "derived_from": [
+    "price_new",
+    "price_old"
+   ]
+  },
+  {
+   "id": "mau",
+   "label": "PlayStation monthly active users, September 2026",
+   "value": 127,
+   "unit": "million",
+   "source_id": "src-sony",
+   "decimals": 0,
+   "period": "September 2026",
+   "excerpt": "Monthly Active Users ¹² 123 119 133 126 125 127 ... Monthly Active Users is an estimated total number of unique accounts that played games or used services online on PlayStation during the last month of the quarter",
+   "locator": "Page 11, column FY26 Q2 (July to September 2026), and note 12"
+  },
+  {
+   "id": "mau_p",
+   "label": "PlayStation monthly active users, September 2025",
+   "value": 119,
+   "unit": "million",
+   "source_id": "src-sony",
+   "decimals": 0,
+   "period": "September 2025",
+   "excerpt": "Monthly Active Users ¹² 123 119 133 126 125 127 ... Monthly Active Users is an estimated total number of unique accounts that played games or used services online on PlayStation during the last month of the quarter",
+   "locator": "Page 11, column FY25 Q2 (July to September 2025), and note 12"
+  },
+  {
+   "id": "ps5_q1p",
+   "label": "PS5 consoles sold, April to June 2025",
+   "value": 2.5,
+   "unit": "million",
+   "source_id": "src-sony",
+   "decimals": 1,
+   "period": "April to June 2025",
+   "excerpt": "PlayStation®5 hardware ⁸ 2.5 4.0 ⁹ 7.9 ⁹ 1.5 16.0 1.6 2.6",
+   "locator": "Page 11, PlayStation®5 hardware and software unit sales, million units, column FY25 Q1"
+  },
+  {
+   "id": "ps5_q2p",
+   "label": "PS5 consoles sold, July to September 2025",
+   "value": 4.0,
+   "unit": "million",
+   "source_id": "src-sony",
+   "decimals": 1,
+   "period": "July to September 2025",
+   "excerpt": "PlayStation®5 hardware ⁸ 2.5 4.0 ⁹ 7.9 ⁹ 1.5 16.0 1.6 2.6",
+   "locator": "Page 11, PlayStation®5 hardware and software unit sales, million units, column FY25 Q2"
+  },
+  {
+   "id": "ps5_q1",
+   "label": "PS5 consoles sold, April to June 2026",
+   "value": 1.6,
+   "unit": "million",
+   "source_id": "src-sony",
+   "decimals": 1,
+   "period": "April to June 2026",
+   "excerpt": "PlayStation®5 hardware ⁸ 2.5 4.0 ⁹ 7.9 ⁹ 1.5 16.0 1.6 2.6",
+   "locator": "Page 11, PlayStation®5 hardware and software unit sales, million units, column FY26 Q1"
+  },
+  {
+   "id": "ps5_q2",
+   "label": "PS5 consoles sold, July to September 2026",
+   "value": 2.6,
+   "unit": "million",
+   "source_id": "src-sony",
+   "decimals": 1,
+   "period": "July to September 2026",
+   "excerpt": "PlayStation®5 hardware ⁸ 2.5 4.0 ⁹ 7.9 ⁹ 1.5 16.0 1.6 2.6",
+   "locator": "Page 11, PlayStation®5 hardware and software unit sales, million units, column FY26 Q2"
+  },
+  {
+   "id": "ps5_h1p",
+   "label": "PS5 consoles sold, April to September 2025",
+   "value": 6.5,
+   "unit": "million",
+   "decimals": 1,
+   "period": "April to September 2025",
+   "source_id": "src-calc",
+   "calc": "ps5_q1p + ps5_q2p",
+   "derived_from": [
+    "ps5_q1p",
+    "ps5_q2p"
+   ]
+  },
+  {
+   "id": "ps5_h1",
+   "label": "PS5 consoles sold, April to September 2026",
+   "value": 4.2,
+   "unit": "million",
+   "decimals": 1,
+   "period": "April to September 2026",
+   "source_id": "src-calc",
+   "calc": "ps5_q1 + ps5_q2",
+   "derived_from": [
+    "ps5_q1",
+    "ps5_q2"
+   ]
+  },
+  {
+   "id": "dig26",
+   "label": "Digital sales, FY26",
+   "value": 407.6,
+   "unit": "¥B",
+   "source_id": "src-fy26",
+   "decimals": 1,
+   "period": "FY26",
+   "excerpt": "Digital sales*1 326.0 bn yen 407.6 bn yen +25.0 % ... *1 Sales of downloadable versions of packaged software, download-only software, add-on content and Nintendo Switch Online, etc.",
+   "locator": "Page 6, Digital Sales, column FY26"
+  },
+  {
+   "id": "digsh",
+   "label": "Digital share of software sales, FY26",
+   "value": 54.6,
+   "unit": "%",
+   "source_id": "src-fy26",
+   "decimals": 1,
+   "period": "FY26",
+   "excerpt": "Proportion of digital sales*2 53.5 % 54.6 % +1.1 pt. ... *2 Proportion to total dedicated video game platform software sales",
+   "locator": "Page 6, Digital Sales, column FY26"
+  },
+  {
+   "id": "dlsh",
+   "label": "Downloadable versions of packaged games, share of digital sales, FY26",
+   "value": 52.2,
+   "unit": "%",
+   "source_id": "src-fy26",
+   "decimals": 1,
+   "period": "FY26",
+   "excerpt": "407.6 54.6% 52.2%",
+   "locator": "Page 25, FY26 row across the three tables; the last figure is Proportion of Downloadable Versions of Packaged Software Sales"
+  },
+  {
+   "id": "yen_game",
+   "label": "Nintendo sales per game sold outside bundles, FY26",
+   "value": 3206,
+   "unit": "yen",
+   "source_id": "src-calc",
+   "decimals": 0,
+   "period": "FY26",
+   "calc": "(dig26 / (digsh / 100) - dig26 + dig26 * dlsh / 100) / paid26 * 1000",
+   "derived_from": [
+    "dig26",
+    "digsh",
+    "dlsh",
+    "paid26"
+   ],
+   "basis": "packaged and downloadable game sales divided by games sold outside bundles",
+   "assumptions": [
+    "Software sales that are not digital are packaged game sales",
+    "Memberships, add-on content and download-only games are left out",
+    "Bundled copies bring no software sales, as Nintendo books them as hardware",
+    "Games from other publishers count at the net amount Nintendo books"
+   ]
+  },
+  {
+   "id": "gain_units",
+   "label": "Games by which FY26 fell short of the FY24 rate",
+   "value": 12.51,
+   "unit": "million",
+   "source_id": "src-calc",
+   "decimals": 0,
+   "period": "FY26",
+   "calc": "(g24 - g26) * pf26",
+   "derived_from": [
+    "g24",
+    "g26",
+    "pf26"
+   ],
+   "assumptions": [
+    "Both yearly rates include bundled copies"
+   ]
+  },
+  {
+   "id": "gain",
+   "label": "Extra yearly sales",
+   "value": 40.1,
+   "unit": "¥B",
+   "source_id": "src-calc",
+   "decimals": 0,
+   "period": "per year",
+   "estimate": true,
+   "calc": "gain_units * yen_game / 1000",
+   "derived_from": [
+    "gain_units",
+    "yen_game"
+   ],
+   "basis": "at the FY24 rate and FY26 sales per game",
+   "assumptions": [
+    "Games per player return to the FY24 rate, with as many yearly players as in FY26",
+    "Extra games earn the FY26 average per game",
+    "Bundled copies count as games but bring no game sales, so the gain is higher without them",
+    "Sales, before development and marketing costs, which are not estimated"
+   ]
+  },
+  {
+   "id": "gain_share",
+   "label": "Extra yearly sales as a share of forecast FY27 net sales",
+   "value": 1.96,
+   "unit": "%",
+   "decimals": 0,
+   "period": "FY27",
+   "source_id": "src-calc",
+   "calc": "gain / sales27 * 100",
+   "derived_from": [
+    "gain",
+    "sales27"
+   ]
+  },
+  {
+   "id": "dig_h1p",
+   "label": "Digital sales, April to September 2025",
+   "value": 155.5,
+   "unit": "¥B",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "April to September 2025",
+   "excerpt": "155.5 54.5% 46.3%",
+   "locator": "Page 14, Digital Sales, FY26 row for Q1 and Q2 together, table Digital Sales; pages 6 and 7 give the first two as well"
+  },
+  {
+   "id": "digsh_h1p",
+   "label": "Digital share of software sales, April to September 2025",
+   "value": 54.5,
+   "unit": "%",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "April to September 2025",
+   "excerpt": "155.5 54.5% 46.3%",
+   "locator": "Page 14, Digital Sales, FY26 row for Q1 and Q2 together, table Proportion of Digital Sales; pages 6 and 7 give the first two as well"
+  },
+  {
+   "id": "dlsh_h1p",
+   "label": "Downloadable versions of packaged games, share of digital sales, April to September 2025",
+   "value": 46.3,
+   "unit": "%",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "April to September 2025",
+   "excerpt": "155.5 54.5% 46.3%",
+   "locator": "Page 14, Digital Sales, FY26 row for Q1 and Q2 together, table Proportion of Downloadable Versions of Packaged Software Sales; pages 6 and 7 give the first two as well"
+  },
+  {
+   "id": "games_yen_h1p",
+   "label": "Sales of packaged games and their downloadable versions, April to September 2025",
+   "value": 201.82,
+   "unit": "¥B",
+   "decimals": 1,
+   "period": "April to September 2025",
+   "source_id": "src-calc",
+   "calc": "dig_h1p / (digsh_h1p / 100) - dig_h1p + dig_h1p * dlsh_h1p / 100",
+   "derived_from": [
+    "dig_h1p",
+    "digsh_h1p",
+    "dlsh_h1p"
+   ]
+  },
+  {
+   "id": "dig_h1",
+   "label": "Digital sales, April to September 2026",
+   "value": 249.6,
+   "unit": "¥B",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "April to September 2026",
+   "excerpt": "249.6 60.7% 59.2%",
+   "locator": "Page 14, Digital Sales, FY27 row for Q1 and Q2 together, table Digital Sales; pages 6 and 7 give the first two as well"
+  },
+  {
+   "id": "digsh_h1",
+   "label": "Digital share of software sales, April to September 2026",
+   "value": 60.7,
+   "unit": "%",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "April to September 2026",
+   "excerpt": "249.6 60.7% 59.2%",
+   "locator": "Page 14, Digital Sales, FY27 row for Q1 and Q2 together, table Proportion of Digital Sales; pages 6 and 7 give the first two as well"
+  },
+  {
+   "id": "dlsh_h1",
+   "label": "Downloadable versions of packaged games, share of digital sales, April to September 2026",
+   "value": 59.2,
+   "unit": "%",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "April to September 2026",
+   "excerpt": "249.6 60.7% 59.2%",
+   "locator": "Page 14, Digital Sales, FY27 row for Q1 and Q2 together, table Proportion of Downloadable Versions of Packaged Software Sales; pages 6 and 7 give the first two as well"
+  },
+  {
+   "id": "games_yen_h1",
+   "label": "Sales of packaged games and their downloadable versions, April to September 2026",
+   "value": 309.37,
+   "unit": "¥B",
+   "decimals": 1,
+   "period": "April to September 2026",
+   "source_id": "src-calc",
+   "calc": "dig_h1 / (digsh_h1 / 100) - dig_h1 + dig_h1 * dlsh_h1 / 100",
+   "derived_from": [
+    "dig_h1",
+    "digsh_h1",
+    "dlsh_h1"
+   ]
+  },
+  {
+   "id": "ttm_yen",
+   "label": "Game sales in the year to September 2026 above FY26",
+   "value": 107.55,
+   "unit": "¥B",
+   "decimals": 0,
+   "period": "October 2025 to September 2026",
+   "source_id": "src-calc",
+   "calc": "games_yen_h1 - games_yen_h1p",
+   "derived_from": [
+    "games_yen_h1",
+    "games_yen_h1p"
+   ],
+   "assumptions": [
+    "The two years share October 2025 to March 2026, so they differ only by April to September",
+    "Same kinds of sales as the FY26 sales per game: no bundled copies, memberships, add-ons or download-only games",
+    "In yen as published: the average rate moved from 145.98 to 159.29 yen per dollar and the share of Nintendo games in software sales from 67.2% to 76.6%"
+   ]
+  },
+  {
+   "id": "back_share",
+   "label": "Share of the FY24 to FY26 gap closed by September 2026",
+   "value": 64.3,
+   "unit": "%",
+   "decimals": 0,
+   "period": "October 2025 to September 2026",
+   "source_id": "src-calc",
+   "calc": "h1_rise / gain_units * 100",
+   "derived_from": [
+    "h1_rise",
+    "gain_units"
+   ]
+  },
+  {
+   "id": "cut_cost",
+   "label": "Yearly cost of the cut",
+   "value": 123.75,
+   "unit": "¥B",
+   "source_id": "src-calc",
+   "decimals": 0,
+   "period": "per year",
+   "estimate": true,
+   "calc": "fc_hw * cut * fx / 1000",
+   "derived_from": [
+    "fc_hw",
+    "cut",
+    "fx"
+   ],
+   "basis": "{cut} a console in every region, FY27 forecast, {fx} per dollar",
+   "assumptions": [
+    "The same cut in every region",
+    "No extra consoles sold",
+    "Retail margins unchanged, so Nintendo bears the whole cut"
+   ]
+  },
+  {
+   "id": "rise_gain",
+   "label": "Yearly gain from a further {cut} rise",
+   "value": 123.75,
+   "unit": "¥B",
+   "decimals": 0,
+   "period": "per year",
+   "source_id": "src-calc",
+   "calc": "cut_cost",
+   "derived_from": [
+    "cut_cost"
+   ],
+   "basis": "same size and terms as the yearly cost of the cut, if no console sales are lost",
+   "assumptions": [
+    "The same rise in every region",
+    "No console sales are lost",
+    "Retail margins unchanged, so Nintendo keeps the whole rise"
+   ]
+  },
+  {
+   "id": "cut_share",
+   "label": "Price cut as a share of forecast profit",
+   "value": 33.4,
+   "unit": "%",
+   "source_id": "src-calc",
+   "decimals": 0,
+   "period": "FY27",
+   "calc": "cut_cost / op27 * 100",
+   "derived_from": [
+    "cut_cost",
+    "op27"
+   ]
+  },
+  {
+   "id": "cut_games",
+   "label": "Games needed to match the price cut",
+   "value": 38.6,
+   "unit": "M",
+   "source_id": "src-calc",
+   "decimals": 0,
+   "period": "per year",
+   "calc": "cut_cost / yen_game * 1000",
+   "derived_from": [
+    "cut_cost",
+    "yen_game"
+   ]
+  },
+  {
+   "source_id": "src-calc",
+   "id": "back_yen",
+   "label": "Part of the extra yearly sales already back by September 2026",
+   "value": 25.8,
+   "unit": "¥B",
+   "decimals": 0,
+   "period": "October 2025 to September 2026",
+   "calc": "h1_rise * yen_game / 1000",
+   "derived_from": [
+    "h1_rise",
+    "yen_game"
+   ],
+   "assumptions": [
+    "The games regained are valued at FY26 sales per game, as the extra yearly sales are"
+   ]
+  },
+  {
+   "id": "bun24",
+   "label": "Bundled software units, FY24",
+   "value": 2.85,
+   "unit": "million",
+   "source_id": "src-fy24",
+   "decimals": 2,
+   "period": "FY24",
+   "excerpt": "Software sales units for FY24 include the quantity bundled with hardware or other products (2.85 million units).",
+   "locator": "Page 8, note"
+  },
+  {
+   "id": "bun2_h1p",
+   "label": "Bundled Switch 2 software units, April to September 2025",
+   "value": 8.1,
+   "unit": "million",
+   "source_id": "src-h1p",
+   "decimals": 1,
+   "period": "April to September 2025",
+   "excerpt": "approx. 8.10 million units of Nintendo Switch 2 software and 0.25 million units of Nintendo Switch software",
+   "locator": "Page 9, note 2"
+  },
+  {
+   "id": "bun1_h1p",
+   "label": "Bundled Switch software units, April to September 2025",
+   "value": 0.25,
+   "unit": "million",
+   "source_id": "src-h1p",
+   "decimals": 2,
+   "period": "April to September 2025",
+   "excerpt": "approx. 8.10 million units of Nintendo Switch 2 software and 0.25 million units of Nintendo Switch software",
+   "locator": "Page 9, note 2"
+  },
+  {
+   "id": "bun2_h1",
+   "label": "Bundled Switch 2 software units, April to September 2026",
+   "value": 1.05,
+   "unit": "million",
+   "source_id": "src-explain",
+   "decimals": 2,
+   "period": "April to September 2026",
+   "excerpt": "approximately 1.05 million units of Nintendo Switch 2 software and 0.40 million units of Nintendo Switch software",
+   "locator": "Page 11, note 2"
+  },
+  {
+   "id": "bun1_h1",
+   "label": "Bundled Switch software units, April to September 2026",
+   "value": 0.4,
+   "unit": "million",
+   "source_id": "src-explain",
+   "decimals": 1,
+   "period": "April to September 2026",
+   "excerpt": "approximately 1.05 million units of Nintendo Switch 2 software and 0.40 million units of Nintendo Switch software",
+   "locator": "Page 11, note 2"
+  },
+  {
+   "id": "g24x",
+   "label": "Games sold per yearly player outside bundles, FY24",
+   "value": 1.51,
+   "unit": "",
+   "source_id": "src-calc",
+   "decimals": 2,
+   "period": "FY24",
+   "calc": "(sw24 / 100 - bun24) / pf24",
+   "derived_from": [
+    "sw24",
+    "bun24",
+    "pf24"
+   ]
+  },
+  {
+   "id": "ttm_bun",
+   "label": "Bundled software units, October 2025 to September 2026",
+   "value": 6.66,
+   "unit": "million",
+   "source_id": "src-calc",
+   "decimals": 1,
+   "period": "October 2025 to September 2026",
+   "calc": "bun2 + bun1 - bun2_h1p - bun1_h1p + bun2_h1 + bun1_h1",
+   "derived_from": [
+    "bun2",
+    "bun1",
+    "bun2_h1p",
+    "bun1_h1p",
+    "bun2_h1",
+    "bun1_h1"
+   ]
+  },
+  {
+   "id": "g_ttmx",
+   "label": "Games sold per yearly player outside bundles, year to September 2026",
+   "value": 1.45,
+   "unit": "",
+   "source_id": "src-calc",
+   "decimals": 2,
+   "period": "October 2025 to September 2026",
+   "calc": "(ttm_games - ttm_bun) / pl26",
+   "derived_from": [
+    "ttm_games",
+    "ttm_bun",
+    "pl26"
+   ]
+  },
+  {
+   "id": "gain_x",
+   "label": "Extra yearly sales without bundled copies",
+   "value": 74.5,
+   "unit": "¥B",
+   "source_id": "src-calc",
+   "decimals": 0,
+   "period": "per year",
+   "calc": "(g24x - g26x) * pf26 * yen_game / 1000",
+   "derived_from": [
+    "g24x",
+    "g26x",
+    "pf26",
+    "yen_game"
+   ],
+   "estimate": true,
+   "basis": "at the FY24 rate",
+   "assumptions": [
+    "Games per player outside bundles return to the FY24 rate, with as many yearly players as in FY26",
+    "Extra games earn the FY26 average per game",
+    "Sales, before development and marketing costs, which are not estimated"
+   ]
+  },
+  {
+   "source_id": "src-calc",
+   "id": "s2_rise",
+   "label": "Rise in Switch 2 game units, April to September, 2026 on 2025",
+   "value": 3.87,
+   "unit": "million",
+   "decimals": 1,
+   "period": "April to September 2026",
+   "calc": "s2soft_h1 - s2soft_h1p",
+   "derived_from": [
+    "s2soft_h1",
+    "s2soft_h1p"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-units",
+   "kind": "web",
+   "name": "Nintendo, Dedicated Video Game Sales Units, September 2026",
+   "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html",
+   "tier": "T1",
+   "accessed": "2026-12-22"
+  },
+  {
+   "id": "src-titles",
+   "kind": "web",
+   "name": "Nintendo, Top Selling Title Sales Units, September 2026",
+   "url": "https://www.nintendo.co.jp/ir/en/finance/software/switch.html",
+   "tier": "T1",
+   "accessed": "2026-12-22"
+  },
+  {
+   "id": "src-explain",
+   "kind": "web",
+   "name": "Nintendo, Financial Results Explanatory Material, November 2026",
+   "url": "https://www.nintendo.co.jp/ir/pdf/2026/261105_3e.pdf",
+   "tier": "T1",
+   "accessed": "2026-12-22"
+  },
+  {
+   "id": "src-brief",
+   "kind": "web",
+   "name": "Nintendo, Corporate Management Policy Briefing, November 2026",
+   "url": "https://www.nintendo.co.jp/ir/pdf/2026/261106e.pdf",
+   "tier": "T1",
+   "accessed": "2026-12-22"
+  },
+  {
+   "id": "src-qa",
+   "kind": "web",
+   "name": "Nintendo, Briefing Q&A Summary, November 2026",
+   "url": "https://www.nintendo.co.jp/ir/pdf/2026/261106_2e.pdf",
+   "tier": "T1",
+   "accessed": "2026-12-22"
+  },
+  {
+   "id": "src-fy26",
+   "kind": "web",
+   "name": "Nintendo, Financial Results Explanatory Material, May 2026",
+   "url": "https://www.nintendo.co.jp/ir/pdf/2026/260508_4e.pdf",
+   "tier": "T1",
+   "accessed": "2026-12-22"
+  },
+  {
+   "id": "src-fy24",
+   "kind": "web",
+   "name": "Nintendo, Financial Results Explanatory Material, May 2024",
+   "url": "https://www.nintendo.co.jp/ir/pdf/2024/240507_3e.pdf",
+   "tier": "T1",
+   "accessed": "2026-12-22"
+  },
+  {
+   "id": "src-h1p",
+   "kind": "web",
+   "name": "Nintendo, Financial Results Explanatory Material, November 2025",
+   "url": "https://www.nintendo.co.jp/ir/pdf/2025/251104_4e.pdf",
+   "tier": "T1",
+   "accessed": "2026-12-22"
+  },
+  {
+   "id": "src-hist",
+   "kind": "web",
+   "name": "Nintendo, Consolidated Statements of Income Transition, March 2026",
+   "url": "https://www.nintendo.co.jp/ir/finance/historical_data/xls/consolidated_pl_e2603.xls",
+   "tier": "T1",
+   "accessed": "2026-12-22"
+  },
+  {
+   "id": "src-sales",
+   "kind": "web",
+   "name": "Nintendo, Consolidated Sales Transition by Region, March 2026",
+   "url": "https://www.nintendo.co.jp/ir/finance/historical_data/xls/consolidated_sales_e2603.xlsx",
+   "tier": "T1",
+   "accessed": "2026-12-22"
+  },
+  {
+   "id": "src-price",
+   "kind": "web",
+   "name": "Nintendo, Notice Regarding Price Revisions, May 2026",
+   "url": "https://www.nintendo.co.jp/corporate/release/en/2026/260508.html",
+   "tier": "T1",
+   "accessed": "2026-12-22"
+  },
+  {
+   "id": "src-sony",
+   "kind": "web",
+   "name": "Sony, Q2 FY2026 Supplemental Information, November 2026",
+   "url": "https://www.sony.com/en/SonyInfo/IR/library/er/pdf/26q2_supplement.pdf",
+   "tier": "T1",
+   "accessed": "2026-12-22"
+  },
+  {
+   "id": "src-ps",
+   "kind": "web",
+   "name": "PlayStation Blog, New Price Changes for PS5, March 2026",
+   "url": "https://blog.playstation.com/2026/03/27/new-price-changes-for-ps5-ps5-pro-and-playstation-portal-remote-player/",
+   "tier": "T1",
+   "accessed": "2026-12-22"
+  },
+  {
+   "id": "src-qa-may",
+   "kind": "web",
+   "name": "Nintendo, Results Briefing Q&A, May 2026 (in Japanese)",
+   "url": "https://www.nintendo.co.jp/ir/pdf/2026/260511.pdf",
+   "tier": "T1",
+   "accessed": "2026-12-22"
+  },
+  {
+   "id": "src-calc",
+   "kind": "derived",
+   "name": "Team analysis"
+  }
+ ]
+}

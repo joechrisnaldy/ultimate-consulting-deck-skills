@@ -1,0 +1,17 @@
+{
+  "kind": "what_changed",
+  "rows": [
+    {
+      "label": "Emission rules",
+      "from": "No limit",
+      "to": "Limits from 2030",
+      "why": "Announced by the harbour"
+    },
+    {
+      "label": "Board question",
+      "from": "Which ferries to refit",
+      "to": "Whether to own or lease",
+      "why": "To be confirmed with the board"
+    }
+  ]
+}

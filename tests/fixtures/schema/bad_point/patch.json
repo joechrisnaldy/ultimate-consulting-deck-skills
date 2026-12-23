@@ -1,0 +1,9 @@
+[
+  {
+    "op": "replace",
+    "path": "/slides/1/body/rows/0/1/point",
+    "value": {
+      "value": 3
+    }
+  }
+]

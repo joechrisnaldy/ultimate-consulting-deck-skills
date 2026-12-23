@@ -1,0 +1,32 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/qa/checkpoints/cp2",
+      "value": {
+        "answer": "  "
+      }
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/slides/-",
+      "value": {
+        "id": "spare",
+        "role": "backup",
+        "status": "filled",
+        "title": "One older ferry stays in harbour as a standby until both leased ferries have arrived",
+        "highlight": "standby",
+        "body": {
+          "kind": "band",
+          "text": "Keep one older ferry ready until the leased ferries sail"
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/qa/checkpoints/cp2"
+    }
+  ]
+]

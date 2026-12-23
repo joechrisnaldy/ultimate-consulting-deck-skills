@@ -1,0 +1,6 @@
+[
+  {
+    "op": "remove",
+    "path": "/storyline/exec_rows/0/section"
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "required": [
+    "kind",
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "stat_rows"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "point",
+          "label"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "point": {
+            "$ref": "#/$defs/point"
+          },
+          "label": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

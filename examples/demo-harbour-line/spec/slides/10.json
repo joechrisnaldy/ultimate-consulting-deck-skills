@@ -1,0 +1,21 @@
+{
+  "id": "s3-analysis",
+  "role": "content",
+  "section": "s3",
+  "status": "filled",
+  "title": "Three levers cover all six risks, and the grant and grid requests go first, in April 2026",
+  "source": "Source: Harbour Line Ferries case; team analysis",
+  "count_word": 3,
+  "body": {
+    "kind": "mitigation_levers",
+    "icons": [
+      "coins",
+      "shield",
+      "check"
+    ]
+  },
+  "highlight": "Three levers",
+  "footnotes": [
+    "Numbered chips are the risks on the page before."
+  ]
+}

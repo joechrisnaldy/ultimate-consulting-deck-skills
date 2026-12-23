@@ -1,0 +1,102 @@
+"""Check a theme dict against contrast floors and a highlight-distance floor."""
+import math
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "skills" / "ultimate-consulting-deck" / "scripts"))
+
+from ucd.draw.theme import contrast, theme_problems  # noqa: E402
+
+HIGHLIGHT_MIN_DE = 20.0
+CONTRAST_FLOORS = (
+    ("inverse", "structure", 7.0),
+    ("structure", "highlight", 4.5),
+    ("inverse", "secondary", 4.5),
+    ("structure", "ghost", 7.0),
+    ("text", "wash_good", 7.0),
+    ("text", "wash_caution", 7.0),
+    ("text", "wash_bad", 7.0),
+    ("text", "wash_worst", 7.0),
+    ("structure", "caution", 4.5),
+)
+
+
+def _hex2rgb(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def _lin(v):
+    v /= 255
+    return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
+
+
+def lab(h):
+    r, g, b = map(_lin, _hex2rgb(h))
+    x = (r * .4124 + g * .3576 + b * .1805) / .95047
+    y = r * .2126 + g * .7152 + b * .0722
+    z = (r * .0193 + g * .1192 + b * .9505) / 1.08883
+
+    def f(t):
+        return t ** (1 / 3) if t > 216 / 24389 else (24389 / 27 * t + 16) / 116
+    return 116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))
+
+
+def de2000(h1, h2):
+    L1, a1, b1 = lab(h1)
+    L2, a2, b2 = lab(h2)
+    C1, C2 = math.hypot(a1, b1), math.hypot(a2, b2)
+    Cb = (C1 + C2) / 2
+    G = .5 * (1 - math.sqrt(Cb ** 7 / (Cb ** 7 + 25 ** 7)))
+    a1p, a2p = a1 * (1 + G), a2 * (1 + G)
+    C1p, C2p = math.hypot(a1p, b1), math.hypot(a2p, b2)
+    h1p = math.degrees(math.atan2(b1, a1p)) % 360
+    h2p = math.degrees(math.atan2(b2, a2p)) % 360
+    dL, dC = L2 - L1, C2p - C1p
+    if C1p * C2p == 0:
+        dh = 0
+    elif abs(h2p - h1p) <= 180:
+        dh = h2p - h1p
+    elif h2p > h1p:
+        dh = h2p - h1p - 360
+    else:
+        dh = h2p - h1p + 360
+    dH = 2 * math.sqrt(C1p * C2p) * math.sin(math.radians(dh / 2))
+    Lb, Cbp = (L1 + L2) / 2, (C1p + C2p) / 2
+    if C1p * C2p == 0:
+        hb = h1p + h2p
+    elif abs(h1p - h2p) <= 180:
+        hb = (h1p + h2p) / 2
+    elif h1p + h2p < 360:
+        hb = (h1p + h2p + 360) / 2
+    else:
+        hb = (h1p + h2p - 360) / 2
+    T = (1 - .17 * math.cos(math.radians(hb - 30)) + .24 * math.cos(math.radians(2 * hb))
+         + .32 * math.cos(math.radians(3 * hb + 6)) - .2 * math.cos(math.radians(4 * hb - 63)))
+    SL = 1 + .015 * (Lb - 50) ** 2 / math.sqrt(20 + (Lb - 50) ** 2)
+    SC = 1 + .045 * Cbp
+    SH = 1 + .015 * Cbp * T
+    RT = -2 * math.sqrt(Cbp ** 7 / (Cbp ** 7 + 25 ** 7)) * math.sin(math.radians(60 * math.exp(-((hb - 275) / 25) ** 2)))
+    return math.sqrt((dL / SL) ** 2 + (dC / SC) ** 2 + (dH / SH) ** 2 + RT * (dC / SC) * (dH / SH))
+
+
+def _down(value: float) -> float:
+    """Round down, so a value below a floor never prints as the floor."""
+    return math.floor(value * 1000) / 1000
+
+
+def check_theme(theme_dict: object) -> list[str]:
+    """Return a list of problems; an empty list means the theme passes."""
+    problems = theme_problems(theme_dict)
+    if problems:
+        return problems
+    roles = theme_dict["roles"]
+    for fg, bg, floor in CONTRAST_FLOORS:
+        ratio = contrast(roles[fg], roles[bg])
+        if ratio < floor:
+            problems.append("%s on %s contrast %.3f is below %s" % (fg, bg, _down(ratio), floor))
+    for other in ("good", "bad", "caution"):
+        d = de2000(roles["highlight"], roles[other])
+        if d < HIGHLIGHT_MIN_DE:
+            problems.append("highlight is only dE %.3f from %s, need %s" % (_down(d), other, HIGHLIGHT_MIN_DE))
+    return problems

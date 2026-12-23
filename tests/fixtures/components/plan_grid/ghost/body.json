@@ -1,0 +1,38 @@
+{
+  "kind": "plan_grid",
+  "phases": [
+    "Prepare",
+    "Lease",
+    "Decide"
+  ],
+  "tracks": [
+    {
+      "label": "Fleet",
+      "bullets": [
+        [
+          "Quotes"
+        ],
+        [
+          "Delivery"
+        ],
+        [
+          "Purchase choice"
+        ]
+      ]
+    },
+    {
+      "label": "Finance",
+      "bullets": [
+        [
+          "Lease rate"
+        ],
+        [
+          "Lease payments"
+        ],
+        [
+          "Purchase funding"
+        ]
+      ]
+    }
+  ]
+}

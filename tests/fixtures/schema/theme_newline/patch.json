@@ -1,0 +1,7 @@
+[
+  {
+    "op": "replace",
+    "path": "/meta/theme",
+    "value": "jc\n"
+  }
+]

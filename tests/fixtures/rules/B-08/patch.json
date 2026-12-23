@@ -1,0 +1,14 @@
+[
+  {
+    "op": "add",
+    "path": "/data_points/3/calc",
+    "value": "refit_life * 2"
+  },
+  {
+    "op": "add",
+    "path": "/data_points/3/derived_from",
+    "value": [
+      "refit_life"
+    ]
+  }
+]

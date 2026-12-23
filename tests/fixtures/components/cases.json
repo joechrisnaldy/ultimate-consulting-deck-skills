@@ -1,0 +1,951 @@
+{
+  "points": {
+    "nil_25": 0.0,
+    "loss_25": -4.0,
+    "half_25": 0.5004,
+    "half_up": 0.5111,
+    "half_off": 0.5204,
+    "left_25": 4.43,
+    "left_off": 4.6,
+    "fine_25": 4.4004,
+    "fine_up": 4.4404,
+    "ten_25": 10.0,
+    "step_25": 1.3,
+    "rest_25": 6.2,
+    "rest_off": 6.4,
+    "paid_25": 4.4,
+    "huge_25": 1234567.5
+  },
+  "risks": [
+    {"id": "r7", "name": "Emission limits tighten in 2030", "inherent": "High", "residual": "Low"},
+    {"id": "r8", "name": "Fuel prices rise", "inherent": "Extreme", "residual": "Low"}
+  ],
+  "refused": {
+    "risk_shift": [
+      {"changes": {"risks": ["r1", "r99"]}, "words": "risks r99 are not in the risks register"},
+      {"changes": {"risks": ["r8"]}, "words": "risks r8 need inherent and residual ratings"},
+      {"changes": {"notes": ["One"]}, "words": "one note per risk (3), not 1"},
+      {"changes": {"highlight": "Nobody"}, "words": "'Nobody' must be the name of exactly one"},
+      {"changes": {"risks": ["r1", "r7", "r2"]}, "words": "must be the name of exactly one"},
+      {"box": {"w": 6.0}, "words": "needs layout full"}
+    ],
+    "plan_grid": [
+      {"changes": {"phases": ["Prepare", "Lease"]}, "words": "tracks 1, 2 need one bullet list per phase (2)"},
+      {
+        "changes": {"milestones": [{"phase": "Later", "label": "Sale"}]},
+        "words": "phases Later are not among the phases"
+      },
+      {"box": {"w": 6.0}, "words": "needs layout full"}
+    ],
+    "four_columns": [
+      {
+        "changes": {
+          "columns": [
+            {"head": "Cost", "icon": "cog", "bullets": ["Low"], "implication": "Lease"},
+            {"head": "Rules", "icon": "cog", "bullets": ["New"]},
+            {"head": "Fleet", "icon": "cog", "bullets": ["Old"]}
+          ]
+        },
+        "words": "in every column or in none"
+      },
+      {
+        "changes": {
+          "columns": [
+            {"head": "Cost", "icon": "cog", "bullets": ["Low"]},
+            {"head": "Rules", "icon": "cog", "bullets": ["New"]},
+            {"head": "Fleet", "icon": "cog", "bullets": ["Old"]}
+          ]
+        },
+        "words": "need implications"
+      },
+      {"changes": {"highlight": "Nobody"}, "words": "'Nobody' must name one of the columns"},
+      {"box": {"h": 3.9}, "words": "need 4.0 in of height"},
+      {"box": {"w": 6.0}, "words": "so layout full"}
+    ],
+    "chevrons": [
+      {"counts": {"items": 4}, "words": "labels must differ"},
+      {"changes": {"highlight": "Nobody"}, "words": "'Nobody' is not one of the steps"}
+    ],
+    "venn": [{"box": "panels_4.p1", "words": "needs a box of at least"}],
+    "column_bar": [
+      {"counts": {"points": 2}, "words": "one point per category (3), not 2"},
+      {"changes": {"categories": ["Refit", "Lease", "Lease"]}, "words": "categories must differ"},
+      {
+        "changes": {"points": [{"data_ref": "refit_cost"}, {"data_ref": "loss_25"}, {"data_ref": "rev_25"}]},
+        "words": "so Electric cannot show a negative value"
+      },
+      {"changes": {"highlight": "Nobody"}, "words": "highlight 'Nobody' is not one of the categories"},
+      {
+        "changes": {
+          "categories": ["2020", "2021", "2022"],
+          "highlight": "2022",
+          "benchmark": null,
+          "cagr": {"from": "2022", "to": "2020", "point": {"data_ref": "fuel_cut"}}
+        },
+        "counts": {"points": 3},
+        "words": "from one category to a later one"
+      },
+      {
+        "changes": {
+          "categories": ["2020", "2021", "2022"],
+          "highlight": "2022",
+          "benchmark": null,
+          "cagr": {"from": "2021", "to": "2021", "point": {"data_ref": "fuel_cut"}}
+        },
+        "counts": {"points": 3},
+        "words": "from one category to a later one"
+      },
+      {
+        "changes": {"benchmark": {"label": "Rival", "point": {"data_ref": "loss_25"}}},
+        "words": "so the benchmark cannot show a negative value"
+      }
+    ],
+    "waterfall": [
+      {
+        "changes": {
+          "steps": [
+            {"label": "Tickets", "point": {"data_ref": "ten_25"}, "move": "total"},
+            {"label": "Fuel", "point": {"data_ref": "step_25"}, "move": "down"},
+            {"label": "Crew", "point": {"data_ref": "step_25"}, "move": "down"},
+            {"label": "Port fees", "point": {"data_ref": "step_25"}, "move": "down"},
+            {"label": "Left", "point": {"data_ref": "rest_off"}, "move": "total"}
+          ],
+          "highlight": null
+        },
+        "words": "total 'Left' is 6.4, but the steps before it come to 6.1"
+      },
+      {
+        "changes": {
+          "steps": [
+            {"label": "Revenue", "point": {"data_ref": "rev_25"}, "move": "total"},
+            {"label": "Operating cost", "point": {"data_ref": "cost_25"}, "move": "down"},
+            {"label": "Paid out", "point": {"data_ref": "left_off"}, "move": "down"}
+          ],
+          "highlight": null
+        },
+        "words": "step 'Paid out' takes the running total below zero"
+      },
+      {
+        "changes": {
+          "steps": [
+            {"label": "Revenue", "point": {"data_ref": "rev_25"}, "move": "total"},
+            {"label": "Operating cost", "point": {"data_ref": "cost_25"}, "move": "down"},
+            {"label": "Operating cost", "point": {"data_ref": "cost_25"}, "move": "down"}
+          ],
+          "highlight": null
+        },
+        "words": "step labels must differ"
+      },
+      {"changes": {"highlight": "Nobody"}, "words": "'Nobody' is not one of the steps"},
+      {
+        "changes": {
+          "steps": [
+            {"label": "Lease", "point": {"data_ref": "loss_25"}, "move": "total"},
+            {"label": "Revenue", "point": {"data_ref": "rev_25"}, "move": "total"}
+          ]
+        },
+        "words": "total 'Lease' is below zero"
+      },
+      {
+        "changes": {
+          "steps": [
+            {"label": "Lease", "point": {"data_ref": "lease_cost"}, "move": "total"},
+            {"label": "Operating cost", "point": {"data_ref": "cost_25"}, "move": "down"}
+          ]
+        },
+        "words": "step 'Operating cost' takes the running total below zero"
+      },
+      {
+        "changes": {
+          "steps": [
+            {"label": "Revenue", "point": {"data_ref": "rev_25"}, "move": "total"},
+            {"label": "Lease", "point": {"data_ref": "loss_25"}, "move": "down"}
+          ]
+        },
+        "words": "step 'Lease' has a negative value"
+      },
+      {
+        "changes": {
+          "steps": [
+            {"label": "Revenue", "point": {"data_ref": "rev_25"}, "move": "total"},
+            {"label": "Lease", "point": {"data_ref": "loss_25"}, "move": "up"}
+          ]
+        },
+        "words": "step 'Lease' has a negative value"
+      },
+      {
+        "changes": {
+          "steps": [
+            {"label": "Revenue", "point": {"data_ref": "rev_25"}, "move": "total"},
+            {"label": "Operating cost", "point": {"data_ref": "cost_25"}, "move": "down"},
+            {"label": "Lease", "point": {"data_ref": "left_off"}, "move": "total"}
+          ]
+        },
+        "words": "total 'Lease' is 4.6, but the steps before it come to 4.4"
+      },
+      {
+        "changes": {
+          "steps": [
+            {"label": "Lease", "point": {"data_ref": "half_25"}, "move": "total"},
+            {"label": "Left", "point": {"data_ref": "half_off"}, "move": "total"}
+          ]
+        },
+        "words": "total 'Left' is 0.5204, but the steps before it come to 0.5004"
+      }
+    ],
+    "slope": [
+      {"counts": {"lines": 2}, "words": "line labels must differ"},
+      {"changes": {"highlight": "Nobody"}, "words": "'Nobody' is not one of the lines"},
+      {"box": {"w": 2.6}, "words": "in wide, not 2.60"}
+    ]
+  },
+  "measured": {
+    "risk_shift": [
+      {
+        "changes": {"notes": null, "highlight": null},
+        "counts": {"risks": 9},
+        "warned": ["Emission limits tighten in 2030"]
+      }
+    ],
+    "stat_rows": [
+      {"changes": {"items": [{"point": {"placeholder": true, "label": "RefitCostPerFerryFromTheNorthYard"}, "label": "Refit"}]}, "warned": ["[RefitCostPerFerryFromTheNorthYard]"]},
+      {
+        "changes": {"items": [{"point": {"placeholder": true, "label": "Refit cost per ferry, from the yard"}, "label": "Refit"}]},
+        "counts": {"items": 4},
+        "box": "split_50.right",
+        "warned": []
+      },
+      {"changes": {"items": [{"point": {"placeholder": true, "label": "The cost of refitting one ferry with a new engine and new gearing, which the yard at the north harbour quotes for each vessel after a survey of its hull, and which the operator has asked for twice"}, "label": "Refit"}]}, "warned": ["[The cost of refitting one ferry with a new engine"]},
+      {"counts": {"items": 7}, "warned": ["Revenue in 2025"]},
+      {
+        "changes": {"items": [{"point": {"data_ref": "huge_25"}, "label": "Sales"}]},
+        "warned": ["$1,234,567.5M"]
+      },
+      {
+        "changes": {
+          "items": [
+            {
+              "point": {"data_ref": "rev_25"},
+              "label": "Sales",
+              "text": "The operator keeps the routes running while the board weighs a purchase against the lease and the refit, and reports each month on cost, service and safety"
+            }
+          ]
+        },
+        "counts": {"items": 5},
+        "box": "split_50.right",
+        "warned": [
+          "The operator keeps the routes running while the board weighs a purchase against the lease and the refit, and reports each month on cost, service and safety",
+          "The operator keeps the routes running while the board weighs a purchase against the lease and the refit, and reports each month on cost, service and safety",
+          "The operator keeps the routes running while the board weighs a purchase against the lease and the refit, and reports each month on cost, service and safety",
+          "The operator keeps the routes running while the board weighs a purchase against the lease and the refit, and reports each month on cost, service and safety"
+        ]
+      },
+      {
+        "changes": {
+          "items": [
+            {
+              "point": {"data_ref": "rev_25"},
+              "label": "Sales",
+              "text": "The operator keeps the routes running while the board weighs a purchase against the lease and the refit, and reports each month on cost, service and safety"
+            }
+          ]
+        },
+        "counts": {"items": 4},
+        "box": "split_50.right",
+        "warned": []
+      }
+    ],
+    "icon_rows": [{"counts": {"items": 7}, "warned": ["The lease ends in 2029"]}],
+    "stack_items": [{"counts": {"items": 9}, "warned": ["End the lease in 2029"]}],
+    "plan_grid": [
+      {"counts": {"tracks": 9}, "warned": ["Fleet"]},
+      {
+        "changes": {
+          "phases": [
+            "Secure board and lender approval for the lease",
+            "Test",
+            "Post-implementation",
+            "Commercialisation",
+            "Review"
+          ],
+          "tracks": [{"label": "Fleet", "bullets": [["Ask"], ["Ask"], ["Ask"], ["Ask"], ["Ask"]]}],
+          "milestones": null
+        },
+        "warned": ["Secure board and lender approval for the lease", "Commercialisation"]
+      },
+      {
+        "changes": {
+          "phases": ["Go-live", "Test", "Sale-and-leaseback", "Hand-over", "Review"],
+          "tracks": [{"label": "Fleet", "bullets": [["Ask"], ["Ask"], ["Ask"], ["Ask"], ["Ask"]]}],
+          "milestones": null
+        },
+        "warned": []
+      }
+    ],
+    "chevrons": [
+      {"box": "split_50.left", "warned": []},
+      {"box": "panels_2.p1", "warned": []},
+      {"box": "panels_3.p1", "warned": ["Decide"]},
+      {"box": "panels_4.p1", "warned": ["Review", "Review", "Decide", "Decide"]},
+      {
+        "changes": {
+          "items": [{"label": "Ask"}, {"label": "Sign"}, {"label": "Pay"}, {"label": "Buy"}],
+          "highlight": null
+        },
+        "box": "panels_4.p1",
+        "warned": ["Sign", "Sign", "Pay", "Pay", "Buy", "Buy"]
+      },
+      {
+        "changes": {
+          "items": [
+            {"label": "Pre-assessment"},
+            {"label": "Sale-and-leaseback"},
+            {"label": "Hand-over"},
+            {"label": "Follow-up"}
+          ],
+          "highlight": null
+        },
+        "box": "split_50.left",
+        "warned": []
+      },
+      {
+        "changes": {"items": [{"label": "Kick-off"}, {"label": "Sign-off"}, {"label": "Go-live"}], "highlight": null},
+        "box": "panels_3.p1",
+        "warned": []
+      },
+      {
+        "changes": {"items": [{"label": "Top-10"}, {"label": "Top-2026"}, {"label": "24-hour"}], "highlight": null},
+        "box": "panels_3.p1",
+        "warned": ["Top-2026"]
+      },
+      {
+        "changes": {"items": [{"label": "Q1-2026"}, {"label": "Q2-2026"}, {"label": "2026-27"}], "highlight": null},
+        "box": "panels_3.p1",
+        "warned": []
+      }
+    ],
+    "venn": [
+      {
+        "changes": {
+          "left": {"label": "Crew", "text": "Runs"},
+          "right": {"label": "Cash", "text": "Owns"},
+          "center": {"label": "Lease", "text": "One contract"}
+        },
+        "box": "split_60.right",
+        "warned": []
+      },
+      {
+        "changes": {
+          "left": {"label": "Crew", "text": "Runs"},
+          "right": {"label": "Cash", "text": "Owns"},
+          "center": {"label": "Lease", "text": "Shared crews, spare parts and maintenance"}
+        },
+        "box": "split_60.right",
+        "warned": ["Lease", "maintenance"]
+      },
+      {
+        "changes": {
+          "left": {"label": "Crew", "text": "Runs"},
+          "right": {"label": "Cash", "text": "Owns"},
+          "center": {"label": "Lease", "text": "Shared crews, spare parts and maintenance"}
+        },
+        "warned": []
+      },
+      {
+        "changes": {
+          "left": {"label": "Crew", "text": "Runs"},
+          "right": {"label": "Cash", "text": "Owns"},
+          "center": {"label": "Partnership"}
+        },
+        "box": "split_50.left",
+        "warned": ["Partnership"]
+      },
+      {
+        "changes": {
+          "left": {"label": "Crew", "text": "Runs"},
+          "right": {"label": "Cash", "text": "Owns"},
+          "center": {"label": "Win-win"}
+        },
+        "box": "split_60.right",
+        "warned": []
+      },
+      {
+        "changes": {
+          "left": {"label": "Crew", "text": "Runs"},
+          "right": {"label": "Cash", "text": "Owns"},
+          "center": {
+            "label": "Lease",
+            "text": "Shared crews, spare parts and maintenance Shared crews, spare parts and maintenance Shared crews, spare parts and maintenance"
+          }
+        },
+        "warned": ["Lease", "parts and maintenance"]
+      },
+      {
+        "changes": {
+          "left": {"label": "Harbour operator", "text": "Runs"},
+          "right": {"label": "Cash", "text": "Owns"},
+          "center": {"label": "Lease"}
+        },
+        "warned": ["Harbour operator"]
+      },
+      {
+        "changes": {
+          "left": {"label": "Crew", "text": "Runs"},
+          "right": {
+            "label": "Cash",
+            "text": "Owns the ferries, trains the crews and pays for every yearly refit in the yard, the berths and the fuel"
+          },
+          "center": {"label": "Lease"}
+        },
+        "warned": [
+          "Owns the ferries, trains the crews and pays for every yearly refit in the yard, the berths and the fuel",
+          "Owns the ferries, trains the crews and pays for every yearly refit in the yard, the berths and the fuel"
+        ]
+      }
+    ],
+    "column_bar": [
+      {
+        "changes": {
+          "categories": ["Refit", "Buy", "Lease"],
+          "points": [{"data_ref": "refit_cost"}, {"placeholder": true, "label": "Refit cost per ferry, from the yard"}, {"data_ref": "lease_cost"}],
+          "highlight": "Buy",
+          "benchmark": null
+        },
+        "box": "panels_3.p2",
+        "warned": []
+      },
+      {
+        "changes": {
+          "categories": ["Refit", "Buy", "Lease"],
+          "points": [{"data_ref": "refit_cost"}, {"placeholder": true, "label": "The cost of refitting one ferry with a new engine and new gearing, which the yard at the north harbour quotes for each vessel after a survey of its hull, and which the operator has asked for twice"}, {"data_ref": "lease_cost"}],
+          "highlight": "Buy",
+          "benchmark": null
+        },
+        "box": {"w": 3.0, "h": 2.05},
+        "warned": ["[The cost of refitting one ferry with a new engine"]
+      },
+      {
+        "changes": {
+          "categories": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19"
+          ],
+          "highlight": "0"
+        },
+        "counts": {"points": 20},
+        "warned": [
+          "$12.0M",
+          "$41.0M",
+          "$12.0M",
+          "$41.0M",
+          "$12.0M",
+          "$41.0M",
+          "$12.0M",
+          "$41.0M",
+          "$12.0M",
+          "$41.0M",
+          "$12.0M",
+          "$41.0M",
+          "$12.0M",
+          "$41.0M"
+        ]
+      },
+      {
+        "changes": {
+          "categories": ["2020", "2021", "2022", "2023", "2024", "2025"],
+          "highlight": "2025",
+          "benchmark": null,
+          "cagr": {"from": "2021", "to": "2022", "point": {"data_ref": "fuel_cut"}}
+        },
+        "counts": {"points": 6},
+        "warned": []
+      },
+      {
+        "changes": {
+          "categories": ["2020", "2021", "2022", "2023", "2024", "2025"],
+          "highlight": "2025",
+          "benchmark": null,
+          "cagr": {"from": "2021", "to": "2022", "point": {"data_ref": "fuel_cut"}}
+        },
+        "counts": {"points": 6},
+        "box": "split_50.left",
+        "warned": ["35% CAGR from 2021 to 2022: arrow too short"]
+      },
+      {
+        "changes": {
+          "categories": ["2020", "2021", "2022"],
+          "highlight": "2022",
+          "benchmark": null,
+          "cagr": {"from": "2020", "to": "2022", "point": {"data_ref": "fuel_cut"}}
+        },
+        "counts": {"points": 3},
+        "box": "panels_4.p1",
+        "warned": []
+      },
+      {
+        "changes": {
+          "categories": ["2020", "2021"],
+          "highlight": "2021",
+          "benchmark": null,
+          "cagr": {"from": "2020", "to": "2021", "point": {"data_ref": "fuel_cut"}}
+        },
+        "counts": {"points": 2},
+        "box": "panels_4.p1",
+        "warned": ["35% CAGR from 2020 to 2021: arrow too short"]
+      },
+      {
+        "changes": {
+          "categories": ["2020", "2021", "2022"],
+          "highlight": "2022",
+          "benchmark": null,
+          "cagr": {
+            "from": "2020",
+            "to": "2022",
+            "point": {"placeholder": true, "label": "Yearly passenger growth, from the operator"}
+          }
+        },
+        "counts": {"points": 3},
+        "box": "panels_3.p2",
+        "warned": ["[Yearly passenger growth, from the operator] CAGR from 2020 to 2022: arrow too short"]
+      }
+    ],
+    "waterfall": [
+      {
+        "changes": {
+          "steps": [
+            {"label": "Tickets", "point": {"data_ref": "ten_25"}, "move": "total"},
+            {"label": "Fuel", "point": {"data_ref": "step_25"}, "move": "down"},
+            {"label": "Crew", "point": {"data_ref": "step_25"}, "move": "down"},
+            {"label": "Port fees", "point": {"data_ref": "step_25"}, "move": "down"},
+            {"label": "Left", "point": {"data_ref": "rest_25"}, "move": "total"}
+          ],
+          "highlight": null
+        },
+        "warned": []
+      },
+      {
+        "changes": {
+          "steps": [
+            {"label": "Lease", "point": {"data_ref": "fine_25"}, "move": "total"},
+            {"label": "Left", "point": {"data_ref": "fine_up"}, "move": "total"}
+          ],
+          "highlight": null
+        },
+        "warned": []
+      },
+      {
+        "changes": {
+          "steps": [
+            {"label": "Revenue", "point": {"data_ref": "rev_25"}, "move": "total"},
+            {"label": "Operating cost", "point": {"data_ref": "cost_25"}, "move": "down"},
+            {"label": "Paid out", "point": {"data_ref": "paid_25"}, "move": "down"}
+          ],
+          "highlight": null
+        },
+        "warned": []
+      },
+      {
+        "changes": {
+          "steps": [
+            {"label": "Funds", "point": {"placeholder": true, "label": "Refit cost per ferry, from the yard"}, "move": "total"},
+            {"label": "Refit", "point": {"data_ref": "refit_cost"}, "move": "down"},
+            {"label": "Lease", "point": {"data_ref": "lease_cost"}, "move": "down"},
+            {"label": "Operating cost", "point": {"data_ref": "cost_25"}, "move": "down"}
+          ],
+          "highlight": null
+        },
+        "warned": []
+      },
+      {
+        "changes": {
+          "steps": [
+            {"label": "Revenue", "point": {"data_ref": "rev_25"}, "move": "total"},
+            {"label": "Operating cost", "point": {"data_ref": "cost_25"}, "move": "down"},
+            {"label": "Left", "point": {"placeholder": true, "label": "The cost of refitting one ferry with a new engine and new gearing, which the yard at the north harbour quotes for each vessel after a survey of its hull, and which the operator has asked for twice"}, "move": "total"}
+          ],
+          "highlight": null
+        },
+        "warned": []
+      },
+      {
+        "changes": {
+          "steps": [
+            {"label": "Revenue", "point": {"data_ref": "rev_25"}, "move": "total"},
+            {"label": "Refit", "point": {"placeholder": true, "label": "Refit cost per ferry, from the yard"}, "move": "down"},
+            {"label": "Lease", "point": {"data_ref": "cost_25"}, "move": "down"},
+            {"label": "Left", "point": {"placeholder": true, "label": "Refit cost per ferry, from the yard"}, "move": "total"}
+          ]
+        },
+        "box": "split_50.right",
+        "warned": []
+      },
+      {
+        "changes": {
+          "steps": [
+            {"label": "Revenue", "point": {"data_ref": "rev_25"}, "move": "total"},
+            {"label": "Refit", "point": {"placeholder": true, "label": "The cost of refitting one ferry with a new engine and new gearing, which the yard at the north harbour quotes for each vessel after a survey of its hull, and which the operator has asked for twice"}, "move": "down"}
+          ],
+          "highlight": null
+        },
+        "box": {"w": 3.0, "h": 2.0},
+        "warned": ["[The cost of refitting one ferry with a new engine"]
+      },
+      {
+        "changes": {
+          "steps": [
+            {"label": "Lease", "point": {"data_ref": "half_25"}, "move": "total"},
+            {"label": "Left", "point": {"data_ref": "half_up"}, "move": "total"}
+          ]
+        },
+        "warned": []
+      },
+      {
+        "changes": {
+          "steps": [
+            {"label": "Revenue", "point": {"placeholder": true, "label": "Fares"}, "move": "total"},
+            {"label": "Operating cost", "point": {"data_ref": "cost_25"}, "move": "down"},
+            {"label": "Lease", "point": {"data_ref": "rev_25"}, "move": "total"}
+          ]
+        },
+        "warned": []
+      },
+      {
+        "changes": {
+          "steps": [
+            {"label": "Lease", "point": {"data_ref": "lease_cost"}, "move": "total"},
+            {"label": "Ferries", "point": {"data_ref": "elec_cost"}, "move": "up"}
+          ],
+          "highlight": null
+        },
+        "box": "split_band.left",
+        "warned": ["$3.2M"]
+      }
+    ],
+    "slope": [
+      {
+        "changes": {
+          "lines": [
+            {"label": "Harbour Line", "from": {"placeholder": true, "label": "Refit and maintenance cost, from the yard"}, "to": {"data_ref": "rev_25"}}
+          ]
+        },
+        "warned": []
+      },
+      {
+        "changes": {
+          "lines": [
+            {"label": "Harbour Line", "from": {"placeholder": true, "label": "The cost of refitting one ferry with a new engine and new gearing, which the yard at the north harbour quotes for each vessel after a survey of its hull, and which the operator has asked for twice"}, "to": {"data_ref": "rev_25"}}
+          ]
+        },
+        "warned": ["[The cost of refitting one ferry with a new engine"]
+      },
+      {
+        "changes": {
+          "lines": [
+            {"label": "Harbour Line", "from": {"placeholder": true, "label": "Refit cost per ferry, from the yard"}, "to": {"data_ref": "rev_25"}},
+            {"label": "Peers", "from": {"data_ref": "cost_25"}, "to": {"data_ref": "cost_25"}}
+          ]
+        },
+        "box": "split_50.right",
+        "warned": ["[Refit cost per ferry, from the yard]"]
+      },
+      {
+        "changes": {
+          "lines": [
+            {"label": "Harbour Line", "from": {"placeholder": true, "label": "Refit cost per ferry, from the yard"}, "to": {"data_ref": "rev_25"}},
+            {"label": "Peers", "from": {"data_ref": "lease_cost"}, "to": {"placeholder": true, "label": "Refit cost per ferry, from the yard"}}
+          ]
+        },
+        "box": "split_50.right",
+        "warned": []
+      },
+      {
+        "changes": {
+          "lines": [
+            {"label": "Harbour Line", "from": {"data_ref": "rev_25"}, "to": {"placeholder": true, "label": "Refit cost per ferry, from the yard"}},
+            {"label": "Peers", "from": {"data_ref": "rev_25"}, "to": {"placeholder": true, "label": "Refit cost per ferry, from the yard"}}
+          ]
+        },
+        "box": "split_50.right",
+        "warned": ["$48.5M", "[Refit cost per ferry, from the yard]  Harbour Line"]
+      },
+      {
+        "changes": {"lines": [{"label": "Harbour Line", "from": {"placeholder": true, "label": "Refit cost per ferry, from the yard"}, "to": {"data_ref": "nil_25"}}]},
+        "warned": ["[Refit cost per ferry, from the yard]"]
+      },
+      {
+        "changes": {
+          "lines": [
+            {"label": "Harbour Line", "from": {"data_ref": "nil_25"}, "to": {"data_ref": "rev_25"}},
+            {"label": "Peers", "from": {"data_ref": "rev_25"}, "to": {"data_ref": "nil_25"}}
+          ]
+        },
+        "warned": []
+      },
+      {
+        "changes": {
+          "lines": [
+            {"label": "Harbour Line", "from": {"data_ref": "cost_25"}, "to": {"data_ref": "rev_25"}},
+            {"label": "Peers", "from": {"data_ref": "elec_cost"}, "to": {"data_ref": "refit_cost"}}
+          ]
+        },
+        "warned": ["$44.1M"]
+      },
+      {
+        "changes": {"lines": [{"label": "Harbour Line", "from": {"data_ref": "huge_25"}, "to": {"data_ref": "rev_25"}}]},
+        "warned": ["$1,234,567.5M"]
+      },
+      {
+        "changes": {
+          "lines": [
+            {
+              "label": "Harbour Line, with the leased ferries in service",
+              "from": {"data_ref": "cost_25"},
+              "to": {"data_ref": "rev_25"}
+            }
+          ],
+          "highlight": null
+        },
+        "warned": ["$48.5M  Harbour Line, with the leased ferries in service"]
+      },
+      {"changes": {"periods": ["Revenue before the lease", "Cost"]}, "warned": ["Revenue before the lease"]}
+    ],
+    "table": [
+      {
+        "changes": {
+          "columns": [
+            "#",
+            "Option",
+            "Cost before the first ferry sails, with crew training, berth fees, fuel and insurance",
+            "Yearly lease",
+            "Meets the limits"
+          ]
+        },
+        "box": {"w": 7.0},
+        "warned": []
+      }
+    ],
+    "band": [
+      {
+        "changes": {
+          "text": "Lease now and decide on a purchase before the emission limits apply to the fleet, then set the yearly savings aside for it"
+        },
+        "box": {"w": 3.2},
+        "warned": []
+      }
+    ]
+  },
+  "placed": {
+    "options_matrix": [
+      [null, "Refit both ferries", "Buy two electric ferries", "Lease two diesel ferries"],
+      ["Upfront cost", "Fair: $12.0M up front", "Poor: $41.0M up front", "Good: $3.2M a year, no purchase"],
+      [
+        "Meets the emission limits",
+        "Poor: Misses the proposed limits",
+        "Good: Electric from day one",
+        "Fair: Term ends before they apply"
+      ],
+      [
+        "Room to change course",
+        "Poor: Old ferries kept for a decade",
+        "Poor: Capital tied up for decades",
+        "Good: Free to switch when the lease ends"
+      ],
+      ["Overall", "Weak", "Fair", "Best"]
+    ],
+    "table": [
+      ["#", "Option", "Upfront cost", "Yearly lease", "Meets the limits"],
+      ["1", "Refit both ferries", "$12.0M", null, "No"],
+      ["2", "Buy two electric ferries", "$41.0M", null, "Yes"],
+      ["3", "Lease two diesel ferries", "None", "$3.2M", "Partly"]
+    ],
+    "risk_shift": [
+      ["Emission limits tighten in 2030", "The lease ends before the limits apply"],
+      ["Lease rates rise at renewal", "A fixed rate holds for the term"],
+      ["Leased ferries arrive late", "A standby ferry covers the routes"]
+    ],
+    "plan_grid": [
+      [null, "Prepare", "Lease", "Decide"],
+      [null, "Lease signed", null, "Board decision"],
+      [
+        "Fleet",
+        "Ask two lessors for quotes",
+        "Take delivery of two ferries\nKeep one older ferry on standby",
+        "Choose a purchase before 2030"
+      ],
+      ["Finance", "Agree a fixed lease rate", "Pay $3.2M a year", "Set aside cash for a purchase"]
+    ],
+    "four_columns": [
+      ["Cost", "Rules", "Fleet"],
+      [
+        "Leasing costs $3.2M a year\nA refit costs $12.0M up front",
+        "Emission limits tighten in 2030\nDiesel ferries may not meet them",
+        "The two oldest ferries are 28 years old\nInsurers raised their premium by 15%"
+      ],
+      [
+        "A lease keeps cash free for a later purchase",
+        "Keep any diesel commitment short",
+        "Replace the two oldest ferries soon"
+      ]
+    ],
+    "chevrons": [
+      ["Lease", "Review", "Decide"],
+      [
+        "Sign a lease that ends in 2029 at $3.2M a year",
+        "Track the emission rules and lease rates each year",
+        "Choose a purchase before the 2030 limits apply"
+      ]
+    ],
+    "venn": [["Operator", "Lease\n$3.2M a year", "Lessor"], ["Runs the routes", null, "Owns the ferries"]],
+    "stat_rows": [
+      ["$48.5M", "Revenue in 2025"],
+      [null, "Fares from three routes cover the running cost with little to spare"],
+      ["28 years", "Age of the two oldest ferries"],
+      [null, "Both are near the end of their working life"],
+      ["15%", "Rise in their insurance premium"],
+      [null, "Insurers now price in the age of the fleet"]
+    ],
+    "icon_rows": [
+      ["The lease ends in 2029"],
+      ["Before the emission limits apply in 2030"],
+      ["It costs $3.2M a year"],
+      ["Far less cash up front than a refit at $12.0M"],
+      ["The routes keep running"],
+      ["A standby ferry covers a late delivery"]
+    ],
+    "stack_items": [
+      ["End the lease in 2029"],
+      ["The term finishes before the 2030 emission limits apply."],
+      ["Emission limits"],
+      ["Fix the lease rate"],
+      ["A fixed rate holds the cost at $3.2M a year for the full term."],
+      ["Hold one older ferry"],
+      ["It covers the routes if the leased ferries arrive late."],
+      ["Late delivery"]
+    ],
+    "slope": [["$48.5M", null], [null, "$44.1M  Harbour Line"], ["Revenue", "Cost"]]
+  },
+  "charted": {
+    "column_bar": [["Refit", "Electric", "Lease"], [12.0, 41.0, 3.2]],
+    "waterfall": [["Revenue", "Operating cost", "Lease"], [0, 4.4, 1.2], [48.5, 44.1, 3.2]]
+  },
+  "marked": {
+    "options_matrix": [
+      {"changes": {"win": "opt-a"}, "texts": ["A", "Weak"]},
+      {"changes": {"win": "opt-b"}, "texts": ["B", "Fair"]},
+      {"changes": {"win": "opt-c"}, "texts": ["C", "Best"]}
+    ],
+    "four_columns": [
+      {
+        "changes": {"highlight": "Cost"},
+        "texts": ["Implication", "A lease keeps cash free for a later purchase"]
+      },
+      {"changes": {"highlight": "Rules"}, "texts": ["Implication", "Keep any diesel commitment short"]},
+      {"changes": {"highlight": "Fleet"}, "texts": ["Implication", "Replace the two oldest ferries soon"]}
+    ],
+    "chevrons": [
+      {"changes": {"highlight": "Lease"}, "texts": ["Lease"]},
+      {"changes": {"highlight": "Review"}, "texts": ["Review"]},
+      {"changes": {"highlight": "Decide"}, "texts": ["Decide"]}
+    ],
+    "risk_shift": [
+      {
+        "changes": {"highlight": "Emission limits tighten in 2030"},
+        "texts": ["The lease ends before the limits apply"]
+      },
+      {"changes": {"highlight": "Lease rates rise at renewal"}, "texts": ["A fixed rate holds for the term"]},
+      {"changes": {"highlight": "Leased ferries arrive late"}, "texts": ["A standby ferry covers the routes"]}
+    ],
+    "column_bar": [
+      {"changes": {"highlight": "Refit"}, "texts": ["$12.0M"]},
+      {"changes": {"highlight": "Electric"}, "texts": ["$41.0M"]},
+      {"changes": {"highlight": "Lease"}, "texts": ["$3.2M"]},
+      {
+        "changes": {
+          "points": [
+            {"data_ref": "refit_cost"},
+            {"placeholder": true, "label": "Price of two electric ferries"},
+            {"data_ref": "lease_cost"}
+          ],
+          "highlight": "Electric"
+        },
+        "texts": []
+      }
+    ],
+    "waterfall": [
+      {
+        "changes": {
+          "steps": [
+            {"label": "Revenue", "point": {"data_ref": "rev_25"}, "move": "total"},
+            {"label": "Refit", "point": {"placeholder": true, "label": "Refit cost per ferry, from the yard"}, "move": "down"}
+          ],
+          "highlight": "Refit"
+        },
+        "texts": []
+      },
+      {"changes": {"highlight": "Revenue"}, "texts": ["$48.5M"]},
+      {"changes": {"highlight": "Operating cost"}, "texts": ["$44.1M"]},
+      {"changes": {"highlight": "Lease"}, "texts": ["$3.2M"]}
+    ],
+    "slope": [
+      {
+        "changes": {
+          "highlight": "Harbour Line",
+          "lines": [
+            {"label": "Harbour Line", "from": {"data_ref": "rev_25"}, "to": {"data_ref": "cost_25"}},
+            {"label": "Peers", "from": {"data_ref": "lease_cost"}, "to": {"data_ref": "refit_cost"}}
+          ]
+        },
+        "texts": ["$48.5M", "$44.1M  Harbour Line"]
+      },
+      {
+        "changes": {
+          "highlight": "Peers",
+          "lines": [
+            {"label": "Harbour Line", "from": {"data_ref": "rev_25"}, "to": {"data_ref": "cost_25"}},
+            {"label": "Peers", "from": {"data_ref": "lease_cost"}, "to": {"data_ref": "refit_cost"}}
+          ]
+        },
+        "texts": ["$3.2M", "$12.0M  Peers"]
+      }
+    ],
+    "plan_grid": [
+      {
+        "changes": {
+          "phases": ["Prepare", "Sign", "Lease", "Decide"],
+          "milestones": null,
+          "tracks": [{"label": "Fleet", "bullets": [["Quotes"], ["Terms"], ["Delivery"], ["Choice"]]}]
+        },
+        "texts": ["Prepare", "Decide"]
+      }
+    ]
+  },
+  "sketched": {
+    "column_bar": [
+      "Lease: [Lease cost]",
+      "CAGR from Refit to Lease: [Change in cost]",
+      "Benchmark: Revenue in 2025 [Revenue]"
+    ],
+    "waterfall": ["Operating cost (down): [Operating cost]"],
+    "slope": ["Revenue to Cost", "Harbour Line: [Revenue] to [Operating cost]"],
+    "risk_shift": ["Emission limits tighten in 2030: High to Medium"],
+    "venn": ["Left: Operator", "Right: Lessor", "Shared: Shared"]
+  }
+}

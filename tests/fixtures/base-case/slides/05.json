@@ -1,0 +1,49 @@
+{
+  "id": "risk-levers",
+  "role": "content",
+  "section": "s2",
+  "status": "filled",
+  "title": "Three levers bring every high risk down to medium or lower while the fleet still earns {rev_25} a year",
+  "highlight": "{rev_25}",
+  "body": {
+    "kind": "table",
+    "columns": [
+      "Lever",
+      "Risk it addresses"
+    ],
+    "rows": [
+      [
+        {
+          "kind": "bold",
+          "text": "End the lease in 2029"
+        },
+        {
+          "kind": "txt",
+          "text": "Emission limits tighten in 2030"
+        }
+      ],
+      [
+        {
+          "kind": "bold",
+          "text": "Fixed rate clause"
+        },
+        {
+          "kind": "txt",
+          "text": "Lease rates rise at renewal"
+        }
+      ],
+      [
+        {
+          "kind": "bold",
+          "text": "Hold one older ferry"
+        },
+        {
+          "kind": "txt",
+          "text": "Leased ferries arrive late"
+        }
+      ]
+    ]
+  },
+  "source": "Source: Harbour Line case, made up for testing",
+  "footnotes": []
+}

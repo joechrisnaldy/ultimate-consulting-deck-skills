@@ -1,0 +1,21 @@
+[
+  {
+    "op": "add",
+    "path": "/sources/-",
+    "value": {
+      "id": "src-web",
+      "kind": "web",
+      "name": "Harbour authority emission notice",
+      "url": "javascript:alert(1)"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/meta/outside_case_approvals",
+    "value": [
+      {
+        "source_id": "src-web"
+      }
+    ]
+  }
+]

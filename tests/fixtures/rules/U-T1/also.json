@@ -1,0 +1,28 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/slides/5/title",
+      "value": "Standby protects {pax_25} passengers"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/5/title",
+      "value": "A standby vessel protects service for {pax_25} passengers if the leased ferries arrive late and the routes still need some cover"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/5/role",
+      "value": "backup"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/5/title",
+      "value": "Standby protects {pax_25} passengers"
+    }
+  ]
+]

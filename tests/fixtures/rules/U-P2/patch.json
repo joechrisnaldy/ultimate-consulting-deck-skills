@@ -1,0 +1,7 @@
+[
+  {
+    "op": "replace",
+    "path": "/storyline/next_steps/0",
+    "value": "[Insert the first next step]"
+  }
+]

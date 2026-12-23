@@ -1,0 +1,28 @@
+{
+  "kind": "column_bar",
+  "name": "Cash needed in the first year",
+  "unit": "$M",
+  "categories": [
+    "Refit",
+    "Electric",
+    "Lease"
+  ],
+  "points": [
+    {
+      "data_ref": "refit_cost"
+    },
+    {
+      "data_ref": "elec_cost"
+    },
+    {
+      "data_ref": "lease_cost"
+    }
+  ],
+  "highlight": "Lease",
+  "benchmark": {
+    "label": "Revenue in 2025",
+    "point": {
+      "data_ref": "rev_25"
+    }
+  }
+}

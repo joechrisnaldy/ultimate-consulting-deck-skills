@@ -1,0 +1,88 @@
+{
+  "kind": "table",
+  "columns": [
+    "#",
+    "Option",
+    "Upfront cost",
+    "Yearly lease",
+    "Meets the limits"
+  ],
+  "rows": [
+    [
+      {
+        "kind": "num"
+      },
+      {
+        "kind": "bold",
+        "text": "Refit both ferries"
+      },
+      {
+        "kind": "txt",
+        "point": {
+          "data_ref": "refit_cost"
+        }
+      },
+      {
+        "kind": "grey",
+        "text": "n/a"
+      },
+      {
+        "kind": "pill",
+        "text": "No"
+      }
+    ],
+    [
+      {
+        "kind": "num"
+      },
+      {
+        "kind": "bold",
+        "text": "Buy two electric ferries"
+      },
+      {
+        "kind": "txt",
+        "point": {
+          "data_ref": "elec_cost"
+        }
+      },
+      {
+        "kind": "grey",
+        "text": "n/a"
+      },
+      {
+        "kind": "pill",
+        "text": "Yes"
+      }
+    ],
+    [
+      {
+        "kind": "num"
+      },
+      {
+        "kind": "bold",
+        "text": "Lease two diesel ferries"
+      },
+      {
+        "kind": "grey",
+        "text": "None"
+      },
+      {
+        "kind": "txt",
+        "point": {
+          "data_ref": "lease_cost"
+        }
+      },
+      {
+        "kind": "pill",
+        "text": "Partly"
+      }
+    ]
+  ],
+  "aligns": [
+    "c",
+    "l",
+    "r",
+    "r",
+    "c"
+  ]
+}

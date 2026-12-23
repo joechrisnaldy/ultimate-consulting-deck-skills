@@ -1,0 +1,37 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/slides/1/title",
+      "value": "Refitting costs {refit_cost} but extends ferry life by only {RefitLife} and misses the proposed 2030 limits"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/1/title",
+      "value": "Refitting costs {refit_cost} but extends ferry life by only {refit-life} and misses the proposed 2030 limits"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/1/title",
+      "value": "Refitting costs {refit_cost} but extends ferry life by only {refit life} and misses the proposed 2030 limits"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/1/title",
+      "value": "Refitting costs {{refit_cost}} but extends ferry life by only {refit_life} and misses the proposed 2030 limits"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/1/title",
+      "value": "Refitting costs refit_cost} but extends ferry life by only {refit_life} and misses the proposed 2030 limits"
+    }
+  ]
+]

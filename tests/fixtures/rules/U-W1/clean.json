@@ -1,0 +1,25 @@
+[
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-calc",
+        "kind": "derived",
+        "name": "Calculations from the case figures"
+      }
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-board",
+        "kind": "user_provided",
+        "input_id": "in-1",
+        "name": "Board notes from the owner"
+      }
+    }
+  ]
+]

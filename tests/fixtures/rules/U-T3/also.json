@@ -1,0 +1,16 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/storyline/answer",
+      "value": "Lease two diesel ferries now, keep one older ferry as standby for the first season, and decide on a purchase of electric ferries before the 2030 emission limits start to apply."
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/storyline/answer",
+      "value": "Lease two diesel ferries now, then revisit\nthe purchase"
+    }
+  ]
+]

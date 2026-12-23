@@ -1,0 +1,9 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/registers/risks/5/inherent",
+      "value": "Medium-High"
+    }
+  ]
+]

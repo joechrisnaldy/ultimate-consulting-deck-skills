@@ -1,0 +1,56 @@
+{
+ "literals": [],
+ "id": "s1-analysis",
+ "role": "content",
+ "section": "s1",
+ "status": "filled",
+ "title": "We see four strengths behind the appeal: one hybrid system, lasting games, three models and wider regional reach",
+ "source": "Source: Nintendo, results materials, policy briefing and top selling titles, May to November 2026; team analysis",
+ "highlight": "hybrid system",
+ "layout": "full",
+ "count_word": 4,
+ "body": {
+  "kind": "four_columns",
+  "columns": [
+   {
+    "head": "One hybrid system",
+    "icon": "split",
+    "bullets": [
+     "One console plays on the TV and on the move",
+     "Nintendo merged its home and handheld lines, so all its studios make games for one system"
+    ],
+    "implication": "Buyers get two uses from one purchase, and a steadier flow of games"
+   },
+   {
+    "head": "Games that last",
+    "icon": "heart",
+    "bullets": [
+     "Mario Kart 8 Deluxe has sold {mk8}",
+     "Animal Crossing: New Horizons has sold {acnh}"
+    ],
+    "implication": "Old favorites keep giving new buyers a reason to join"
+   },
+   {
+    "head": "Three models",
+    "icon": "wallet",
+    "bullets": [
+     "The smaller, handheld-only Lite has sold {ltd_lite}",
+     "The OLED Model, with a better screen, has sold {ltd_oled}"
+    ],
+    "implication": "A cheaper and a premium model reach more budgets"
+   },
+   {
+    "head": "Wider reach",
+    "icon": "globe",
+    "bullets": [
+     "Sales in the Other region, mainly Oceania and Asia other than Japan, rose from {other17} in FY17 to {other25}, about {other_share} of platform sales, in FY25, the last year before Switch 2",
+     "Nintendo opened its online store in more Asian markets"
+    ],
+    "implication": "Growth came from new markets as well as loyal ones"
+   }
+  ]
+ },
+ "footnotes": [
+  "That these four strengths drove demand is our reading of Nintendo sales data, not the result of a customer survey. Game units include copies bundled with consoles or other products. Unit totals run to the end of September 2026."
+ ]
+}

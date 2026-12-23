@@ -1,0 +1,80 @@
+[
+  [
+    {
+      "op": "remove",
+      "path": "/storyline/questions/0/section"
+    },
+    {
+      "op": "remove",
+      "path": "/storyline/questions/1/section"
+    },
+    {
+      "op": "remove",
+      "path": "/storyline/questions/2/section"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/0/status",
+      "value": "ghost"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/1/status",
+      "value": "ghost"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/2/status",
+      "value": "ghost"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/3/status",
+      "value": "ghost"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/4/status",
+      "value": "ghost"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/5/status",
+      "value": "ghost"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/6/status",
+      "value": "ghost"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/7/status",
+      "value": "ghost"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/8/status",
+      "value": "ghost"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/5/section",
+      "value": "s1"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/6/role",
+      "value": "backup"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/6/section",
+      "value": "s1"
+    }
+  ]
+]

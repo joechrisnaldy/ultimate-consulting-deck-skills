@@ -1,0 +1,207 @@
+[
+  [
+    {
+      "op": "add",
+      "path": "/slides/1/count_word",
+      "value": 2
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/1/body",
+      "value": {
+        "slots": {
+          "top": {
+            "kind": "band",
+            "text": "A refit buys time but not compliance",
+            "icon": "clock"
+          },
+          "bottom": {
+            "kind": "table",
+            "columns": [
+              "Option",
+              "Cost",
+              "Meets 2030 limits"
+            ],
+            "rows": [
+              [
+                {
+                  "kind": "bold",
+                  "text": "Refit both ferries"
+                },
+                {
+                  "kind": "bold",
+                  "point": {
+                    "data_ref": "refit_cost"
+                  }
+                },
+                {
+                  "kind": "grey",
+                  "text": "No"
+                }
+              ],
+              [
+                {
+                  "kind": "bold",
+                  "text": "Buy two electric ferries"
+                },
+                {
+                  "kind": "bold",
+                  "point": {
+                    "data_ref": "elec_cost"
+                  }
+                },
+                {
+                  "kind": "txt",
+                  "text": "Yes"
+                }
+              ],
+              [
+                {
+                  "kind": "bold",
+                  "text": "Lease two diesel ferries"
+                },
+                {
+                  "kind": "bold",
+                  "point": {
+                    "data_ref": "lease_cost"
+                  }
+                },
+                {
+                  "kind": "txt",
+                  "text": "Term ends first"
+                }
+              ]
+            ],
+            "aligns": [
+              "l",
+              "c",
+              "l"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/slides/1/count_word",
+      "value": 4
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/1/body",
+      "value": {
+        "slots": {
+          "left": {
+            "kind": "table",
+            "columns": [
+              "Option",
+              "Cost",
+              "Meets 2030 limits"
+            ],
+            "rows": [
+              [
+                {
+                  "kind": "bold",
+                  "text": "Refit both ferries"
+                },
+                {
+                  "kind": "bold",
+                  "point": {
+                    "data_ref": "refit_cost"
+                  }
+                },
+                {
+                  "kind": "grey",
+                  "text": "No"
+                }
+              ],
+              [
+                {
+                  "kind": "bold",
+                  "text": "Buy two electric ferries"
+                },
+                {
+                  "kind": "bold",
+                  "point": {
+                    "data_ref": "elec_cost"
+                  }
+                },
+                {
+                  "kind": "txt",
+                  "text": "Yes"
+                }
+              ],
+              [
+                {
+                  "kind": "bold",
+                  "text": "Lease two diesel ferries"
+                },
+                {
+                  "kind": "bold",
+                  "point": {
+                    "data_ref": "lease_cost"
+                  }
+                },
+                {
+                  "kind": "txt",
+                  "text": "Term ends first"
+                }
+              ]
+            ],
+            "aligns": [
+              "l",
+              "c",
+              "l"
+            ]
+          },
+          "right": {
+            "kind": "table",
+            "columns": [
+              "Option",
+              "Cost"
+            ],
+            "rows": [
+              [
+                {
+                  "kind": "bold",
+                  "text": "Refit both ferries"
+                },
+                {
+                  "kind": "bold",
+                  "point": {
+                    "data_ref": "refit_cost"
+                  }
+                }
+              ],
+              [
+                {
+                  "kind": "bold",
+                  "text": "Lease two diesel ferries"
+                },
+                {
+                  "kind": "bold",
+                  "point": {
+                    "data_ref": "lease_cost"
+                  }
+                }
+              ]
+            ],
+            "aligns": [
+              "l",
+              "r"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/slides/1/count_word",
+      "value": 2
+    }
+  ]
+]

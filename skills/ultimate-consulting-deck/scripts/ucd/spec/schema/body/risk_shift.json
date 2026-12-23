@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "required": [
+    "kind",
+    "risks"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "risk_shift"
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "highlight": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "kind": "slope",
+  "name": "Revenue against operating cost",
+  "unit": "$M, 2025",
+  "periods": [
+    "Revenue",
+    "Cost"
+  ],
+  "lines": [
+    {
+      "label": "Harbour Line",
+      "from": {
+        "placeholder": true,
+        "label": "Revenue"
+      },
+      "to": {
+        "placeholder": true,
+        "label": "Operating cost"
+      }
+    }
+  ]
+}

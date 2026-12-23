@@ -1,0 +1,14 @@
+{
+  "kind": "icon_rows",
+  "items": [
+    {
+      "icon": "calendar",
+      "label": "When the lease ends"
+    },
+    {
+      "icon": "coins",
+      "label": "What the lease costs",
+      "text": "Against the cost of a refit"
+    }
+  ]
+}

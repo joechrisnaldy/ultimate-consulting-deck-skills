@@ -1,0 +1,113 @@
+[
+  [
+    {
+      "op": "add",
+      "path": "/slides/0/footnotes/-",
+      "value": "This note is deliberately long, so that the slide carries far more text than a reader can take in at a glance. The team scored each option against three criteria after reading the case summary, then discussed every score until the whole group agreed on it. Upfront cost compares the cash each option needs before the first season, without any financing. Meeting the emission limits asks whether the fleet would pass the rules the harbour authority has proposed, as the case describes them. Flexibility asks how easily the board could change course if fuel prices, demand or the rules move in a direction nobody expects today. The scores are a judgement and not a calculation, so they should be read together with the cost table that follows and the risk review in the next section. A reader who disagrees with a score can change it and see whether the overall ranking still holds, which it does for every single change the team tried during the workshop."
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/1/body",
+      "value": {
+        "slots": {
+          "top": {
+            "kind": "band",
+            "text": "Refit buys time"
+          },
+          "bottom": {
+            "kind": "table",
+            "columns": [
+              "Option",
+              "Cost",
+              "Meets 2030 limits"
+            ],
+            "rows": [
+              [
+                {
+                  "kind": "bold",
+                  "text": "Refit both ferries"
+                },
+                {
+                  "kind": "bold",
+                  "point": {
+                    "data_ref": "refit_cost"
+                  }
+                },
+                {
+                  "kind": "grey",
+                  "text": "No"
+                }
+              ],
+              [
+                {
+                  "kind": "bold",
+                  "text": "Buy two electric ferries"
+                },
+                {
+                  "kind": "bold",
+                  "point": {
+                    "data_ref": "elec_cost"
+                  }
+                },
+                {
+                  "kind": "txt",
+                  "text": "Yes"
+                }
+              ],
+              [
+                {
+                  "kind": "bold",
+                  "text": "Lease two diesel ferries"
+                },
+                {
+                  "kind": "bold",
+                  "point": {
+                    "data_ref": "lease_cost"
+                  }
+                },
+                {
+                  "kind": "txt",
+                  "text": "Term ends first"
+                }
+              ]
+            ],
+            "aligns": [
+              "l",
+              "c",
+              "l"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/slides/1/footnotes/0"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/1/body",
+      "value": {
+        "slots": {}
+      }
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/1/body",
+      "value": {
+        "slots": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/slides/1/footnotes/-",
+      "value": "The refit figure covers both ferries and the dry dock time the yard quoted, and it leaves out the lost fares while each ferry is out of service."
+    }
+  ]
+]

@@ -1,0 +1,14 @@
+{
+  "kind": "chevrons",
+  "items": [
+    {
+      "label": "First step"
+    },
+    {
+      "label": "Second step"
+    },
+    {
+      "label": "Third step"
+    }
+  ]
+}

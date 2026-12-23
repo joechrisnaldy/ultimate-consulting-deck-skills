@@ -1,0 +1,10 @@
+[
+  {
+    "op": "replace",
+    "path": "/slides/1/body/rows/0/1/point",
+    "value": {
+      "placeholder": true,
+      "label": "Refit cost"
+    }
+  }
+]

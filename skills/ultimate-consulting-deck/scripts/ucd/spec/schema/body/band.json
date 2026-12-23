@@ -1,0 +1,68 @@
+{
+  "type": "object",
+  "required": [
+    "kind",
+    "text"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "band"
+    },
+    "text": {
+      "type": "string"
+    },
+    "icon": {
+      "enum": [
+        "alert",
+        "badge",
+        "ban",
+        "bot",
+        "building",
+        "calendar",
+        "chart",
+        "check",
+        "clock",
+        "cog",
+        "coins",
+        "compass",
+        "cpu",
+        "dollar",
+        "down",
+        "factory",
+        "filecheck",
+        "filetext",
+        "flag",
+        "gavel",
+        "globe",
+        "handshake",
+        "heart",
+        "key",
+        "landmark",
+        "leaf",
+        "lock",
+        "mappin",
+        "megaphone",
+        "microscope",
+        "package",
+        "percent",
+        "pill",
+        "quote",
+        "receipt",
+        "rocket",
+        "route",
+        "scale",
+        "search",
+        "shield",
+        "split",
+        "stetho",
+        "target",
+        "truck",
+        "up",
+        "users",
+        "wallet",
+        "x"
+      ]
+    }
+  }
+}

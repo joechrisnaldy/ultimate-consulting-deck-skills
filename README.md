@@ -1,0 +1,156 @@
+# Ultimate Consulting Deck Skills
+
+An agent skill that turns a business case into a consulting-style PowerPoint deck. The title of
+each content slide states a conclusion, numbers carry their sources, and you can edit the text and most charts in
+PowerPoint.
+
+You give your agent the case and its discussion questions. It agrees the story with you, then writes a small JSON spec.
+Scripts check that spec, draw the slides and check the result.
+
+## What it makes
+
+![Column chart slide: the Switch is Nintendo's best-selling console](docs/images/consoles-sold.png)
+
+These slides come from one sample deck: why the Nintendo Switch is popular, and what Nintendo should do next. The whole
+deck, its source workbook and its spec are in [examples/nintendo-switch](examples/nintendo-switch/README.md).
+
+> This is a sample analysis made from public information. It is not investment advice, and it is not affiliated with or
+> endorsed by Nintendo.
+
+| ![Table comparing four options, with the preferred one outlined](docs/images/four-options.png) | ![Executive summary with one row per question and a bottom line](docs/images/executive-summary.png) |
+|---|---|
+| Options scored against the same criteria | The answer first, one row per question |
+| ![Column chart of games sold per player by year, with four notes beside it](docs/images/games-per-player.png) | ![Table of five risks, each with its evidence and a rating](docs/images/risks.png) |
+| A trend, with what drives it beside it | Risks, each with its evidence |
+
+![All the slides of the sample deck on one sheet](docs/images/contact-sheet.png)
+
+A finished run gives you:
+
+- the deck, with text and most charts you can edit in PowerPoint (retype a chart's labels after you change its data;
+  table rows and columns cannot be added);
+- a source workbook that lists every recorded number on the content and backup slides with its source, the quoted
+  passage or the formula, and a confidence grade;
+- the storyline as titles only, and one short answer per discussion question;
+- the spec folder, where every later change is made.
+
+## Install
+
+1. Download
+   [ultimate-consulting-deck.zip](https://github.com/joechrisnaldy/ultimate-consulting-deck-skills/releases/latest/download/ultimate-consulting-deck.zip)
+   and unzip it.
+2. Move the `ultimate-consulting-deck` folder into the folder where your agent looks for skills. For Claude Code that is
+   `~/.claude/skills/`, where `~` is your user folder; make that folder first if it is not there.
+3. Start a new session.
+
+The skill needs Python and a few Python packages. The agent checks for them first, and asks you before it installs
+anything. [INSTALL.md](INSTALL.md) has the versions, the folder for each agent, and what has been tested.
+
+## Quick start
+
+Put the case in a folder of its own, open your agent there, and ask:
+
+```
+Use the ultimate-consulting-deck skill to make a case deck from case.pdf that answers its discussion questions.
+```
+
+It reads PDF, PowerPoint (`.pptx`), text, Markdown and CSV files. It then stops for you at three points: the scope, the
+storyline and the delivery.
+
+To look at a finished example first, open the decks in [examples/nintendo-switch/out](examples/nintendo-switch/out) and
+[examples/demo-harbour-line/out](examples/demo-harbour-line/out). Harbour Line is a made-up case that the tests use.
+
+## Modes
+
+| Mode | You bring | Status |
+|---|---|---|
+| case | A business case with discussion questions | Ready |
+| strategy | A brief, a report, notes or data that need a storyline | Coming in a later version |
+| quick | A message or a topic, for a storyline or a single slide | Coming in a later version |
+| restyle | An existing deck to rebuild in this style | Coming in a later version |
+| deep | A hard open problem to structure and solve | Coming in a later version |
+
+If you have a topic and no case, as with the Nintendo deck, the agent can propose the questions it would answer and use
+case mode once you agree.
+
+## The look
+
+This version has one theme, `jc`: Arial, mostly dark blue and grey, with one bright blue for highlights. Red and green
+only mean bad and good. More themes come in a later version.
+
+## How numbers are traced
+
+1. Each number is recorded once, with its source and the sentence it comes from, or with the formula that gives it.
+2. Slides refer to that record. Most quantities typed by hand as digits in the text fail the
+   check.
+3. The scripts look up each quote again in the text of your files, and work out each formula again.
+   A quote that is not found lowers the number's grade; it does not stop the deck.
+4. After drawing, an audit reads the text of the finished slides. It fails most numbers in digits that are not on
+   record, unless they look like a label, such as a year, or the spec declares them as something else.
+5. The workbook lists every recorded number on the content and backup slides with its source and a grade: quoted, lower
+   confidence, or estimated.
+
+A deck that fails a check is saved as a draft, with a red tag on every slide.
+
+Some limits to know. A number you gave in chat, or one read from a picture or from a web page that was not saved, is not
+looked up again by a script. And the scripts trace figures; they do not judge whether the argument is right. Read it
+before you present it.
+
+## In numbers
+
+Counted from the files in this repository by `tools/readme_numbers.py`.
+
+<!-- numbers:start -->
+| What | How many |
+|---|---|
+| Check rules | 33 |
+| Slide components | 18 |
+| Icons | 48 |
+| Themes | 1 |
+| Slides in the Nintendo Switch example | 17 |
+| Numbers recorded with their source or formula in that example | 140 |
+| Slides in the Harbour Line demo | 19 |
+<!-- numbers:end -->
+
+## What it asks first
+
+The skill tells the agent to get your yes every time before it:
+
+- installs anything;
+- searches the web or opens a page you have not already agreed to;
+- starts a helper agent.
+
+It also tells the agent never to put your own figures, text from your files, or the name of your company, client or deal
+into a web search, unless you have said they are public. These are instructions to the agent, so keep your agent's own
+permission prompts on as well.
+
+The scripts themselves do not use the network.
+
+## Not tested yet
+
+Version 0.1.0 was built on a Mac, and the versions just before it were tried there with Claude Code. It has not been
+checked in any other agent, on any computer other than a Mac, in Keynote, with the workbook in Excel, or with Chinese,
+Japanese or Korean text in PowerPoint. If you try one of these, please
+[open an issue](https://github.com/joechrisnaldy/ultimate-consulting-deck-skills/issues) and say how it went.
+
+## Credits
+
+- [hire-your-mck](https://github.com/brianlee0113/hire-your-mck) by Brian Lee: the idea of a traced source for every
+  number, several of the rules and parts of the code come from it.
+- Slideworks: an inspiration for the visual style. None of its text, templates or files is included.
+- [Lucide](https://lucide.dev): the icons.
+- [Liberation Sans](https://github.com/liberationfonts/liberation-fonts): used to measure text.
+- [pypdf](https://github.com/py-pdf/pypdf): reads PDF files.
+
+[CREDITS.md](CREDITS.md) has the licences and the files each one touches.
+
+Not affiliated with McKinsey, BCG, Bain or any consulting firm.
+
+## Contributing
+
+Bug reports, component requests and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how, and
+[CHANGELOG.md](CHANGELOG.md) says what changed.
+
+## License
+
+[MIT](LICENSE)

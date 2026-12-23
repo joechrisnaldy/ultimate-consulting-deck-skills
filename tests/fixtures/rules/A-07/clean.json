@@ -1,0 +1,32 @@
+[
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-calc",
+        "kind": "derived",
+        "name": "Calculations"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/data_points/-",
+      "value": {
+        "id": "crossings",
+        "label": "Crossings a year",
+        "value": 1000,
+        "unit": "crossings",
+        "period": "2025",
+        "source_id": "src-calc",
+        "calc": "4 * 250",
+        "estimate": true,
+        "assumptions": [
+          "Four crossings a day",
+          "250 days a year"
+        ],
+        "basis": "Team view"
+      }
+    }
+  ]
+]

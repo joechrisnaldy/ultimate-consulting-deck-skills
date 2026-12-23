@@ -1,0 +1,274 @@
+{
+  "spec_version": "1.0",
+  "meta": {
+    "mode": "case",
+    "title": "Harbour Line fleet decision",
+    "theme": "jc",
+    "footer": "Harbour Line case, made up for testing",
+    "kicker": "Fleet renewal",
+    "max_slides": 20,
+    "language": "en"
+  },
+  "inputs": [
+    {
+      "id": "in-1",
+      "file": "harbour-line-case.pdf",
+      "kind": "pdf",
+      "text_path": "inputs/in-1.txt"
+    }
+  ],
+  "storyline": {
+    "answer": "Lease two diesel ferries now, then decide on a purchase before the 2030 emission limits.",
+    "governing_thought": "A short lease keeps cash free and options open while the emission rules settle.",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "Which option should Harbour Line choose to replace its two oldest ferries?",
+        "kind": "decision",
+        "section": "s1"
+      },
+      {
+        "id": "q2",
+        "text": "What could go wrong with the chosen option, and how is each risk handled?",
+        "kind": "risk",
+        "section": "s2"
+      },
+      {
+        "id": "q3",
+        "text": "Can Harbour Line afford each option out of its current earnings?",
+        "kind": "analysis",
+        "section": "s3"
+      }
+    ],
+    "exec_rows": [
+      {
+        "label": "Choice",
+        "text": "Leasing two diesel ferries for {lease_cost} a year costs less than a {refit_cost} refit and keeps the purchase decision open.",
+        "section": "s1"
+      },
+      {
+        "label": "Risks",
+        "text": "Three levers cut each high risk to medium or lower, led by a lease term that ends before the 2030 limits.",
+        "section": "s2"
+      },
+      {
+        "label": "Affordability",
+        "text": "Revenue of {rev_25} against operating cost of {cost_25} leaves little room to buy electric ferries for {elec_cost}.",
+        "section": "s3"
+      },
+      {
+        "label": "Bottom line",
+        "text": "Lease two diesel ferries now and revisit a purchase before 2030."
+      }
+    ],
+    "next_steps": [
+      "Ask lessors for a quote with a lease term that ends in 2029.",
+      "Name a standby vessel for the first season.",
+      "Bring the purchase question back to the board in 2028."
+    ]
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "title": "The choice",
+      "question": "q1"
+    },
+    {
+      "id": "s2",
+      "title": "The risks",
+      "question": "q2"
+    },
+    {
+      "id": "s3",
+      "title": "The economics",
+      "question": "q3"
+    }
+  ],
+  "registers": {
+    "options": [
+      {
+        "id": "opt-a",
+        "name": "Refit both ferries"
+      },
+      {
+        "id": "opt-b",
+        "name": "Buy two electric ferries"
+      },
+      {
+        "id": "opt-c",
+        "name": "Lease two diesel ferries",
+        "winner": true
+      }
+    ],
+    "risks": [
+      {
+        "id": "r1",
+        "name": "Emission limits tighten in 2030",
+        "inherent": "High",
+        "residual": "Medium",
+        "evidence": "The harbour authority will tighten emission limits from 2030.",
+        "further_actions": [
+          "Track the harbour authority's consultation."
+        ]
+      },
+      {
+        "id": "r2",
+        "name": "Lease rates rise at renewal",
+        "inherent": "Medium-High",
+        "residual": "Medium",
+        "evidence": "The lease carries no purchase commitment, so renewal terms are open.",
+        "further_actions": [
+          "Ask two lessors for quotes."
+        ]
+      },
+      {
+        "id": "r3",
+        "name": "Insurance premiums on old vessels rise",
+        "inherent": "Medium",
+        "residual": "Low",
+        "evidence": "Insurers raised premiums on the oldest vessels.",
+        "further_actions": []
+      },
+      {
+        "id": "r4",
+        "name": "Passenger demand falls",
+        "inherent": "Medium",
+        "residual": "Medium",
+        "evidence": "The case gives no demand forecast.",
+        "note": "Outside the scope of the fleet choice.",
+        "further_actions": []
+      },
+      {
+        "id": "r5",
+        "name": "Leased ferries arrive late",
+        "inherent": "Medium-High",
+        "residual": "Medium",
+        "evidence": "The board must replace capacity before the 2028 season.",
+        "further_actions": [
+          "Agree a delivery date in the lease."
+        ]
+      },
+      {
+        "id": "r6",
+        "name": "Crew need retraining on new vessels",
+        "inherent": "Low",
+        "residual": "Low",
+        "evidence": "Leased diesel ferries match the current fleet type.",
+        "further_actions": []
+      }
+    ],
+    "levers": [
+      {
+        "id": "lv1",
+        "name": "Match the lease term to the 2030 limits",
+        "addresses": [
+          "r1"
+        ],
+        "items": [
+          {
+            "name": "End the lease in 2029",
+            "desc": "The term finishes before the new limits apply.",
+            "addresses": [
+              "r1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lv2",
+        "name": "Fix the lease rate",
+        "addresses": [
+          "r2"
+        ],
+        "items": [
+          {
+            "name": "Fixed rate clause",
+            "desc": "The rate is set for the full term.",
+            "addresses": [
+              "r2"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lv3",
+        "name": "Keep a standby vessel",
+        "addresses": [
+          "r5"
+        ],
+        "items": [
+          {
+            "name": "Hold one older ferry",
+            "desc": "It covers the routes if delivery slips.",
+            "addresses": [
+              "r5"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "qa": {
+    "judged": {
+      "B-01": {
+        "verdict": "pass",
+        "note": "Read and agreed."
+      },
+      "B-02": {
+        "verdict": "pass",
+        "note": "Read and agreed."
+      },
+      "B-03": {
+        "verdict": "pass",
+        "note": "Read and agreed."
+      },
+      "B-07": {
+        "verdict": "pass",
+        "note": "Read and agreed."
+      },
+      "B-11": {
+        "verdict": "pass",
+        "note": "Read and agreed."
+      },
+      "G-01": {
+        "verdict": "pass",
+        "note": "Read and agreed."
+      },
+      "G-02": {
+        "verdict": "pass",
+        "note": "Read and agreed."
+      },
+      "G-03": {
+        "verdict": "pass",
+        "note": "Read and agreed."
+      },
+      "G-04": {
+        "verdict": "pass",
+        "note": "Read and agreed."
+      },
+      "G-05": {
+        "verdict": "pass",
+        "note": "Read and agreed."
+      },
+      "TITLES-ONLY": {
+        "verdict": "pass",
+        "note": "Read and agreed."
+      },
+      "V-02-JUDGED": {
+        "verdict": "pass",
+        "note": "Read and agreed."
+      }
+    },
+    "checkpoints": {
+      "cp1": {
+        "answer": "Case data only."
+      },
+      "cp2": {
+        "answer": "Three sections, one question each."
+      },
+      "cp3": {
+        "answer": "Default storyline order accepted."
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "risk-standby",
+  "role": "content",
+  "section": "s2",
+  "status": "filled",
+  "title": "A standby vessel protects service for {pax_25} passengers if the leased ferries arrive late",
+  "highlight": "{pax_25}",
+  "body": {
+    "kind": "band",
+    "text": "Keep one older ferry as standby for the first season",
+    "icon": "shield"
+  },
+  "source": "Source: Harbour Line case, made up for testing",
+  "footnotes": []
+}

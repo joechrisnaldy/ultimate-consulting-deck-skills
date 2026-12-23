@@ -1,0 +1,18 @@
+{
+  "kind": "chevrons",
+  "items": [
+    {
+      "label": "Lease",
+      "text": "Sign a lease that ends in 2029 at {lease_cost} a year"
+    },
+    {
+      "label": "Review",
+      "text": "Track the emission rules and lease rates each year"
+    },
+    {
+      "label": "Decide",
+      "text": "Choose a purchase before the 2030 limits apply"
+    }
+  ],
+  "highlight": "Lease"
+}

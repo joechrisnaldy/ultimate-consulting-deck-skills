@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["skills/ultimate-consulting-deck/scripts", "tools", "tests"]
+addopts = "-p no:cacheprovider"

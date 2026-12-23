@@ -1,0 +1,29 @@
+{
+  "kind": "what_changed",
+  "rows": [
+    {
+      "label": "Emission rules",
+      "from": "No limit on ferry emissions",
+      "to": "Tighter limits from 2030",
+      "why": "The harbour authority has announced them"
+    },
+    {
+      "label": "Insurance",
+      "from": "One premium for the whole fleet",
+      "to": "Premiums up {ins_up} on the oldest vessels",
+      "why": "Insurers now price the age of each vessel"
+    },
+    {
+      "label": "Fleet age",
+      "from": "Ferries with years of service left",
+      "to": "Two ferries {age_old} old",
+      "why": "They reach the end of their working life"
+    },
+    {
+      "label": "Board question",
+      "from": "Which ferries to refit",
+      "to": "Whether to own or lease",
+      "why": "A lease keeps cash free while the rules settle"
+    }
+  ]
+}

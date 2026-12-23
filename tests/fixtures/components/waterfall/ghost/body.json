@@ -1,0 +1,31 @@
+{
+  "kind": "waterfall",
+  "name": "What is left of revenue after the lease",
+  "unit": "$M, 2025",
+  "steps": [
+    {
+      "label": "Revenue",
+      "point": {
+        "placeholder": true,
+        "label": "Revenue"
+      },
+      "move": "total"
+    },
+    {
+      "label": "Operating cost",
+      "point": {
+        "placeholder": true,
+        "label": "Operating cost"
+      },
+      "move": "down"
+    },
+    {
+      "label": "Lease",
+      "point": {
+        "placeholder": true,
+        "label": "Lease cost"
+      },
+      "move": "down"
+    }
+  ]
+}

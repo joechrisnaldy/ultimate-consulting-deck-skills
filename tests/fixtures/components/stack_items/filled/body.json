@@ -1,0 +1,19 @@
+{
+  "kind": "stack_items",
+  "items": [
+    {
+      "name": "End the lease in 2029",
+      "desc": "The term finishes before the 2030 emission limits apply.",
+      "tag": "Emission limits"
+    },
+    {
+      "name": "Fix the lease rate",
+      "desc": "A fixed rate holds the cost at {lease_cost} a year for the full term."
+    },
+    {
+      "name": "Hold one older ferry",
+      "desc": "It covers the routes if the leased ferries arrive late.",
+      "tag": "Late delivery"
+    }
+  ]
+}

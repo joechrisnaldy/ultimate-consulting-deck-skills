@@ -1,0 +1,14 @@
+[
+  [
+    {
+      "op": "add",
+      "path": "/slides/1/clauses",
+      "value": 2
+    },
+    {
+      "op": "add",
+      "path": "/slides/1/layout",
+      "value": "full"
+    }
+  ]
+]

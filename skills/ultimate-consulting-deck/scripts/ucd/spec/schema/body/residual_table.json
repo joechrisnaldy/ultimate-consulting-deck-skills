@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "required": [
+    "kind"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "residual_table"
+    }
+  }
+}

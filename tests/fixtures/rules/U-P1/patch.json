@@ -1,0 +1,7 @@
+[
+  {
+    "op": "replace",
+    "path": "/slides/3/title",
+    "value": "Insurance premiums on the oldest vessels are up {ins_up}<EM DASH>which makes keeping old ferries riskier each year"
+  }
+]

@@ -1,0 +1,142 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/storyline/governing_thought",
+      "value": "A short lease keeps cash free <EN DASH> and options open <EN DASH> while the emission rules settle."
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/qa/judged",
+      "value": {
+        "B-01": {
+          "verdict": "pass",
+          "note": "Read and agreed."
+        },
+        "B-02": {
+          "verdict": "pass",
+          "note": "Read and agreed."
+        },
+        "B-03": {
+          "verdict": "pass",
+          "note": "Read and agreed."
+        },
+        "B-07": {
+          "verdict": "pass",
+          "note": "Read and agreed."
+        },
+        "B-11": {
+          "verdict": "pass",
+          "note": "Read and agreed."
+        },
+        "G-01": {
+          "verdict": "pass",
+          "note": "Read and agreed."
+        },
+        "G-02": {
+          "verdict": "pass",
+          "note": "Read and agreed."
+        },
+        "G-03": {
+          "verdict": "pass",
+          "note": "Read and agreed."
+        },
+        "G-04": {
+          "verdict": "pass",
+          "note": "Read and agreed."
+        },
+        "G-05": {
+          "verdict": "pass",
+          "note": "Read and agreed."
+        },
+        "TITLES-ONLY": {
+          "verdict": "pass",
+          "note": "Read and agreed."
+        },
+        "V-02-JUDGED": {
+          "verdict": "pass",
+          "note": "Read and agreed."
+        },
+        "G-03<EM DASH>retry": {
+          "verdict": "pass",
+          "note": "Read again after the edit."
+        }
+      }
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/1/body",
+      "value": {
+        "slots": {
+          "main<EM DASH>table": {
+            "kind": "table",
+            "columns": [
+              "Option",
+              "Cost",
+              "Meets 2030 limits"
+            ],
+            "rows": [
+              [
+                {
+                  "kind": "bold",
+                  "text": "Refit both ferries"
+                },
+                {
+                  "kind": "bold",
+                  "point": {
+                    "data_ref": "refit_cost"
+                  }
+                },
+                {
+                  "kind": "grey",
+                  "text": "No"
+                }
+              ],
+              [
+                {
+                  "kind": "bold",
+                  "text": "Buy two electric ferries"
+                },
+                {
+                  "kind": "bold",
+                  "point": {
+                    "data_ref": "elec_cost"
+                  }
+                },
+                {
+                  "kind": "txt",
+                  "text": "Yes"
+                }
+              ],
+              [
+                {
+                  "kind": "bold",
+                  "text": "Lease two diesel ferries"
+                },
+                {
+                  "kind": "bold",
+                  "point": {
+                    "data_ref": "lease_cost"
+                  }
+                },
+                {
+                  "kind": "txt",
+                  "text": "Term ends first"
+                }
+              ]
+            ],
+            "aligns": [
+              "l",
+              "c",
+              "l"
+            ]
+          }
+        }
+      }
+    }
+  ]
+]

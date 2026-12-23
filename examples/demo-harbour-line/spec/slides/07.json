@@ -1,0 +1,63 @@
+{
+  "id": "s2-implications",
+  "role": "content",
+  "section": "s2",
+  "status": "filled",
+  "title": "With the grant, electric saves {saving} over ten years; without it, the saving all but disappears",
+  "source": "Source: Harbour Line Ferries case; team analysis",
+  "layout": "split_60",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "column_bar",
+        "name": "Cost of each option, 2028 to 2037",
+        "unit": "$M",
+        "categories": [
+          "Electric, with grant",
+          "Electric, no grant",
+          "Refit",
+          "Lease"
+        ],
+        "points": [
+          {
+            "data_ref": "elec_ten"
+          },
+          {
+            "data_ref": "elec_ten_full"
+          },
+          {
+            "data_ref": "refit_ten"
+          },
+          {
+            "data_ref": "lease_ten"
+          }
+        ],
+        "highlight": "Electric, with grant"
+      },
+      "right": {
+        "kind": "icon_rows",
+        "items": [
+          {
+            "icon": "leaf",
+            "label": "Electric is cheaper to run",
+            "text": "{elec_run} a year for power and maintenance, against {refit_run} after a refit"
+          },
+          {
+            "icon": "gavel",
+            "label": "Diesel pays to pollute",
+            "text": "The charge of {charge} per ferry a year falls on the refit and the lease alike"
+          },
+          {
+            "icon": "calendar",
+            "label": "Electric also lasts longer",
+            "text": "After ten years it has {life_left} of service left, and the refit has none"
+          }
+        ]
+      }
+    }
+  },
+  "highlight": "Electric, with grant",
+  "footnotes": [
+    "Constant prices, not discounted; power price fixed for {power_fix} only; emission charge from 2030; no loan interest before 2038."
+  ]
+}

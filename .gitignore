@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.ucd-cache/
+scratch/
+.coverage
+*.log
+*.kept-*
+.env*
+.venv/
+venv/
+.claude/
+.DS_Store

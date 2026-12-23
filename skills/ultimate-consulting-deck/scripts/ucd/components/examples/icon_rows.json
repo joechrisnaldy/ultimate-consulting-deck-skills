@@ -1,0 +1,20 @@
+{
+  "kind": "icon_rows",
+  "items": [
+    {
+      "icon": "calendar",
+      "label": "The lease ends in 2029",
+      "text": "Before the emission limits apply in 2030"
+    },
+    {
+      "icon": "coins",
+      "label": "It costs {lease_cost} a year",
+      "text": "Far less cash up front than a refit at {refit_cost}"
+    },
+    {
+      "icon": "route",
+      "label": "The routes keep running",
+      "text": "A standby ferry covers a late delivery"
+    }
+  ]
+}

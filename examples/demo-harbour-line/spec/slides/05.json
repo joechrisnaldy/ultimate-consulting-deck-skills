@@ -1,0 +1,39 @@
+{
+  "id": "s2-facts",
+  "role": "content",
+  "section": "s2",
+  "status": "filled",
+  "title": "Rising costs and three deadlines give the board good reason to decide at its March meeting",
+  "source": "Source: Harbour Line Ferries case; team analysis",
+  "body": {
+    "kind": "what_changed",
+    "rows": [
+      {
+        "label": "Running cost",
+        "from": "{run_21} for fuel and maintenance in 2021",
+        "to": "{run_25} in 2025",
+        "why": "Two old ferries sail the longest route all year round"
+      },
+      {
+        "label": "State grant",
+        "from": "Pays {grant_rate} of the ferry price if the contract is signed by December 2026",
+        "to": "Nothing for a contract signed later",
+        "why": "It pays in order of application, and nobody has asked what is left"
+      },
+      {
+        "label": "Insurance",
+        "from": "Both old ferries are covered",
+        "to": "No renewal at {insure_age} of age, which both reach in 2028",
+        "why": "Only a full refit resets the insurer's age limit"
+      },
+      {
+        "label": "Emission limits",
+        "from": "No emission charge",
+        "to": "A charge of {charge} per ferry a year from 2030",
+        "why": "The final limits are published, and neither old ferry meets them"
+      }
+    ]
+  },
+  "highlight": "three deadlines",
+  "footnotes": []
+}

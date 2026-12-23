@@ -1,0 +1,527 @@
+[
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "data:text/html,notice"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "file://server/share/notice.pdf"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "vbscript:msgbox"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "JAVASCRIPT://example.org/%0Aalert(1)"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": " https://example.org/notice"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "https://example.org/no\ntice"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "https://example.org/notices\\emission.pdf"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "https://harbour-authority.example@evil.example/notice"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "https://h\u00e2rbour.example/notice"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "https://\uff45xample.org/notice"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "https:///notice"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "https://example.org:abc/notice"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "https://example.org:0/notice"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "https://example.org:65536/notice"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "https://example.org/notice\u00a0page"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "https://example.org/notice\u202efdp.exe"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "https://example.org/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "https://example.org/a\u0001b"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "https://example.org/a\u009bb"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "https://exa_mple.org/notice"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "http://example.org:/notice"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "https://example.org/\ud83d\ude00aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "https://example.org/\ud800"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "http://./notice"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-web",
+        "kind": "web",
+        "name": "Harbour authority emission notice",
+        "url": "http://-/notice"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/meta/outside_case_approvals",
+      "value": [
+        {
+          "source_id": "src-web"
+        }
+      ]
+    }
+  ]
+]

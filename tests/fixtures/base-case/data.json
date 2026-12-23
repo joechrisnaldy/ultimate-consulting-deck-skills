@@ -1,0 +1,122 @@
+{
+  "data_points": [
+    {
+      "id": "rev_25",
+      "label": "Revenue",
+      "value": 48.5,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "2025",
+      "source_id": "src-case",
+      "excerpt": "earned revenue of $48.5 million",
+      "locator": "paragraph 1"
+    },
+    {
+      "id": "cost_25",
+      "label": "Operating cost",
+      "value": 44.1,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "2025",
+      "source_id": "src-case",
+      "excerpt": "Operating cost was $44.1 million",
+      "locator": "paragraph 1"
+    },
+    {
+      "id": "pax_25",
+      "label": "Passengers carried",
+      "value": 3.2,
+      "unit": "M",
+      "decimals": 1,
+      "period": "2025",
+      "source_id": "src-case",
+      "excerpt": "carried 3.2 million passengers",
+      "locator": "paragraph 1"
+    },
+    {
+      "id": "age_old",
+      "label": "Age of the two oldest ferries",
+      "value": 28,
+      "unit": "years",
+      "decimals": 0,
+      "period": "today",
+      "source_id": "src-case",
+      "excerpt": "are 28 years old",
+      "locator": "paragraph 2"
+    },
+    {
+      "id": "refit_cost",
+      "label": "Cost of refitting both ferries",
+      "value": 12.0,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "one off",
+      "source_id": "src-case",
+      "excerpt": "at a cost of $12.0 million",
+      "locator": "paragraph 3"
+    },
+    {
+      "id": "refit_life",
+      "label": "Life added by a refit",
+      "value": 10,
+      "unit": "years",
+      "decimals": 0,
+      "period": "one off",
+      "source_id": "src-case",
+      "excerpt": "extends their life by 10 years",
+      "locator": "paragraph 3"
+    },
+    {
+      "id": "elec_cost",
+      "label": "Price of two electric ferries",
+      "value": 41.0,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "one off",
+      "source_id": "src-case",
+      "excerpt": "for $41.0 million",
+      "locator": "paragraph 3"
+    },
+    {
+      "id": "fuel_cut",
+      "label": "Fuel cost saving from electric ferries",
+      "value": 35,
+      "unit": "%",
+      "decimals": 0,
+      "period": "per year",
+      "source_id": "src-case",
+      "excerpt": "cuts fuel cost by 35 percent",
+      "locator": "paragraph 3"
+    },
+    {
+      "id": "lease_cost",
+      "label": "Lease cost of two diesel ferries",
+      "value": 3.2,
+      "unit": "$M",
+      "decimals": 1,
+      "period": "per year",
+      "source_id": "src-case",
+      "excerpt": "for $3.2 million per year",
+      "locator": "paragraph 3"
+    },
+    {
+      "id": "ins_up",
+      "label": "Premium rise on the oldest vessels",
+      "value": 15,
+      "unit": "%",
+      "decimals": 0,
+      "period": "today",
+      "source_id": "src-case",
+      "excerpt": "by 15 percent",
+      "locator": "paragraph 4"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-case",
+      "kind": "case",
+      "name": "Harbour Line case summary",
+      "input_id": "in-1"
+    }
+  ]
+}

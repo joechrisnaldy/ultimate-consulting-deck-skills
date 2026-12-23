@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "required": [
+    "kind",
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "stack_items"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "desc"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

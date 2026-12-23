@@ -1,0 +1,90 @@
+{
+  "id": "s3-verdict",
+  "role": "content",
+  "section": "s3",
+  "status": "filled",
+  "title": "Sending the grant and grid requests in April 2026 keeps the April 2028 season in reach",
+  "source": "Source: Harbour Line Ferries case; team analysis",
+  "body": {
+    "kind": "plan_grid",
+    "phases": [
+      "Secure, 2026",
+      "Build, 2027",
+      "Prove, winter",
+      "Sail, 2028"
+    ],
+    "tracks": [
+      {
+        "label": "Money",
+        "bullets": [
+          [
+            "Apply for the grant in April",
+            "Agree the loan terms"
+          ],
+          [
+            "Pay the yard by stage",
+            "Fix the power price for {power_fix}"
+          ],
+          [
+            "Hold {charter_cost} for charter cover"
+          ],
+          [
+            "Report the first savings"
+          ]
+        ]
+      },
+      {
+        "label": "Ferries",
+        "bullets": [
+          [
+            "Sign the contract by August"
+          ],
+          [
+            "Report progress each quarter",
+            "Take delivery in November"
+          ],
+          [
+            "Run winter trials"
+          ],
+          [
+            "Retire the two old ferries"
+          ]
+        ]
+      },
+      {
+        "label": "Terminal and crew",
+        "bullets": [
+          [
+            "Request the grid in April"
+          ],
+          [
+            "Finish the grid connection",
+            "Certify the Island crews"
+          ],
+          [
+            "Test charging in the cold"
+          ],
+          [
+            "Open the Island season"
+          ]
+        ]
+      }
+    ],
+    "milestones": [
+      {
+        "phase": "Secure, 2026",
+        "label": "Contract signed"
+      },
+      {
+        "phase": "Build, 2027",
+        "label": "Ferries delivered"
+      },
+      {
+        "phase": "Prove, winter",
+        "label": "Season opens in April"
+      }
+    ]
+  },
+  "highlight": "April 2026",
+  "footnotes": []
+}

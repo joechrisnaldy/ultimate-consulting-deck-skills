@@ -1,0 +1,80 @@
+{
+  "type": "object",
+  "required": [
+    "kind",
+    "categories",
+    "points",
+    "unit",
+    "highlight"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "column_bar"
+    },
+    "name": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "points": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/point"
+      },
+      "minItems": 1
+    },
+    "highlight": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cagr": {
+      "type": "object",
+      "required": [
+        "from",
+        "to",
+        "point"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "point": {
+          "$ref": "#/$defs/point"
+        }
+      }
+    },
+    "benchmark": {
+      "type": "object",
+      "required": [
+        "label",
+        "point"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "point": {
+          "$ref": "#/$defs/point"
+        }
+      }
+    }
+  }
+}

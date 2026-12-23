@@ -1,0 +1,10 @@
+[
+  {
+    "op": "replace",
+    "path": "/slides/3/body/rows/0/1",
+    "value": {
+      "kind": "pill",
+      "text": "Maybe"
+    }
+  }
+]

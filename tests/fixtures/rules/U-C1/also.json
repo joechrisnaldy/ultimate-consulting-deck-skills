@@ -1,0 +1,137 @@
+[
+  [
+    {
+      "op": "remove",
+      "path": "/storyline/questions/2/section"
+    },
+    {
+      "op": "remove",
+      "path": "/sections/2/question"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/storyline/questions/2/section",
+      "value": "s9"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/sections/0/question",
+      "value": "q2"
+    }
+  ],
+  [
+    {
+      "op": "remove",
+      "path": "/storyline/questions/1/section"
+    },
+    {
+      "op": "replace",
+      "path": "/sections/2/question",
+      "value": "q2"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/storyline/questions/1/section",
+      "value": "s1"
+    },
+    {
+      "op": "replace",
+      "path": "/sections/0/question",
+      "value": "q2"
+    },
+    {
+      "op": "remove",
+      "path": "/sections/1/question"
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/storyline/questions/-",
+      "value": {
+        "id": "q4",
+        "kind": "analysis",
+        "text": "Should Harbour Line keep a standby vessel at all?"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/sections/0/question",
+      "value": "q4"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/5/section",
+      "value": "s1"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/8/section",
+      "value": "s1"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/sections/0/question",
+      "value": "q9"
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sections/-",
+      "value": {
+        "id": "s4",
+        "title": "The standby plan",
+        "question": "q2"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/slides/2/section",
+      "value": "s4"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/5/section",
+      "value": "s4"
+    },
+    {
+      "op": "add",
+      "path": "/storyline/exec_rows/3",
+      "value": {
+        "label": "Standby",
+        "section": "s4",
+        "text": "A standby vessel covers the routes if delivery slips."
+      }
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/sections/-",
+      "value": {
+        "id": "s4",
+        "title": "The standby plan"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/storyline/exec_rows/3",
+      "value": {
+        "label": "Standby",
+        "section": "s4",
+        "text": "A standby vessel covers the routes if delivery slips."
+      }
+    }
+  ]
+]

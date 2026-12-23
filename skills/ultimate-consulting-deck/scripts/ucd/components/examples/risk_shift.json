@@ -1,0 +1,14 @@
+{
+  "kind": "risk_shift",
+  "risks": [
+    "r1",
+    "r2",
+    "r5"
+  ],
+  "notes": [
+    "The lease ends before the limits apply",
+    "A fixed rate holds for the term",
+    "A standby ferry covers the routes"
+  ],
+  "highlight": "Emission limits tighten in 2030"
+}

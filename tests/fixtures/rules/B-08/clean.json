@@ -1,0 +1,85 @@
+[
+  [
+    {
+      "op": "add",
+      "path": "/sources/-",
+      "value": {
+        "id": "src-calc",
+        "kind": "derived",
+        "name": "Calculations"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/data_points/-",
+      "value": {
+        "id": "rev_pax",
+        "label": "Revenue per passenger",
+        "value": 15.2,
+        "unit": "$",
+        "decimals": 1,
+        "period": "2025",
+        "source_id": "src-calc",
+        "calc": "rev_25 / pax_25",
+        "derived_from": [
+          "rev_25",
+          "pax_25"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/data_points/-",
+      "value": {
+        "id": "cost_pax",
+        "label": "Operating cost per passenger",
+        "value": 13.8,
+        "unit": "$",
+        "decimals": 1,
+        "period": "2025",
+        "source_id": "src-calc",
+        "calc": "cost_25 / pax_25",
+        "derived_from": [
+          "cost_25",
+          "pax_25"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/data_points/-",
+      "value": {
+        "id": "gap_pax",
+        "label": "Margin per passenger",
+        "value": 1.375,
+        "unit": "$",
+        "decimals": 2,
+        "period": "2025",
+        "source_id": "src-calc",
+        "calc": "rev_pax - cost_pax",
+        "derived_from": [
+          "rev_pax",
+          "cost_pax"
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/data_points/-",
+      "value": {
+        "id": "gap_total",
+        "label": "Margin on ten times the passengers",
+        "value": 44,
+        "unit": "$M",
+        "decimals": 0,
+        "period": "2025",
+        "source_id": "src-calc",
+        "calc": "gap_pax * pax_25 * 10",
+        "derived_from": [
+          "gap_pax",
+          "pax_25"
+        ]
+      }
+    }
+  ]
+]

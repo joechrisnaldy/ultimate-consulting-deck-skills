@@ -1,0 +1,54 @@
+{
+  "type": "object",
+  "required": [
+    "kind",
+    "steps",
+    "unit"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "waterfall"
+    },
+    "name": {
+      "type": "string"
+    },
+    "unit": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "point",
+          "move"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "point": {
+            "$ref": "#/$defs/point"
+          },
+          "move": {
+            "enum": [
+              "total",
+              "up",
+              "down"
+            ]
+          }
+        }
+      },
+      "minItems": 2
+    },
+    "highlight": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

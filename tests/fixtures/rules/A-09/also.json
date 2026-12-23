@@ -1,0 +1,72 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/slides/0/title",
+      "value": "On flexibility: leasing two ferries at {lease_cost} a year beats a {refit_cost} refit and a {elec_cost} purchase"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/2/title",
+      "value": "Our advice: lease two ferries at {lease_cost} a year and revisit a purchase before the 2030 limits start"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/4/title",
+      "value": "Three levers: every high risk comes down to medium or lower while the fleet still earns {rev_25} a year"
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/slides/-",
+      "value": {
+        "id": "later-review",
+        "role": "content",
+        "section": "s1",
+        "status": "ghost",
+        "title": "A later review will test whether the lease still suits the routes",
+        "source": "Source: Harbour Line case, made up for testing"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/slides/-",
+      "value": {
+        "id": "later-rules",
+        "role": "content",
+        "section": "s2",
+        "status": "ghost",
+        "title": "The harbour authority has not said how strictly it will police the rules",
+        "source": "Source: Harbour Line case, made up for testing"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/slides/-",
+      "value": {
+        "id": "later-crews",
+        "role": "content",
+        "section": "s3",
+        "status": "ghost",
+        "title": "Crew rosters stay the same because the leased ferries match the current fleet type",
+        "source": "Source: Harbour Line case, made up for testing"
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/slides/0/title",
+      "value": "On flexibility: leasing two ferries at {lease_cost} a year beats a {refit_cost} refit and a {elec_cost} purchase"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/1/title",
+      "value": "Refitting: it costs {refit_cost} but extends ferry life by only {refit_life} and misses the proposed 2030 limits"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/2/title",
+      "value": "Our advice: lease two ferries at {lease_cost} a year and revisit a purchase before the 2030 limits start"
+    }
+  ]
+]

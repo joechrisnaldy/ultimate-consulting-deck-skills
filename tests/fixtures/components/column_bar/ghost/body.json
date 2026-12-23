@@ -1,0 +1,40 @@
+{
+  "kind": "column_bar",
+  "name": "Cash needed in the first year",
+  "unit": "$M",
+  "categories": [
+    "Refit",
+    "Electric",
+    "Lease"
+  ],
+  "points": [
+    {
+      "placeholder": true,
+      "label": "Refit cost"
+    },
+    {
+      "placeholder": true,
+      "label": "Electric ferry price"
+    },
+    {
+      "placeholder": true,
+      "label": "Lease cost"
+    }
+  ],
+  "highlight": "Lease",
+  "cagr": {
+    "from": "Refit",
+    "to": "Lease",
+    "point": {
+      "placeholder": true,
+      "label": "Change in cost"
+    }
+  },
+  "benchmark": {
+    "label": "Revenue in 2025",
+    "point": {
+      "placeholder": true,
+      "label": "Revenue"
+    }
+  }
+}

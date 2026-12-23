@@ -1,0 +1,12 @@
+[
+  {
+    "op": "replace",
+    "path": "/slides/7/section",
+    "value": "s1"
+  },
+  {
+    "op": "replace",
+    "path": "/slides/8/section",
+    "value": "s2"
+  }
+]

@@ -1,0 +1,319 @@
+{
+  "spec_version": "1.0",
+  "meta": {
+    "mode": "case",
+    "title": "Harbour Line Ferries: electrify the fleet?",
+    "kicker": "Case discussion",
+    "footer": "Harbour Line Ferries, a made-up case",
+    "theme": "jc",
+    "language": "en",
+    "max_slides": 22,
+    "outside_case_allowed": false
+  },
+  "inputs": [
+    {
+      "id": "in-1",
+      "file": "examples/demo-harbour-line/case/harbour-line-case.pdf",
+      "kind": "pdf",
+      "text_path": "inputs/in-1.txt"
+    }
+  ],
+  "storyline": {
+    "answer": "Buy two electric ferries by August 2026, provided the state grant is secured first",
+    "questions": [
+      {
+        "id": "q1",
+        "text": "What is squeezing Harbour Line's profit, and where in the fleet does it come from?",
+        "kind": "analysis",
+        "section": "s1"
+      },
+      {
+        "id": "q2",
+        "text": "Which option should Harbour Line choose to replace its two oldest ferries before the 2028 season?",
+        "kind": "decision",
+        "section": "s2"
+      },
+      {
+        "id": "q3",
+        "text": "What could go wrong with your choice, and how should Harbour Line prepare for it?",
+        "kind": "risk",
+        "section": "s3"
+      }
+    ],
+    "exec_rows": [
+      {
+        "label": "Profit",
+        "text": "Fuel and maintenance grew about twice as fast as revenue, and the two oldest ferries cause {run_old} of that {run_25} bill.",
+        "section": "s1"
+      },
+      {
+        "label": "Choice",
+        "text": "Electric ferries cost {elec_ten} over ten years with the grant, undiscounted, {saving} less than a refit, and they meet the 2030 limits. Buying them takes {need}, most of it from a state loan.",
+        "section": "s2"
+      },
+      {
+        "label": "Risks",
+        "text": "With three levers no risk stays High, and signing by August 2026 absorbs a yard delay of {late_months}.",
+        "section": "s3"
+      },
+      {
+        "label": "Bottom line",
+        "text": "Buy two electric ferries: apply for the grant in April 2026 and sign the yard contract by August 2026."
+      }
+    ],
+    "governing_thought": "Two old ferries cause the profit squeeze; electric replaces them at the lowest ten-year cost, but only the grant makes it affordable.",
+    "next_steps": [
+      "Ask the grant fund how much is left.",
+      "Send the utility a signed request for the grid connection.",
+      "Ask the yard for a contract that depends on the grant award."
+    ]
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "title": "The profit squeeze",
+      "question": "q1"
+    },
+    {
+      "id": "s2",
+      "title": "The choice of ferry",
+      "question": "q2"
+    },
+    {
+      "id": "s3",
+      "title": "The risks and the plan",
+      "question": "q3"
+    }
+  ],
+  "registers": {
+    "options": [
+      {
+        "id": "opt-a",
+        "name": "Refit both ferries"
+      },
+      {
+        "id": "opt-b",
+        "name": "Buy two electric ferries",
+        "winner": true
+      },
+      {
+        "id": "opt-c",
+        "name": "Lease two diesel ferries"
+      }
+    ],
+    "risks": [
+      {
+        "id": "r1",
+        "name": "The grant is refused or runs out",
+        "inherent": "High",
+        "residual": "Medium",
+        "evidence": "The fund pays in order of application, and nobody has asked how much is left.",
+        "further_actions": [
+          "Ask the fund what is left before applying."
+        ],
+        "note": "The state decides, so the refit stays ready."
+      },
+      {
+        "id": "r2",
+        "name": "The ferries miss the 2028 season",
+        "inherent": "High",
+        "residual": "Medium",
+        "evidence": "The yard quotes {build_months}, and its last electric ferry came {late_months} late.",
+        "further_actions": [
+          "Report yard progress to the board each quarter."
+        ],
+        "note": "An early contract absorbs one delay, not two."
+      },
+      {
+        "id": "r3",
+        "name": "The grid connection comes late",
+        "inherent": "Medium-High",
+        "residual": "Low",
+        "evidence": "The utility needs {grid_months} after a signed request, and none has been made.",
+        "further_actions": [
+          "Agree a completion date in writing."
+        ]
+      },
+      {
+        "id": "r4",
+        "name": "Winter cuts the range too far",
+        "inherent": "Medium-High",
+        "residual": "Low",
+        "evidence": "A winter round trip would use {winter_use} of the battery, and nobody has tested it on this bay.",
+        "further_actions": [
+          "Set a minimum charge for leaving port."
+        ]
+      },
+      {
+        "id": "r5",
+        "name": "The crew is not certified in time",
+        "inherent": "Medium",
+        "residual": "Low",
+        "evidence": "None of the {crew} holds the high-voltage certificate, and the course takes {course}.",
+        "further_actions": []
+      },
+      {
+        "id": "r6",
+        "name": "Power prices rise",
+        "inherent": "Medium",
+        "residual": "Medium",
+        "evidence": "The utility will fix the price for {power_fix}, but not for longer.",
+        "further_actions": [
+          "Review the contract a year before the fixed price ends."
+        ],
+        "note": "The price is open again after {power_fix}."
+      }
+    ],
+    "levers": [
+      {
+        "id": "l1",
+        "name": "Secure the money",
+        "addresses": [
+          "r1",
+          "r6"
+        ],
+        "items": [
+          {
+            "name": "Apply for the grant in April 2026",
+            "desc": "The fund pays in order of application, so each week counts.",
+            "addresses": [
+              "r1"
+            ]
+          },
+          {
+            "name": "Tie the contract to the grant",
+            "desc": "No award, no order: the refit remains the fallback.",
+            "addresses": [
+              "r1"
+            ]
+          },
+          {
+            "name": "Fix the power price",
+            "desc": "Take the utility's offer of a fixed price for {power_fix}.",
+            "addresses": [
+              "r6"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "l2",
+        "name": "Protect the 2028 season",
+        "addresses": [
+          "r2",
+          "r3"
+        ],
+        "items": [
+          {
+            "name": "Sign the contract by August 2026",
+            "desc": "Delivery in November 2027 leaves room for a delay of {late_months}.",
+            "addresses": [
+              "r2"
+            ]
+          },
+          {
+            "name": "Request the grid in April 2026",
+            "desc": "The work takes {grid_months} and must end before the ferries arrive.",
+            "addresses": [
+              "r3"
+            ]
+          },
+          {
+            "name": "Line up charter cover",
+            "desc": "Two ferries for {late_months} would cost {charter_cost}.",
+            "addresses": [
+              "r2"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "l3",
+        "name": "Prove it before opening",
+        "addresses": [
+          "r4",
+          "r5"
+        ],
+        "items": [
+          {
+            "name": "Run winter trials",
+            "desc": "Sail the Island route in the cold before the season opens.",
+            "addresses": [
+              "r4"
+            ]
+          },
+          {
+            "name": "Certify the Island crews",
+            "desc": "The course takes {course}; finish it before the trials begin.",
+            "addresses": [
+              "r5"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "qa": {
+    "judged": {
+      "B-01": {
+        "verdict": "pass",
+        "note": "Each title states the slide's finding, with its number where one proves it."
+      },
+      "B-02": {
+        "verdict": "pass",
+        "note": "Exhibit on the left, reading on the right, and each row opens with its own point."
+      },
+      "B-03": {
+        "verdict": "pass",
+        "note": "The benchmark line was dropped from the growth chart and replaced by a revenue column."
+      },
+      "B-07": {
+        "verdict": "pass",
+        "note": "Without their numbers the titles still say what to do or what decides."
+      },
+      "B-11": {
+        "verdict": "pass",
+        "note": "Labels name the ferry, the cost and the year they are about."
+      },
+      "G-01": {
+        "verdict": "pass",
+        "note": "Squeeze, route, two ferries, deadlines, options, money, risks, plan."
+      },
+      "G-02": {
+        "verdict": "pass",
+        "note": "The cost per ferry now proves the title that says to replace the two oldest."
+      },
+      "G-03": {
+        "verdict": "pass",
+        "note": "Routes and cost lines add up to the fleet total; the six risks do not overlap."
+      },
+      "G-04": {
+        "verdict": "pass",
+        "note": "The summary rows match the three verdict slides."
+      },
+      "G-05": {
+        "verdict": "pass",
+        "note": "Each chart colors the one bar, line or step its title is about."
+      },
+      "TITLES-ONLY": {
+        "verdict": "pass",
+        "note": "Read in order, the titles give the answer, the condition and the first step."
+      },
+      "V-02-JUDGED": {
+        "verdict": "pass",
+        "note": "Costs are at constant prices, each labeled as yearly or one time, and the exhibit figures are for 2025."
+      }
+    },
+    "checkpoints": {
+      "cp1": {
+        "default_id": "cp1-mode, cp1-audience, cp1-length, cp1-outside-data, cp1-theme"
+      },
+      "cp2": {
+        "default_id": "cp2-storyline"
+      },
+      "cp3": {
+        "default_id": "cp3-delivery"
+      }
+    }
+  }
+}

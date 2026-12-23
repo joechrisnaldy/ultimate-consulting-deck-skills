@@ -1,0 +1,7 @@
+[
+  {
+    "op": "replace",
+    "path": "/registers/levers/0/items/0/addresses/0",
+    "value": "r7"
+  }
+]

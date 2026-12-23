@@ -1,0 +1,26 @@
+{
+  "kind": "four_columns",
+  "columns": [
+    {
+      "head": "Cost",
+      "icon": "coins",
+      "bullets": [
+        "What each option costs"
+      ]
+    },
+    {
+      "head": "Rules",
+      "icon": "gavel",
+      "bullets": [
+        "What the limits require"
+      ]
+    },
+    {
+      "head": "Fleet",
+      "icon": "cog",
+      "bullets": [
+        "How old the ferries are"
+      ]
+    }
+  ]
+}

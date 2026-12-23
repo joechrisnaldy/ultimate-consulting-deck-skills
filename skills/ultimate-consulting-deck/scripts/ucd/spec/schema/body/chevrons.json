@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "required": [
+    "kind",
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "chevrons"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "minItems": 2,
+      "maxItems": 6
+    },
+    "highlight": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

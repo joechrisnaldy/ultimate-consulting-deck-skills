@@ -1,0 +1,269 @@
+[
+  [
+    {
+      "op": "remove",
+      "path": "/slides/7/footnotes/0"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/1/body",
+      "value": {
+        "slots": {
+          "top": {
+            "kind": "band",
+            "text": "A refit buys time but not compliance",
+            "icon": "clock"
+          },
+          "bottom": {
+            "kind": "table",
+            "columns": [
+              "Option",
+              "Cost",
+              "Meets 2030 limits"
+            ],
+            "rows": [
+              [
+                {
+                  "kind": "bold",
+                  "text": "Refit both ferries"
+                },
+                {
+                  "kind": "bold",
+                  "point": {
+                    "data_ref": "refit_cost"
+                  }
+                },
+                {
+                  "kind": "grey",
+                  "text": "No"
+                }
+              ],
+              [
+                {
+                  "kind": "bold",
+                  "text": "Buy two electric ferries"
+                },
+                {
+                  "kind": "bold",
+                  "point": {
+                    "data_ref": "elec_cost"
+                  }
+                },
+                {
+                  "kind": "txt",
+                  "text": "Yes"
+                }
+              ],
+              [
+                {
+                  "kind": "bold",
+                  "text": "Lease two diesel ferries"
+                },
+                {
+                  "kind": "bold",
+                  "point": {
+                    "data_ref": "lease_cost"
+                  }
+                },
+                {
+                  "kind": "txt",
+                  "text": "Term ends first"
+                }
+              ]
+            ],
+            "aligns": [
+              "l",
+              "c",
+              "l"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/2/body",
+      "value": {
+        "slots": {
+          "left": {
+            "kind": "band",
+            "text": "Lease now, decide on a purchase in 2028",
+            "icon": "calendar"
+          },
+          "right": {
+            "kind": "band",
+            "text": "A refit buys time but not compliance",
+            "icon": "clock"
+          }
+        }
+      }
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/1/body",
+      "value": {
+        "slots": {
+          "top": {
+            "kind": "table",
+            "columns": [
+              "Option",
+              "Cost",
+              "Meets 2030 limits"
+            ],
+            "rows": [
+              [
+                {
+                  "kind": "bold",
+                  "text": "Refit both ferries"
+                },
+                {
+                  "kind": "bold",
+                  "point": {
+                    "data_ref": "refit_cost"
+                  }
+                },
+                {
+                  "kind": "grey",
+                  "text": "No"
+                }
+              ],
+              [
+                {
+                  "kind": "bold",
+                  "text": "Buy two electric ferries"
+                },
+                {
+                  "kind": "bold",
+                  "point": {
+                    "data_ref": "elec_cost"
+                  }
+                },
+                {
+                  "kind": "txt",
+                  "text": "Yes"
+                }
+              ],
+              [
+                {
+                  "kind": "bold",
+                  "text": "Lease two diesel ferries"
+                },
+                {
+                  "kind": "bold",
+                  "point": {
+                    "data_ref": "lease_cost"
+                  }
+                },
+                {
+                  "kind": "txt",
+                  "text": "Term ends first"
+                }
+              ]
+            ],
+            "aligns": [
+              "l",
+              "c",
+              "l"
+            ]
+          },
+          "bottom": {
+            "kind": "band",
+            "text": "A refit buys time but not compliance",
+            "icon": "clock"
+          }
+        }
+      }
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/7/body",
+      "value": {
+        "slots": {
+          "main": {
+            "kind": "options_matrix",
+            "options": [
+              "opt-a",
+              "opt-b",
+              "opt-c"
+            ],
+            "criteria": [
+              "Fuel cost",
+              "Capital needed"
+            ],
+            "cells": [
+              [
+                {
+                  "rating": "Poor",
+                  "text": "Unchanged"
+                },
+                {
+                  "rating": "Good",
+                  "text": "{fuel_cut} lower"
+                },
+                {
+                  "rating": "Poor",
+                  "text": "Unchanged"
+                }
+              ],
+              [
+                {
+                  "rating": "Fair",
+                  "text": "{refit_cost}"
+                },
+                {
+                  "rating": "Poor",
+                  "text": "{elec_cost}"
+                },
+                {
+                  "rating": "Good",
+                  "text": "None"
+                }
+              ]
+            ],
+            "overall": [
+              "Fair",
+              "Fair",
+              "Best"
+            ],
+            "win": "opt-c"
+          }
+        }
+      }
+    },
+    {
+      "op": "remove",
+      "path": "/slides/7/footnotes/0"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/1/body",
+      "value": {
+        "kind": "what_changed",
+        "rows": [
+          {
+            "label": "Emission rules",
+            "from": "No limit on ferry emissions",
+            "to": "Tighter limits from 2030",
+            "why": "The harbour authority has announced them"
+          },
+          {
+            "label": "Fleet age",
+            "from": "Ferries with years of service left",
+            "to": "Two ferries {age_old} old",
+            "why": "They reach the end of their working life"
+          }
+        ]
+      }
+    }
+  ]
+]

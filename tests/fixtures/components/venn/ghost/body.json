@@ -1,0 +1,12 @@
+{
+  "kind": "venn",
+  "left": {
+    "label": "Operator"
+  },
+  "right": {
+    "label": "Lessor"
+  },
+  "center": {
+    "label": "Shared"
+  }
+}

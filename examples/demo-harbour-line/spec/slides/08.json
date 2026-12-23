@@ -1,0 +1,84 @@
+{
+  "id": "s2-verdict",
+  "role": "content",
+  "section": "s2",
+  "status": "filled",
+  "title": "Buy the electric ferries only with the grant, because without it the money falls {short} short",
+  "source": "Source: Harbour Line Ferries case; team analysis",
+  "layout": "split_band",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "waterfall",
+        "name": "Money needed for the electric ferries",
+        "unit": "$M",
+        "highlight": "State grant",
+        "steps": [
+          {
+            "label": "Two ferries",
+            "point": {
+              "data_ref": "elec_price"
+            },
+            "move": "total"
+          },
+          {
+            "label": "Charging and grid",
+            "point": {
+              "data_ref": "charging"
+            },
+            "move": "up"
+          },
+          {
+            "label": "State grant",
+            "point": {
+              "data_ref": "grant"
+            },
+            "move": "down"
+          },
+          {
+            "label": "To raise",
+            "point": {
+              "data_ref": "need"
+            },
+            "move": "total"
+          }
+        ]
+      },
+      "right": {
+        "kind": "stat_rows",
+        "items": [
+          {
+            "point": {
+              "data_ref": "funds"
+            },
+            "label": "Cash and state loan",
+            "text": "{cash} in hand and a loan of up to {loan}, free of interest only until the end of 2037"
+          },
+          {
+            "point": {
+              "data_ref": "spare"
+            },
+            "label": "Left over with the grant",
+            "text": "If the full loan can be used; {spare_low} if it pays only for the ferries; the loan must still be repaid"
+          },
+          {
+            "point": {
+              "data_ref": "short"
+            },
+            "label": "Missing without the grant",
+            "text": "Neither cash nor the loan can cover it"
+          }
+        ]
+      },
+      "band": {
+        "kind": "band",
+        "icon": "shield",
+        "text": "If the grant is refused, refit both ferries: {refit_price} fits within cash and keeps them insured"
+      }
+    }
+  },
+  "highlight": "State grant",
+  "footnotes": [
+    "The bank lends for the ferries; the case does not say when the loan must be repaid, or at what interest after 2037."
+  ]
+}

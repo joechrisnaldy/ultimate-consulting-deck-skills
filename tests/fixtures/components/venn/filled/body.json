@@ -1,0 +1,15 @@
+{
+  "kind": "venn",
+  "left": {
+    "label": "Operator",
+    "text": "Runs the routes"
+  },
+  "right": {
+    "label": "Lessor",
+    "text": "Owns the ferries"
+  },
+  "center": {
+    "label": "Lease",
+    "text": "{lease_cost} a year"
+  }
+}

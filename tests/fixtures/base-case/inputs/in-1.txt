@@ -1,0 +1,12 @@
+Harbour Line Ferries: case summary (made up for testing)
+
+Harbour Line operates 6 ferries on 4 routes across the bay. In 2025 the company carried 3.2 million passengers and earned revenue of $48.5 million. Operating cost was $44.1 million.
+
+Two of the six ferries are 28 years old. The board must decide how to replace their capacity before the 2028 season.
+
+Option A refits both ferries at a cost of $12.0 million and extends their life by 10 years.
+Option B buys two electric ferries for $41.0 million and cuts fuel cost by 35 percent.
+Option C leases two diesel ferries for $3.2 million per year with no purchase commitment.
+
+The harbour authority has said it will tighten emission limits from 2030. A refit does not meet the proposed limits.
+Insurers have raised premiums on vessels older than 25 years by 15 percent.

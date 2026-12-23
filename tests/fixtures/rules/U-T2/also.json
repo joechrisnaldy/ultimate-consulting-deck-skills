@@ -1,0 +1,28 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/slides/5/title",
+      "value": "A standby vessel protects service for {pax_25} passengers if the leased ferries"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/5/role",
+      "value": "backup"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/5/title",
+      "value": "A standby vessel protects dependable commuter transportation for {pax_25} passengers whenever the leased replacement ferries arrive considerably behind schedule"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/1/title",
+      "value": "Refitting costs {refit_cost}\rbut extends ferry life by only {refit_life} and misses the proposed 2030 limits"
+    }
+  ]
+]

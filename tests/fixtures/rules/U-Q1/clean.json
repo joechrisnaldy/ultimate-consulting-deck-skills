@@ -1,0 +1,39 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/slides/2/status",
+      "value": "ghost"
+    },
+    {
+      "op": "remove",
+      "path": "/qa/judged/G-03"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/8/role",
+      "value": "backup"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/8/status",
+      "value": "ghost"
+    },
+    {
+      "op": "remove",
+      "path": "/qa/judged/G-03"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/qa/judged/G-03",
+      "value": {
+        "verdict": "fail",
+        "note": "Two sections overlap on cost."
+      }
+    }
+  ]
+]

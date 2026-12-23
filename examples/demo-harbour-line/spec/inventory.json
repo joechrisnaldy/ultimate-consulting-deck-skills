@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "id": "in-1",
+      "file": "examples/demo-harbour-line/case/harbour-line-case.pdf",
+      "kind": "pdf",
+      "pages": 4,
+      "text_path": "inputs/in-1.txt",
+      "images": [
+        "media/in-1-p3-img1.png",
+        "media/in-1-page-1.png",
+        "media/in-1-page-2.png",
+        "media/in-1-page-3.png",
+        "media/in-1-page-4.png"
+      ],
+      "tool": "pypdf 7.2.0, pdftoppm",
+      "warnings": []
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "risk-insurance",
+  "role": "content",
+  "section": "s2",
+  "status": "filled",
+  "title": "Insurance premiums on the oldest vessels are up {ins_up}, which makes keeping old ferries riskier each year",
+  "highlight": "{ins_up}",
+  "body": {
+    "kind": "table",
+    "columns": [
+      "Risk",
+      "Before action",
+      "After action"
+    ],
+    "rows": [
+      [
+        {
+          "kind": "bold",
+          "text": "Emission limits tighten in 2030"
+        },
+        {
+          "kind": "pill",
+          "text": "High"
+        },
+        {
+          "kind": "pill",
+          "text": "Medium"
+        }
+      ],
+      [
+        {
+          "kind": "bold",
+          "text": "Lease rates rise at renewal"
+        },
+        {
+          "kind": "pill",
+          "text": "Medium-High"
+        },
+        {
+          "kind": "pill",
+          "text": "Medium"
+        }
+      ],
+      [
+        {
+          "kind": "bold",
+          "text": "Insurance premiums rise"
+        },
+        {
+          "kind": "pill",
+          "text": "Medium"
+        },
+        {
+          "kind": "pill",
+          "text": "Low"
+        }
+      ]
+    ]
+  },
+  "source": "Source: Harbour Line case, made up for testing",
+  "footnotes": [
+    "Ratings are the team's view before and after the levers on the next slide."
+  ]
+}

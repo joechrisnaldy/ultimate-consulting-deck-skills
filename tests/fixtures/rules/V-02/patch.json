@@ -1,0 +1,7 @@
+[
+  {
+    "op": "replace",
+    "path": "/data_points/0/locator",
+    "value": "paragraph 1, figures for 2024"
+  }
+]

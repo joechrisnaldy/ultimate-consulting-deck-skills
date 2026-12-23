@@ -1,0 +1,61 @@
+{
+  "id": "s1-implications",
+  "role": "content",
+  "section": "s1",
+  "status": "filled",
+  "title": "Savings have to start on the Island route, which burns {island_share} of all fuel",
+  "source": "Source: Harbour Line Ferries case; team analysis",
+  "layout": "split_55",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "column_bar",
+        "name": "Fuel cost by route, 2025",
+        "unit": "$M",
+        "categories": [
+          "Island",
+          "Airport",
+          "North Shore",
+          "Old Town"
+        ],
+        "points": [
+          {
+            "data_ref": "f_island"
+          },
+          {
+            "data_ref": "f_airport"
+          },
+          {
+            "data_ref": "f_north"
+          },
+          {
+            "data_ref": "f_old_town"
+          }
+        ],
+        "highlight": "Island"
+      },
+      "right": {
+        "kind": "icon_rows",
+        "items": [
+          {
+            "icon": "route",
+            "label": "Island outweighs the next two routes",
+            "text": "Airport and North Shore together burn {f_next_two}, still less than Island alone"
+          },
+          {
+            "icon": "clock",
+            "label": "The two oldest ferries sail it",
+            "text": "They sail it all year round and burned {fuel_old} of fuel in 2025"
+          },
+          {
+            "icon": "mappin",
+            "label": "Island is also the longest route",
+            "text": "Distance explains part of the gap, so the next test is what each ferry costs"
+          }
+        ]
+      }
+    }
+  },
+  "highlight": "Island",
+  "footnotes": []
+}

@@ -1,0 +1,23 @@
+{
+ "literals": [],
+ "id": "s3-analysis",
+ "role": "content",
+ "section": "s3",
+ "status": "filled",
+ "title": "Three levers address all five risks, starting with memory costs and holiday sales",
+ "source": "Source: Nintendo, results material, policy briefing and Q&A, November 2026; team analysis",
+ "highlight": "Three levers",
+ "layout": "full",
+ "count_word": 3,
+ "body": {
+  "kind": "mitigation_levers",
+  "icons": [
+   "shield",
+   "users",
+   "calendar"
+  ]
+ },
+ "footnotes": [
+  "Numbers match the risks on the previous slide. Nintendo already sells upgrade packs and bundles, buys parts ahead and works with other publishers; we propose doing more."
+ ]
+}

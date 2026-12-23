@@ -1,0 +1,8 @@
+{
+  "kind": "mitigation_levers",
+  "icons": [
+    "calendar",
+    "lock",
+    "shield"
+  ]
+}

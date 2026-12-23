@@ -1,0 +1,95 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/storyline/questions/0/kind",
+      "value": "analysis"
+    },
+    {
+      "op": "remove",
+      "path": "/registers/options/2/winner"
+    },
+    {
+      "op": "replace",
+      "path": "/storyline/exec_rows/3/text",
+      "value": "Act now and revisit the fleet before 2030."
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/storyline/exec_rows/3/text",
+      "value": "LEASE two diesel\nferries   now and revisit a purchase before 2030."
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/registers/options/2/name",
+      "value": "Lease two diesel ferries from Zo\u00eb Marine"
+    },
+    {
+      "op": "replace",
+      "path": "/storyline/exec_rows/3/text",
+      "value": "Lease two diesel ferries from Zoe\u0308 Marine now and revisit a purchase before 2030."
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/registers/options/2/name",
+      "value": "Lease two efficient diesel ferries"
+    },
+    {
+      "op": "replace",
+      "path": "/storyline/exec_rows/3/text",
+      "value": "Lease two e\ufb03cient diesel ferries now and revisit a purchase before 2030."
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/storyline/exec_rows/3/text",
+      "value": "\uff2cease two diesel ferries now and revisit a purchase before 2030."
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/7/role",
+      "value": "backup"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/7/body/win",
+      "value": "opt-a"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/7/body/options",
+      "value": [
+        "opt-a",
+        "opt-b"
+      ]
+    },
+    {
+      "op": "remove",
+      "path": "/slides/7/body/cells/0/2"
+    },
+    {
+      "op": "remove",
+      "path": "/slides/7/body/cells/1/2"
+    },
+    {
+      "op": "remove",
+      "path": "/slides/7/body/overall/2"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/7/body/win",
+      "value": "opt-b"
+    }
+  ]
+]

@@ -1,0 +1,65 @@
+{
+  "id": "s1-analysis",
+  "role": "content",
+  "section": "s1",
+  "status": "filled",
+  "title": "Only maintenance and fuel outgrew revenue, and both grew about twice as fast",
+  "source": "Source: Harbour Line Ferries case; team analysis",
+  "layout": "split_55",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "column_bar",
+        "name": "Growth, 2021 to 2025",
+        "unit": "%",
+        "categories": [
+          "Maintenance",
+          "Fuel",
+          "Revenue",
+          "Crew",
+          "Other cost"
+        ],
+        "points": [
+          {
+            "data_ref": "g_maint"
+          },
+          {
+            "data_ref": "g_fuel"
+          },
+          {
+            "data_ref": "g_rev"
+          },
+          {
+            "data_ref": "g_crew"
+          },
+          {
+            "data_ref": "g_other"
+          }
+        ],
+        "highlight": "Maintenance"
+      },
+      "right": {
+        "kind": "icon_rows",
+        "items": [
+          {
+            "icon": "coins",
+            "label": "The gap costs {squeeze} a year",
+            "text": "Profit would be that much higher if fuel and maintenance had grown only as fast as revenue"
+          },
+          {
+            "icon": "users",
+            "label": "Crew pay is not the cause",
+            "text": "It grew {g_crew}, a little slower than revenue at {g_rev}"
+          },
+          {
+            "icon": "lock",
+            "label": "Fares cannot close the gap",
+            "text": "The port authority allows no increase beyond inflation"
+          }
+        ]
+      }
+    }
+  },
+  "highlight": "Maintenance",
+  "footnotes": []
+}
