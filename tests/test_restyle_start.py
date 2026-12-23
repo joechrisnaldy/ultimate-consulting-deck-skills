@@ -8,7 +8,7 @@ import pytest
 from test_helpers import _refused, _run
 from test_restyle import _deck
 
-LAST = {"old_slides": 7, "old_numbers": 6, "pictures": 1, "warnings": 1, "sections": 1, "slides": 5}
+LAST = {"old_slides": 7, "old_numbers": 7, "pictures": 1, "warnings": 1, "sections": 1, "slides": 5}
 
 
 def _old(folder):
@@ -26,7 +26,7 @@ def _old(folder):
             for holder, text in zip(made.placeholders, texts):
                 holder.text = text
             return made
-        slide(0, "Harbour Line review", "Board meeting, March 2026")
+        slide(0, "Harbour Line and Pier 9", "Board meeting, March 2026")  # a number in a name
         slide(1, "Leasing is cheaper " + chr(0x2014) + " by far",
               "The lease costs $3.25 million a year\nA refit costs $12.0 million, 58% more than before")
         data = CategoryChartData()
@@ -65,7 +65,7 @@ def test_a_restyle_starts_from_the_old_deck(tmp_path):
     assert [(entry["from"], entry["to"], "why" in entry) for entry in deck["restyle"]["slides"]] == [
         (1, [], True), *[(n, ["old-0%d" % n], False) for n in (2, 3, 4, 5, 6)], (7, [], True)]
     assert [_json(path)["id"] for path in sorted((root / "slides").iterdir())] == ["old-0%d" % n for n in (2, 3, 4, 5, 6)]
-    assert [slide["title"] for slide in listed][:2] == ["Harbour Line review", "Leasing is cheaper - by far"]
+    assert [slide["title"] for slide in listed][:2] == ["Harbour Line and Pier 9", "Leasing is cheaper - by far"]
     assert [slide["pictures"] for slide in listed] == [[], [], [], [], ["media/in-1-s05-1.png"], [], []]
     assert (root / "media" / "in-1-s05-1.png").is_file()
     first = listed[1]["numbers"][0]
@@ -86,7 +86,8 @@ def test_the_new_folder_passes_the_checks_and_builds(tmp_path):
                for number in slide["numbers"]]
     data = _json(root / "data.json")
     (root / "data.json").write_text(json.dumps({**data, "data_points": numbers}), encoding="utf-8")
-    assert _run("check.py", root).returncode == 0
+    check = _run("check.py", root)
+    assert (check.returncode, check.stderr) == (0, "")  # no warning either: each quote is found again in the old deck
     ghost = _json(root / "slides" / "03.json")  # old slide 4, a table with one figure
     filled = {**ghost, "status": "filled", "title": "The oldest ferry is far past the age at which it should be replaced",
               "highlight": "oldest", "source": "Source: Original deck",
@@ -120,6 +121,14 @@ def test_a_deck_of_one_short_slide_keeps_it(tmp_path):
     run = _run("new_spec.py", "--mode", "restyle", "--slug", "one", "--from", _deck(tmp_path, fill), "--dir", tmp_path)
     assert (run.returncode, _last(run)["slides"]) == (0, 1), run.stderr
     assert _run("check.py", tmp_path / "one").returncode == 0
+
+
+def test_a_first_slide_with_a_figure_is_no_cover():
+    from ucd.extract.old_deck import old_slides
+    from ucd.spec.from_old_deck import _left_out
+    text = "[s1/Title]\nFares fell %s\n[s2/Title]\nThe lease costs $3.2 million\n[s3/Title]\nThank you"
+    assert list(_left_out(old_slides(text % "by 12%", 3))) == [3]
+    assert list(_left_out(old_slides(text % "again", 3))) == [1, 3]
 
 
 def test_forty_slides_get_seven_sections_at_most():

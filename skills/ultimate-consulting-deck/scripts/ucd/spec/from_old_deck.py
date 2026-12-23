@@ -28,16 +28,19 @@ def _lines(slide: OldSlide) -> list[str]:
 
 
 def _is_short(slide: OldSlide) -> bool:
+    """Whether the slide could be a cover or a goodbye: a few short lines, and no figure with a unit. A number without
+    one may belong to a name, such as Switch 2."""
     lines = _lines(slide)
-    return 0 < len(lines) <= SHORT_LINES and all(len(line.split()) <= SHORT_WORDS for line in lines)
+    return (0 < len(lines) <= SHORT_LINES and all(len(line.split()) <= SHORT_WORDS for line in lines)
+            and not any(number.unit for number in old_numbers(slide)))
 
 
 def _left_out(slides: tuple[OldSlide, ...]) -> dict[int, str]:
     """Why the first or the last slide leads to no new one; a deck of short slides alone keeps them all."""
     found = {}
-    if _is_short(slides[0]) and not old_numbers(slides[0]):
+    if _is_short(slides[0]):
         found[slides[0].number] = COVER
-    if len(slides) > 1 and _is_short(slides[-1]) and not old_numbers(slides[-1]):
+    if len(slides) > 1 and _is_short(slides[-1]):
         found[slides[-1].number] = CLOSING
     return found if len(found) < len(slides) else {}
 
@@ -90,6 +93,6 @@ def restyle_files(base: dict, file: str, entry: dict, text: str) -> dict[str, An
     ghosts = [{"id": _slide_id(number), "role": "content", "section": "s%d" % section, "status": "ghost",
                "title": TITLE, "source": "Source: [Insert the source the old slide names, or Original deck]"}
               for number, section in zip(kept, ids)]
-    return {"deck.json": deck, "data.json": {"data_points": [], "sources": [SOURCE]},
+    return {"deck.json": deck, "data.json": {"data_points": [], "sources": [{**SOURCE, "input_id": entry["id"]}]},
             LISTING: {"slides": [_listed(slide, entry["images"]) for slide in slides]},
             **{"slides/%02d.json" % k: slide for k, slide in enumerate(ghosts, start=1)}}

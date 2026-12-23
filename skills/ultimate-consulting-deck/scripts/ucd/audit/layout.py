@@ -9,7 +9,7 @@ off the slide. L-LOW fails content that reaches below LOWEST_Y on a slide with p
 the bottom rule, source line, footer and page number in the boxes the chrome draws them in (FURNITURE_BOXES), are not
 content; any other shape there is, even one wholly under the bottom rule. L-HALF warns when the shapes on a content
 slide cover less than HALF_SHARE of its body box, or of a panel of a slotted layout, whether or not the spec fills it;
-for a box that mitigation levers fill, LEVERS_SHARE.
+OWN_SHARE gives the components that have a limit of their own.
 
 pages() reads the saved deck slide by slide, beside its planned entry, its ledger and the slide id and JSON pointer
 its findings carry; placed() lists a slide's shapes, groups opened, each with its box in inches on the slide.
@@ -54,6 +54,8 @@ HALF_SHARE = 0.55
 # for mitigation levers: no shape fills the space beside a chip or between two measures, so three levers with three
 # short measures each cover about a third of the body, and with one each about a fifth
 LEVERS_SHARE = 0.3
+# a slope chart always takes the full height of its box, and has only thin lines between its two rules
+OWN_SHARE = {"mitigation_levers": LEVERS_SHARE, "slope": 0.0}
 DEFAULT_PT = 18.0  # the size PowerPoint gives a run that sets none
 SNIPPET = 60  # characters of a shape's text a finding quotes
 IDENTITY = (1.0, 0.0, 1.0, 0.0)  # x' = ax * x + bx, y' = ay * y + by, in EMU
@@ -303,8 +305,8 @@ def _label(shape: Any) -> str:
 
 def _least(part: Any) -> float:
     """The share of its box that the shapes of a body, or of the part in a slot, must cover."""
-    levers = isinstance(part, Mapping) and part.get("kind") == "mitigation_levers"
-    return LEVERS_SHARE if levers else HALF_SHARE
+    kind = part.get("kind") if isinstance(part, Mapping) else None
+    return OWN_SHARE.get(kind, HALF_SHARE) if isinstance(kind, str) else HALF_SHARE
 
 
 def _boxes(page: Page) -> list[tuple[str, Box, float]]:

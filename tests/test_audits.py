@@ -631,6 +631,11 @@ def test_content_below_6_8in_flagged(tmp_path):
         _edit(rows, filled, lambda slide: feet.append(max(item.box[3] for item in placed(slide.shapes)
                                                           if not furniture(item))))
     assert all(5.9 < foot <= 6.75 for foot in feet), feet  # the body box runs from 1.55 to 6.75 in
+    # a slope chart is as tall as its box, but between its rules there are only thin lines
+    body = {"slots": {"left": _example("slope"), "right": BAND}}
+    sloped, drawn = _deck(tmp_path, body, slide=dict(SLIDE, layout="split_60"), name="slope")
+    assert [f.message.split(" of ")[1] for f in _ruled(_audit("layout", sloped, drawn), "L-HALF")] == [
+        "the right panel, under 55%"]
     # levers cover little of their columns however full these are, as no shape fills the space beside a chip, so their
     # own limit is lower: a page with three measures under each lever but the last passes it, and one with a measure
     # under each lever, or with one full column beside two such, does not
