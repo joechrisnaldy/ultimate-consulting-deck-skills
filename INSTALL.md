@@ -3,8 +3,8 @@
 The skill is one folder, `ultimate-consulting-deck`. You put it where your agent looks for skills. The agent then guides
 you through the rest.
 
-The versions just before this one were tried in Claude Code on a Mac. Every other agent below is untested, and its
-folder comes from its maker's documentation, read on 22 December 2026.
+The versions just before 0.1.0 were tried in Claude Code on a Mac, in case mode only. Every other agent below is
+untested, and its folder comes from its maker's documentation, read on 22 December 2026.
 
 ## What you need
 
@@ -37,7 +37,7 @@ folder comes from its maker's documentation, read on 22 December 2026.
    mkdir -p ~/.claude/skills && mv ~/Downloads/ultimate-consulting-deck ~/.claude/skills/
    ```
 
-3. Start a new session in the folder that holds your case, and ask for a deck. The first time, the agent checks your
+3. Start a new session in the folder that holds your files, and ask for a deck. The first time, the agent checks your
    Python and asks before it installs the packages.
 
 To use it in one project only, put the folder in that project's `.claude/skills/` instead (Anthropic, n.d.-b).

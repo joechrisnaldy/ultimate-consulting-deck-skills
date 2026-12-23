@@ -1,11 +1,11 @@
 # Ultimate Consulting Deck Skills
 
-An agent skill that turns a business case into a consulting-style PowerPoint deck. The title of
-each content slide states a conclusion, numbers carry their sources, and you can edit the text and most charts in
-PowerPoint.
+An agent skill that turns a business case, a brief or a single message into consulting-style PowerPoint slides. The
+title of each content slide states a conclusion, numbers carry their sources, and you can edit the text and most charts
+in PowerPoint.
 
-You give your agent the case and its discussion questions. It agrees the story with you, then writes a small JSON spec.
-Scripts check that spec, draw the slides and check the result.
+You give your agent the material. It agrees the story with you, then writes a small JSON spec. Scripts check that spec,
+draw the slides and check the result.
 
 ## What it makes
 
@@ -25,13 +25,18 @@ deck, its source workbook and its spec are in [examples/nintendo-switch](example
 
 ![All the slides of the sample deck on one sheet](docs/images/contact-sheet.png)
 
+That deck answers questions, as a case deck does. [examples/nintendo-strategy](examples/nintendo-strategy/README.md) is
+a strategy deck on the same company: how Nintendo could move its players to its newest console.
+
+![All the slides of the sample strategy deck on one sheet](examples/nintendo-strategy/out/contact_sheet.png)
+
 A finished run gives you:
 
 - the deck, with text and most charts you can edit in PowerPoint (retype a chart's labels after you change its data;
   table rows and columns cannot be added);
 - a source workbook that lists every recorded number on the content and backup slides with its source, the quoted
   passage or the formula, and a confidence grade;
-- the storyline as titles only, and one short answer per discussion question;
+- the storyline as titles only and, for a case, one short answer per discussion question;
 - the spec folder, where every later change is made.
 
 ## Install
@@ -48,16 +53,25 @@ anything. [INSTALL.md](INSTALL.md) has the versions, the folder for each agent, 
 
 ## Quick start
 
-Put the case in a folder of its own, open your agent there, and ask:
+Put your files in a folder of their own, open your agent there, and ask for one of these:
 
 ```
 Use the ultimate-consulting-deck skill to make a case deck from case.pdf that answers its discussion questions.
 ```
 
+```
+Use the ultimate-consulting-deck skill to make a strategy deck from brief.pdf: should we enter this market?
+```
+
+```
+Use the ultimate-consulting-deck skill to make one slide from sales.csv that shows where the growth came from.
+```
+
 It reads PDF, PowerPoint (`.pptx`), text, Markdown and CSV files. It then stops for you at three points: the scope, the
 storyline and the delivery.
 
-To look at a finished example first, open the decks in [examples/nintendo-switch/out](examples/nintendo-switch/out) and
+To look at a finished example first, open the decks in [examples/nintendo-switch/out](examples/nintendo-switch/out),
+[examples/nintendo-strategy/out](examples/nintendo-strategy/out) and
 [examples/demo-harbour-line/out](examples/demo-harbour-line/out). Harbour Line is a made-up case that the tests use.
 
 ## Modes
@@ -65,13 +79,14 @@ To look at a finished example first, open the decks in [examples/nintendo-switch
 | Mode | You bring | Status |
 |---|---|---|
 | case | A business case with discussion questions | Ready |
-| strategy | A brief, a report, notes or data that need a storyline | Coming in a later version |
-| quick | A message or a topic, for a storyline or a single slide | Coming in a later version |
+| strategy | A brief, a report, notes or data that need a storyline | Ready |
+| quick | A message or a topic, for one to five slides | Ready |
 | restyle | An existing deck to rebuild in this style | Coming in a later version |
 | deep | A hard open problem to structure and solve | Coming in a later version |
 
-If you have a topic and no case, as with the Nintendo deck, the agent can propose the questions it would answer and use
-case mode once you agree.
+Strategy mode starts from one of ten storylines, such as a business case, a market entry or a due diligence. Quick mode
+makes the slides alone, with no cover or agenda. If you have a topic and no case, the agent can propose the questions it
+would answer and use case mode once you agree, as with the first Nintendo deck.
 
 ## The look
 
@@ -80,7 +95,8 @@ only mean bad and good. More themes come in a later version.
 
 ## How numbers are traced
 
-1. Each number is recorded once, with its source and the sentence it comes from, or with the formula that gives it.
+1. Each number is recorded with its source and the passage it comes from, or with the formula that gives it. One read
+   from a picture names that picture instead.
 2. Slides refer to that record. Most quantities typed by hand as digits in the text fail the
    check.
 3. The scripts look up each quote again in the text of your files, and work out each formula again.
@@ -109,6 +125,7 @@ Counted from the files in this repository by `tools/readme_numbers.py`.
 | Themes | 1 |
 | Slides in the Nintendo Switch example | 17 |
 | Numbers recorded with their source or formula in that example | 140 |
+| Slides in the Nintendo strategy example | 12 |
 | Slides in the Harbour Line demo | 19 |
 <!-- numbers:end -->
 
@@ -128,9 +145,10 @@ The scripts themselves do not use the network.
 
 ## Not tested yet
 
-Version 0.1.0 was built on a Mac, and the versions just before it were tried there with Claude Code. It has not been
-checked in any other agent, on any computer other than a Mac, in Keynote, with the workbook in Excel, or with Chinese,
-Japanese or Korean text in PowerPoint. If you try one of these, please
+Version 0.2.0 was built on a Mac with Claude Code. Case mode was also tried there in fresh sessions, just before the
+first release; strategy and quick modes were not. The skill has not been checked in any other agent, on any computer
+other than a Mac, in Keynote, with the workbook in Excel, or with Chinese, Japanese or Korean text in PowerPoint. If you
+try one of these, please
 [open an issue](https://github.com/joechrisnaldy/ultimate-consulting-deck-skills/issues) and say how it went.
 
 ## Credits

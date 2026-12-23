@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.2.0
+
+New:
+
+- **Strategy mode:** a deck from a brief, a report, notes or data, starting from one of ten storylines.
+- **Quick mode:** one to five slides, with no cover, agenda or thank-you slide.
+- **An example of a strategy deck:** what the Switch 2 should do for the people who still play on a Switch.
+
+Changed:
+
+- Checks that ran only for case decks, such as your approval of web sources, now run in every mode where they apply.
+- A deck can leave out its section dividers.
+
+Not tested yet:
+
+- strategy and quick modes in a fresh session: the example and one quick slide were made in the session that built the
+  modes;
+- everything listed as not tested under 0.1.0.
+
 ## 0.1.0
 
 The first public version.

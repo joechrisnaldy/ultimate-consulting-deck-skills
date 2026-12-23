@@ -44,6 +44,8 @@ def numbers() -> dict[str, int]:
         "Themes": len(list((SKILL / "assets" / "themes").glob("*.json"))),
         "Slides in the Nintendo Switch example": _slides(shown / "out" / "nintendo-switch.pptx"),
         "Numbers recorded with their source or formula in that example": _data_points(shown / "spec"),
+        "Slides in the Nintendo strategy example": _slides(
+            EXAMPLES / "nintendo-strategy" / "out" / "nintendo-strategy.pptx"),
         "Slides in the Harbour Line demo": _slides(demo / "out" / "harbour-line.pptx"),
     }
 
