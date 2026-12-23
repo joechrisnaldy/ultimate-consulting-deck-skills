@@ -1,8 +1,7 @@
 """The rule of each mode other than case: what its deck must be made of. Stdlib only.
 
 U-S1 checks a strategy deck's storyline type, its sections and the content slides in each, and U-S2 that a quick deck is
-one to five slides and nothing else. Both run on ghost slides too. B-04 owns the exec rows of sections, and A-07 a
-slide's section that does not exist.
+one to five slides and nothing else. Both run on ghost slides too. B-04 owns the exec rows of sections.
 """
 from collections import Counter
 from typing import Iterator, Mapping
@@ -35,10 +34,23 @@ def _type_findings(spec: Spec) -> Iterator[Finding]:
                     "List the options in registers.options and mark one as the winner, or choose another storyline.")
 
 
+def _homeless_slides(spec: Spec, known: set) -> Iterator[Finding]:
+    """A content slide that names no section, or one that does not exist: it would be drawn after the last section."""
+    for k, slide in _content(spec):
+        section = slide.get("section")
+        if not section:
+            yield _fail("U-S1", "/slides/%d" % k, "slide %s names no section" % slide["id"],
+                        "Set the slide's section to the one whose message it proves.", slide["id"])
+        elif section not in known:
+            yield _fail("U-S1", "/slides/%d/section" % k, "slide %s names section %r, which does not exist"
+                        % (slide["id"], section),
+                        "Use the id of the section whose message the slide proves, or add the section.", slide["id"])
+
+
 @rule("U-S1", "fail", "mode", ("strategy",))
 def strategy_deck_follows_a_storyline(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
     """storyline.type is set, and a deck of type decision lists options; the deck has 3 to 7 sections, each with 1 to 5
-    content slides; and every content slide names a section."""
+    content slides; and every content slide names one of them."""
     yield from _type_findings(spec)
     sections = spec.deck.get("sections") or ()
     fewest, most = STRATEGY_SECTIONS
@@ -53,10 +65,7 @@ def strategy_deck_follows_a_storyline(spec: Spec, ctx: CheckContext) -> Iterator
                         % (section["id"], counts[section["id"]], fewest, most),
                         "Add a slide that proves the section's message, merge the section into another, or move slides "
                         "to the backup.")
-    for k, slide in _content(spec):
-        if not slide.get("section"):
-            yield _fail("U-S1", "/slides/%d" % k, "slide %s names no section" % slide["id"],
-                        "Set the slide's section to the one whose message it proves.", slide["id"])
+    yield from _homeless_slides(spec, {section["id"] for section in sections})
 
 
 @rule("U-S2", "fail", "mode", ("quick",))

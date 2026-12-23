@@ -579,19 +579,22 @@ def not_refound(spec: Spec, extracted: ExtractIndex | None) -> frozenset[str]:
 
 
 def _unlinked(spec: Spec) -> Iterator[Finding]:
-    """A warning for each case source with no input_id whose points quote it, when an input has extracted text."""
+    """A warning for each source of the user's own material with no input_id whose points quote it, when an input has
+    extracted text. In case mode that is a source of kind case alone."""
     if not any(entry.get("text_path") for entry in spec.deck.get("inputs", ())):
         return
+    kinds = ("case",) if spec.deck["meta"]["mode"] == "case" else OWN_KINDS
     quotes = Counter(point["source_id"] for _, point, source in _points(spec)
-                     if source.get("kind") == "case" and not source.get("input_id") and _quoted(point, source)
+                     if source.get("kind") in kinds and not source.get("input_id") and _quoted(point, source)
                      and point.get("excerpt", "").strip() and point.get("excerpt_from") != "image")
-    for k, source_id in enumerate(spec.sources):
+    for k, (source_id, source) in enumerate(spec.sources.items()):
         if quotes[source_id]:
+            said = "" if source["kind"] == "case" else " If the user only said it in the chat, leave it and say so."
             yield _finding("U-N2", "warn", "/sources/%d/input_id" % k,
                            "source %s names no input, so none of its %d quotes was looked up" % (source_id,
                                                                                                 quotes[source_id]),
                            "Add input_id with the id of the entry of inputs it is, so each quote is looked up in the "
-                           "extracted text.")
+                           "extracted text." + said)
 
 
 @rule("U-N2", "warn", "numbers", ALL_MODES)
@@ -599,8 +602,8 @@ def excerpts_are_refound(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
     """An excerpt whose source names an input is re-found in the text extracted from that input; excerpt_from image is
     exempt. An input a source names that has no text gets one warning, and its points keep their grade.
     With no extracted text at all, one warning and nothing graded down. Inputs that name their text_path were
-    extracted, so with no index to look in the rule says nothing. A case source that names no input, though the case
-    was extracted, gets one warning."""
+    extracted, so with no index to look in the rule says nothing. A source of the user's own material that names no
+    input, though an input was extracted, gets one warning."""
     yield from _unlinked(spec)
     candidates = list(_refindable(spec))
     if not candidates:

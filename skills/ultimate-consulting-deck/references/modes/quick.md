@@ -19,9 +19,13 @@ python -I <skill>/scripts/new_spec.py --mode quick --slug <slug> [--slides 3]
 ## What stays the same
 
 - Every number is a data point with its source, and the workbook comes with the deck, even for one slide.
-- Titles, highlights, source lines, the visual pass and the judged rules work as in any deck. For the judged rules on
-  the order of the slides, a deck of one slide gets `n/a`, with that as the note.
+- Titles, highlights, source lines, the visual pass and the judged rules work as in any deck. G-04 gets `n/a` in
+  any quick deck, which has no executive summary, and so do the other rules on the order of the slides when there is
+  one slide. Say why in the note.
+- An `options_matrix` prints the names in `registers.options`. List the options there, or it prints the ids.
 - A web source needs the user's yes, recorded in `meta.research_approvals`.
+- What the user gave you is a source of kind `user_provided`. Give it the `input_id` of its file, or none of its quotes
+  is looked up.
 
 ## What is shorter
 
@@ -34,6 +38,12 @@ python -I <skill>/scripts/new_spec.py --mode quick --slug <slug> [--slides 3]
 
 ## When to leave quick mode
 
-More than five slides, or slides that only make sense in one order, need a storyline: propose strategy mode, and carry
-the data over by copying `data.json` and the slide files into its scaffold. For a storyline with no slides, use
-strategy mode too, and stop at its checkpoint 2.
+More than five slides, or slides that only make sense in one order, need a storyline: propose strategy mode. On a yes:
+
+1. Scaffold the strategy deck under a new slug.
+2. Copy `data.json` and the `inputs/` folder over, then `inputs`, `meta.names`, `meta.research_approvals` and
+   `registers` from the old `deck.json`. If the new scaffold lists options, keep that list and put the real ones in it.
+3. Write each finished slide over the scaffold slide whose job it does, and keep that slide's `section`. Do not copy the
+   files across by name: both decks number theirs from `01.json`.
+
+For a storyline with no slides, use strategy mode too, and stop at its checkpoint 2.

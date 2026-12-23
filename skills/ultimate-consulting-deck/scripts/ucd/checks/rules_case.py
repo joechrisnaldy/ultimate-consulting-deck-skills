@@ -4,9 +4,10 @@ These are this skill's own rules. U-C1 to U-C4 check the case storyline's shape,
 and U-L1 the sources, and U-Q1 and U-Q2 that the agent recorded its judged verdicts, each with a note, and its
 checkpoint answers. U-C1 owns the question-to-section mapping, read from the question's section field and the
 section's question field, and the slide count per section; B-04 owns the exec rows of sections. U-C2 owns the last
-exec row's label, U-C4 the winner it names, there and in each options matrix. U-C1 runs in case mode only, as only a case
-has discussion questions; U-C3 and U-C4 in case and strategy mode, U-C2 in every mode but quick, and the others in every
-mode. U-Q1 and U-Q2 run only on a filled deck, by the one test U-P2 also uses, and the others also on ghost slides.
+exec row's label, U-C4 the winner it names, there and in each options matrix. U-C1 runs in case mode only, as only a
+case has discussion questions; U-C3 and U-C4 in case and strategy mode, U-C2 and U-R2 in every mode but quick, and the
+others in every mode. U-Q1 and U-Q2 run only on a filled deck, by the one test U-P2 also uses, and the others also on
+ghost slides.
 """
 import unicodedata
 from typing import Any, Iterator, Mapping
@@ -24,6 +25,9 @@ CHOICE_MODES = ("case", "strategy")  # the modes whose deck may turn on a choice
 SECTION_SLIDES = (2, 4)
 BOTTOM_LINE = "Bottom line"
 MIN_OPTIONS = 3
+CASE_OPTIONS = "Add the options the case allows, at least %d, so the choice is a real one."
+OPEN_OPTIONS = ("Add the options that are really open, at least %d, so the choice is a real one; to do nothing can be "
+                "one of them.")
 
 # U-R2 and U-R3: risk ratings, lowest first; a risk rated in NEEDS_LEVER before action needs a lever
 RATINGS = ("Low", "Medium", "Medium-High", "High")
@@ -60,11 +64,19 @@ def _in_case_mode(spec: Spec) -> bool:
     return spec.deck["meta"]["mode"] in CASE
 
 
+def _compared(spec: Spec) -> Iterator[tuple[int, Mapping, Mapping]]:
+    """(slide index, slide, body) of each options matrix on a content slide."""
+    for index, slide in enumerate(spec.slides):
+        for body in component_bodies(slide.get("body")) if slide.get("role") == "content" else ():
+            if body.get("kind") == "options_matrix":
+                yield index, slide, body
+
+
 def _choice(spec: Spec) -> str:
     """What makes the deck a choice between options, as a finding names it, or nothing: in a case deck its decision
-    questions, in any other the options its register lists."""
+    questions, in any other the options its register lists or a content slide compares."""
     if not _in_case_mode(spec):
-        return "the choice" if _register(spec, "options") else ""
+        return "the choice" if _register(spec, "options") or any(_compared(spec)) else ""
     decisions = [q["id"] for q in _storyline(spec).get("questions", ()) if q.get("kind") == "decision"]
     return "decision question %s" % ", ".join(decisions) if decisions else ""
 
@@ -167,22 +179,21 @@ def last_exec_row_is_bottom_line(spec: Spec, ctx: CheckContext) -> Iterator[Find
 @rule("U-C3", "fail", "case", CHOICE_MODES)
 def decision_has_options(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
     """A choice has at least 3 options in registers.options: a case deck's when it has a decision question, a strategy
-    deck's when it lists any."""
+    deck's when it lists any or a content slide compares some."""
     choice = _choice(spec)
     options = _register(spec, "options")
     if choice and len(options) < MIN_OPTIONS:
         yield _fail("U-C3", "/registers/options",
                     "%s has %d options in registers.options; it needs at least %d"
                     % (choice, len(options), MIN_OPTIONS),
-                    "Add the options that are really open, at least %d, so the choice is a real one; to do nothing can "
-                    "be one of them." % MIN_OPTIONS)
+                    (CASE_OPTIONS if _in_case_mode(spec) else OPEN_OPTIONS) % MIN_OPTIONS)
 
 
 @rule("U-C4", "fail", "case", CHOICE_MODES)
 def bottom_line_names_the_winner(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
-    """When the deck turns on a choice, exactly one option is the winner, the last exec row's text names it, in any case, and
-    each options matrix that holds it on a content slide frames it. A matrix on a backup slide may look at another
-    choice. U-C2 reports a missing last row."""
+    """When the deck turns on a choice, exactly one option is the winner, the last exec row's text names it, in any
+    case, and each options matrix that holds it on a content slide frames it. A matrix on a backup slide may look at
+    another choice. U-C2 reports a missing last row."""
     choice = _choice(spec)
     if not choice:
         return
@@ -198,15 +209,13 @@ def bottom_line_names_the_winner(spec: Spec, ctx: CheckContext) -> Iterator[Find
         yield _fail("U-C4", "/storyline/exec_rows/%d/text" % (len(rows) - 1),
                     "the last exec row does not name the winning option %r" % winners[0]["name"],
                     "Name the winning option in the last row, as the register writes it.")
-    for index, slide in enumerate(spec.slides):
-        for body in component_bodies(slide.get("body")) if slide.get("role") == "content" else ():
-            if (body.get("kind") == "options_matrix" and winners[0]["id"] in body["options"]
-                    and body["win"] != winners[0]["id"]):
-                yield _fail("U-C4", "/slides/%d/body" % index,
-                            "the options matrix frames %r as the preferred option, and the register's winner is %r"
-                            % (body["win"], winners[0]["id"]),
-                            "Set win to the winner's id and review the ratings and verdicts, or change the winner in "
-                            "registers.options and the last exec row.", slide.get("id"))
+    for index, slide, body in _compared(spec):
+        if winners[0]["id"] in body["options"] and body["win"] != winners[0]["id"]:
+            yield _fail("U-C4", "/slides/%d/body" % index,
+                        "the options matrix frames %r as the preferred option, and the register's winner is %r"
+                        % (body["win"], winners[0]["id"]),
+                        "Set win to the winner's id and review the ratings and verdicts, or change the winner in "
+                        "registers.options and the last exec row.", slide.get("id"))
 
 
 @rule("U-R1", "fail", "register", ALL_MODES)
@@ -235,9 +244,10 @@ def _addressed(levers: tuple) -> set:
     return found
 
 
-@rule("U-R2", "fail", "register", ALL_MODES)
+@rule("U-R2", "fail", "register", STORY_MODES)
 def high_risks_have_levers(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
-    """Every risk rated Medium-High or High before action (its inherent rating) has at least one lever."""
+    """Every risk rated Medium-High or High before action (its inherent rating) has at least one lever. A quick deck may
+    show its risks alone."""
     addressed = _addressed(_register(spec, "levers"))
     for i, risk in enumerate(_register(spec, "risks")):
         if risk["inherent"] in NEEDS_LEVER and risk["id"] not in addressed:

@@ -28,7 +28,7 @@ Never write `answer` for something the user did not say.
 | `cp1-storyline` | Strategy: which storyline? | The type whose reader must do what this reader must do, from the table in `strategy.md`. If nothing says what they must do, `decision` when the material names options, else `strategy`. |
 | `cp1-message` | Quick: what must each slide say? | The strongest message the material proves. |
 | `cp1-audience` | Who reads it, and what do they decide? | The person or board the material names, deciding its main question. If it names nobody, the company's leadership. |
-| `cp1-length` | How long? | The table below. |
+| `cp1-length` | How long? | Case: the table below. Strategy: 8 to 13 content slides, starting from those of the storyline. Quick: one slide. |
 | `cp1-outside-data` | May outside facts be used? | No. The user's material only, with a placeholder where a needed figure is missing. |
 | `cp1-theme` | Which theme? | `jc`, the only one in this version. |
 
@@ -47,8 +47,9 @@ Default length of a case deck, counting the cover, executive summary, agenda, di
 `new_spec.py` takes at most 9 questions: the executive summary has no room for more, so the deck could never be final.
 Merge questions that share an answer, or make two decks, and say so in the final message.
 
-A strategy deck keeps the slides of its storyline, 12 to 14 with the cover, executive summary, agenda and end slide. A
-quick deck has one slide, unless the user asks for more, up to five.
+The storylines start with 8 to 10 content slides, so a strategy deck is 12 to 14 slides with the cover, executive
+summary, agenda and end slide, and at most 17 before you ask what can go to the backup. A quick deck has one slide,
+unless the user asks for more, up to five.
 
 Short material gives a short deck. Do not pad it to reach a number.
 

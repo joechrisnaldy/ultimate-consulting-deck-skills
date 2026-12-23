@@ -39,17 +39,17 @@ modes it runs in; "not quick" is every mode but quick.
 | U-P2 | fail | No `[Insert` text is left once every slide is filled |
 | U-P3 | fail | Every content slide has a source line |
 | U-N1 | fail | A percentage outside -100 to 1000 carries the `large_percent` flag |
-| U-N2 | warn | Each excerpt whose source has an `input_id`, a saved web page included, is found again in the extracted text; if not, the number drops to grade C. A case source with no `input_id` is one warning |
+| U-N2 | warn | Each excerpt whose source has an `input_id`, a saved web page included, is found again in the extracted text; if not, the number drops to grade C. A `case` source with no `input_id` is one warning, and so is a `user_provided` one outside case mode |
 | U-N3 | fail | At most two declared literals per slide, each with a reason, and every entry of `meta.names` is a name, not a quantity, or says why it is a name; no name of a section, option, risk or lever types a quantity |
 | U-N4 | warn | A filled slide holds no placeholder; one that does is tagged "ILLUSTRATIVE: DATA NEEDED" |
 | U-C1 | fail | case: each question has its own section, with 2 to 4 content slides |
 | U-C2 | fail | not quick: the last executive summary row is labelled Bottom line |
-| U-C3 | fail | case, strategy: a choice has at least 3 options. A case deck has a choice when it has a decision question, a strategy deck when it lists any option |
+| U-C3 | fail | case, strategy: a choice has at least 3 options. A case deck has a choice when it has a decision question, a strategy deck when it lists any option or shows an `options_matrix` on a content slide |
 | U-C4 | fail | case, strategy: when there is a choice, exactly one option wins, and the Bottom line names it in the register's words; capitals do not matter. Each `options_matrix` that holds the winner on a content slide has it as `win` |
 | U-R1 | fail | Levers address risks that exist |
-| U-R2 | fail | Every risk rated Medium-High or High before action has a lever |
+| U-R2 | fail | not quick: every risk rated Medium-High or High before action has a lever |
 | U-R3 | fail | A risk rated higher after action has a note saying why |
-| U-S1 | fail | strategy: `storyline.type` is set, the deck has 3 to 7 sections with 1 to 5 content slides each, every content slide names a section, and a `decision` deck lists options |
+| U-S1 | fail | strategy: `storyline.type` is set, the deck has 3 to 7 sections with 1 to 5 content slides each, every content slide names one of those sections, and a `decision` deck lists options |
 | U-S2 | fail | quick: the deck has 1 to 5 content slides, and no sections and no executive summary rows, which it would not draw |
 | U-W1 | fail | Every web source has the user's recorded yes, in `meta.outside_case_approvals` in case mode and in `meta.research_approvals` in any other |
 | U-L1 | fail | Source links are plain http or https addresses |

@@ -21,7 +21,8 @@ listing does not count as looking.
 
 ## The contact sheet first
 
-- The order is cover, executive summary, agenda, then each section behind its divider, then the end slide.
+- The order is cover, executive summary, agenda, then each section behind its divider, then the end slide. When
+  `meta.dividers` is `false` there are no dividers. A quick deck is its own slides and nothing else.
 - No slide looks empty, and none looks like a wall of text.
 - Slides with the same job look alike. No layout repeats so often that the deck feels stamped out.
 - The highlight colour draws the eye to at most one place on each content slide. Number chips do not count, and

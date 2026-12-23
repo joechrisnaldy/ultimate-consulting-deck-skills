@@ -1,17 +1,18 @@
 """What the modes other than case share with it and where they differ: the checks that run in each, the slides a deck
 is made of, and the specs new_spec.py starts them from.
 
-test_rule_fixtures.as_mode turns base-case into a deck of another mode, so the fixtures of a rule that runs in several modes prove it in
-each of them.
+test_rule_fixtures.as_mode turns base-case into a deck of another mode, so the fixtures of a rule that runs in several
+modes prove it in each of them.
 """
 import json
+import re
 import shutil
 
 import jsonpatch
 import pytest
 
 from build_helpers import REPO, TITLE_BOX, _at, _build, _slide_texts, _summary
-from test_rule_fixtures import BASE, FIXTURES, _check, _load_patch, as_mode
+from test_rule_fixtures import BASE, FIXTURES, _check, _load_patch, _load_patches, as_mode
 from test_helpers import _last_json, _refused, _run
 from test_workbook import _book, _records
 
@@ -19,8 +20,10 @@ STORYLINES = ("100-day-plan", "business-case", "competitive-analysis", "decision
               "market-entry", "product-strategy", "proposal", "strategy")
 WITH_OPTIONS = {"decision", "due-diligence", "market-entry"}  # the storylines that start with options to choose from
 TEMPLATES = REPO / "skills" / "ultimate-consulting-deck" / "templates"
-# the rules that run in strategy mode as in case mode and whose own fixture proves it there
-SHARED_RULES = ("U-C2", "U-Q1", "U-Q2", "U-R1", "U-R2", "U-R3", "U-T3", "U-W1")
+# the rules that guard a deck of any mode, and those that guard any deck but a quick one, each proved by its own fixture
+EVERY_MODE = ("U-Q1", "U-Q2", "U-R1", "U-R3", "U-W1")
+NOT_QUICK = ("U-C2", "U-R2", "U-T3")
+OTHER_MODES = ("strategy", "quick", "deep", "restyle")
 WEB_SOURCE = {"op": "add", "path": "/sources/-", "value": {
     "id": "src-web", "kind": "web", "name": "Harbour authority emission notice", "tier": "T1",
     "url": "https://example.org/harbour-emission-notice"}}
@@ -36,8 +39,10 @@ def _patched(*ops: dict) -> dict:
 
 
 def _found(folder, document: dict) -> list:
-    """(rule, pointer, message) of every finding on the document."""
-    return [(f.rule, f.pointer, f.message) for f in _check(folder, document, []).findings]
+    """(rule, pointer, message) of every finding on the document, which must be sound enough for the rules to run."""
+    result = _check(folder, document, [])
+    assert result.rules_run > 0, result.findings
+    return [(f.rule, f.pointer, f.message) for f in result.findings]
 
 
 def _rules(folder, document: dict) -> set:
@@ -70,10 +75,38 @@ def test_sound_strategy_deck_has_no_findings(tmp_path):
     assert _found(tmp_path / "strategy", as_mode(_document(), "strategy")) == []
 
 
-@pytest.mark.parametrize("rule_id", SHARED_RULES)
-def test_rules_that_guard_every_mode(tmp_path, rule_id):
+@pytest.mark.parametrize("mode", OTHER_MODES)
+@pytest.mark.parametrize("rule_id", EVERY_MODE + NOT_QUICK)
+def test_rules_that_guard_every_mode(tmp_path, rule_id, mode):
     broken = jsonpatch.apply_patch(_document(), _load_patch(FIXTURES / "rules" / rule_id / "patch.json"))
-    assert _rules(tmp_path / "strategy", as_mode(broken, "strategy")) == {rule_id}
+    # U-Q2's fixture takes away checkpoint 2, which a quick deck does not have
+    silent = mode == "quick" and rule_id in (*NOT_QUICK, "U-Q2")
+    assert _rules(tmp_path / mode, as_mode(broken, mode)) == (set() if silent else {rule_id})
+
+
+def _fixtures_for_every_mode() -> list:
+    """The rules that say they run in every mode, whose own fixture must raise them in a strategy deck too."""
+    from ucd.checks.core import REGISTRY
+    from ucd.checks.rules_storyline import ALL_MODES
+    return sorted(rule_id for rule_id, info in REGISTRY.items() if info.modes == ALL_MODES)
+
+
+def test_number_and_link_rules_run_in_a_strategy_deck(tmp_path):
+    rules = _fixtures_for_every_mode()
+    assert {"A-07", "B-08", "D5", "U-L1", "U-N2", "U-W1", "V-01"} <= set(rules)
+    for rule_id in rules:
+        folder = FIXTURES / "rules" / rule_id
+        extras = [path for path in folder.iterdir() if path.suffix != ".json"]
+        broken = as_mode(jsonpatch.apply_patch(_document(), _load_patch(folder / "patch.json")), "strategy")
+        assert {f.rule for f in _check(tmp_path / rule_id, broken, extras).findings} == {rule_id}, rule_id
+
+
+@pytest.mark.parametrize("mode", ["strategy", "quick"])
+def test_failed_verdicts_are_reported_in_every_mode(tmp_path, mode):
+    failed = {"verdict": "fail", "note": "The chart carries two messages"}
+    document = as_mode(_patched({"op": "replace", "path": "/qa/judged/G-05", "value": failed}), mode)
+    told = _summary(_build(_written(tmp_path / mode, document), "--out", tmp_path / "out" / "deck.pptx"))
+    assert told["judged_fails"] == [{"rule": "G-05", "note": failed["note"]}]
 
 
 def test_strategy_options_need_three_and_one_winner(tmp_path):
@@ -87,11 +120,44 @@ def test_strategy_options_need_three_and_one_winner(tmp_path):
     assert "question" not in message
     unnamed = _patched({"op": "replace", "path": "/storyline/exec_rows/3/text", "value": "Revisit the fleet by 2030."})
     assert _rules(tmp_path / "unnamed", as_mode(unnamed, "strategy")) == {"U-C4"}
-    # a deck that compares no options needs none; its slides must not name any either, so the matrix goes too
-    kept = [{"op": "replace", "path": "/registers/options", "value": []},
-            {"op": "replace", "path": "/slides/0/body", "value": {
-                "kind": "icon_rows", "rows": [{"icon": "ship", "head": "Lease", "desc": "Keeps cash free"}]}}]
-    assert not {"U-C3", "U-C4"} & _rules(tmp_path / "none", as_mode(_patched(*kept), "strategy"))
+    # the options matrix marks the winner too, and there is one winner, not two
+    for rule_id in ("U-C3", "U-C4"):
+        for k, ops in enumerate(_load_patches(FIXTURES / "rules" / rule_id / "also.json")):
+            broken = as_mode(jsonpatch.apply_patch(_document(), ops), "strategy")
+            assert _rules(tmp_path / ("%s-%d" % (rule_id, k)), broken) == {rule_id}, (rule_id, ops)
+
+
+def _matrices(document: dict) -> list:
+    """The index of each content slide that holds an options matrix."""
+    return [k for k, slide in enumerate(document["slides"])
+            if slide["role"] == "content" and '"options_matrix"' in json.dumps(slide["body"])]
+
+
+def test_an_options_matrix_is_a_choice_with_or_without_a_register(tmp_path):
+    empty = as_mode(_patched({"op": "replace", "path": "/registers/options", "value": []}), "strategy")
+    assert _matrices(empty)
+    assert {"U-C3", "U-C4"} <= _rules(tmp_path / "matrix", empty)
+    # with no matrix the deck compares nothing, so it needs no options
+    rows = {"kind": "icon_rows", "items": [{"icon": "coins", "label": "Lease", "text": "Keeps cash free"}]}
+    slides = [{**slide, "layout": "full", "highlight": "", "body": rows} if k in _matrices(empty) else slide
+              for k, slide in enumerate(empty["slides"])]
+    assert not {"U-C3", "U-C4", "SCHEMA"} & _rules(tmp_path / "none", {**empty, "slides": slides})
+
+
+def test_the_fix_of_too_few_options_keeps_a_case_deck_inside_its_case(tmp_path):
+    two = _patched({"op": "remove", "path": "/registers/options/1"})
+    [case] = _check(tmp_path / "case", two, []).findings
+    [strategy] = _check(tmp_path / "strategy", as_mode(two, "strategy"), []).findings
+    assert "the case allows" in case.fix and "case" not in strategy.fix
+
+
+def test_a_quote_from_the_users_file_is_looked_up_or_warned_about(tmp_path):
+    own = _patched({"op": "replace", "path": "/sources/0/kind", "value": "user_provided"},
+                   {"op": "remove", "path": "/sources/0/input_id"})
+    for mode in ("strategy", "quick"):
+        [(rule_id, pointer, message)] = _found(tmp_path / mode, as_mode(own, mode))
+        assert (rule_id, pointer) == ("U-N2", "/sources/0/input_id") and "looked up" in message, mode
+    assert _found(tmp_path / "case", own) == []  # a case deck is checked as version 0.1.0 checked it
 
 
 def test_research_approval_counts_in_every_mode(tmp_path):
@@ -100,11 +166,19 @@ def test_research_approval_counts_in_every_mode(tmp_path):
     older = _patched(WEB_SOURCE, {"op": "add", "path": "/meta/outside_case_approvals", "value": approval})
     assert _found(tmp_path / "case", approved) == [] == _found(tmp_path / "older", older)
     assert _found(tmp_path / "strategy", as_mode(approved, "strategy")) == []
+    assert _found(tmp_path / "older-strategy", as_mode(older, "strategy")) == []
+    # a yes to one source is no yes to another
+    other = {**WEB_SOURCE, "value": {**WEB_SOURCE["value"], "id": "src-other"}}
+    two = jsonpatch.apply_patch(approved, [other])
+    [(rule_id, _, message)] = _found(tmp_path / "two", as_mode(two, "strategy"))
+    assert rule_id == "U-W1" and "src-other" in message
     # each mode is told the field that fits it
     [(_, _, case)] = _found(tmp_path / "case-no", _patched(WEB_SOURCE))
     [(_, _, strategy)] = _found(tmp_path / "strategy-no", as_mode(_patched(WEB_SOURCE), "strategy"))
     assert "outside_case_approvals" in case and "research_approvals" not in case
     assert "research_approvals" in strategy and "case" not in strategy
+    [(_, _, quick)] = _found(tmp_path / "quick-no", as_mode(_patched(WEB_SOURCE), "quick"))
+    assert quick == strategy
 
 
 def test_quick_needs_two_checkpoints(tmp_path):
@@ -116,6 +190,11 @@ def test_quick_needs_two_checkpoints(tmp_path):
     assert _found(tmp_path / "two", no_storyline_stop) == []
     not_delivered = as_mode(_patched({"op": "remove", "path": "/qa/checkpoints/cp3"}), "quick")
     assert _rules(tmp_path / "one", not_delivered) == {"U-Q2"}
+
+
+def test_dividers_takes_true_or_false_and_no_text(tmp_path):
+    said = {**_document(), "meta": {**_document()["meta"], "dividers": "false"}}
+    assert [(f.rule, f.pointer) for f in _check(tmp_path / "text", said, []).findings] == [("SCHEMA", "/meta/dividers")]
 
 
 def test_dividers_false_leaves_out_only_dividers(tmp_path):
@@ -181,6 +260,42 @@ def test_the_storylines_are_the_same_in_the_schema_and_the_templates():
     assert tuple(sorted(path.stem for path in (TEMPLATES / "strategy").glob("*.json"))) == STORYLINES
 
 
+def _texts(node) -> list:
+    """Every text in a JSON document, keys left out."""
+    if isinstance(node, dict):
+        return [text for value in node.values() for text in _texts(value)]
+    if isinstance(node, list):
+        return [text for value in node for text in _texts(value)]
+    return [node] if isinstance(node, str) else []
+
+
+def test_every_placeholder_of_a_template_is_one_the_check_finds():
+    from ucd.checks.rules_storyline import PLACEHOLDER
+    files = sorted(TEMPLATES.rglob("*.json"))
+    assert len(files) > len(STORYLINES)
+    for path in files:
+        for text in _texts(json.loads(path.read_text(encoding="utf-8"))):
+            assert text.count("[") == text.count(PLACEHOLDER), (path.name, text)
+
+
+@pytest.mark.parametrize("name", STORYLINES)
+def test_a_storyline_scaffold_leaves_no_text_that_could_pass_for_finished(tmp_path, name):
+    from ucd.checks.rules_storyline import PLACEHOLDER
+    from ucd.spec.load import read_document
+    assert _run("new_spec.py", "--mode", "strategy", "--storyline", name, "--slug", "deck", "--dir",
+                tmp_path).returncode == 0
+    document = read_document(tmp_path / "deck")
+    story = json.loads((TEMPLATES / "strategy" / (name + ".json")).read_text(encoding="utf-8"))
+    rows = document["storyline"]["exec_rows"]
+    assert [(row["label"], row["text"], row.get("section")) for row in rows] == [
+        *((s["label"], s["text"], s["id"]) for s in story["sections"]), ("Bottom line", story["bottom_line"], None)]
+    assert len({row["label"] for row in rows}) == len(rows)
+    prose = [document["storyline"]["answer"], *(row["text"] for row in rows),
+             *(option["name"] for option in document["registers"]["options"]),
+             *(slide[key] for slide in document["slides"] for key in ("title", "source"))]
+    assert [text for text in prose if PLACEHOLDER not in text] == []
+
+
 @pytest.mark.parametrize("name", STORYLINES)
 def test_every_storyline_scaffolds_and_builds(tmp_path, name):
     from ucd.spec.load import read_document
@@ -235,6 +350,19 @@ def test_a_strategy_deck_has_three_to_seven_sections(tmp_path):
             [("/sections", True)] if wrong else []), (count, found)
 
 
+def test_a_slide_of_a_section_that_is_gone_is_named(tmp_path):
+    document = as_mode(_document(), "strategy")
+    slides = [{**slide, "section": "gone"} if k == 1 else slide for k, slide in enumerate(document["slides"])]
+    [found] = _check(tmp_path / "gone", {**document, "slides": slides}, []).findings
+    assert (found.rule, found.pointer, found.slide) == ("U-S1", "/slides/1/section", slides[1]["id"])
+    assert "'gone', which does not exist" in found.message
+    ghost = {"id": "loose", "role": "content", "status": "ghost", "source": "Source: the team",
+             "title": "A slide that nobody has given a section to is still a loose end"}
+    with_ghost = {**document, "slides": [*document["slides"], ghost]}
+    loose = [f for f in _check(tmp_path / "loose", with_ghost, []).findings if f.rule == "U-S1"]
+    assert [(f.slide, f.pointer) for f in loose] == [("loose", "/slides/%d" % len(slides))]
+
+
 def test_a_decision_deck_lists_its_options(tmp_path):
     document = as_mode(_patched({"op": "replace", "path": "/registers/options", "value": []}), "strategy")
     decision = {**document, "storyline": {**document["storyline"], "type": "decision"}}
@@ -254,7 +382,7 @@ def test_quick_scaffold_builds(tmp_path, slides):
     assert _last_json(run.stdout) == {"ok": True, "spec": str(root), "slides": slides}
     document = read_document(root)
     assert document["meta"]["mode"] == "quick" and "sections" not in document
-    assert "exec_rows" not in document["storyline"] and len({s["id"] for s in document["slides"]}) == slides
+    assert document["storyline"] == {} and len({s["id"] for s in document["slides"]}) == slides
     assert _last_json(_run("check.py", root).stdout)["warns"] == 0
     built = _build(root, "--out", tmp_path / "out" / "deck.pptx")
     assert built.returncode == 0, built.stderr
@@ -304,9 +432,55 @@ def test_guides_name_every_mode_that_works(monkeypatch):
     assert all("later version" in status[mode] for mode in set(status) - ready)
 
 
+def _table(text: str, first: str) -> list:
+    """The rows of the one table whose heading row starts with those cells, without its heading."""
+    [start] = [k for k, line in enumerate(text.splitlines()) if line.startswith("| %s |" % first)]
+    lines = text.splitlines()[start:]
+    end = next((k for k, line in enumerate(lines) if not line.startswith("|")), len(lines))
+    return _rows("\n".join(lines[:end]))[2:]
+
+
+def _commands(text: str) -> list:
+    """The options of each new_spec.py command in a guide, with a real value for each name in angle brackets."""
+    found = re.findall(r"new_spec\.py (--mode [^`\n]+)", text)
+    for name, value in (("<slug>", "deck"), ("<type>", "decision"), ("<N>", "2"), ("<folder>", "work")):
+        found = [command.replace(name, value) for command in found]
+    return [re.sub(r"(\S+?)\|\S+", r"\1", command.replace("[", "").replace("]", "")).split() for command in found]
+
+
+def test_every_scaffold_command_in_the_guides_is_one_the_script_takes(monkeypatch):
+    monkeypatch.syspath_prepend(str(TEMPLATES.parent / "scripts"))
+    import new_spec
+    guides = [TEMPLATES.parent / "SKILL.md", *sorted(REFERENCES.rglob("*.md"))]
+    commands = [command for path in guides for command in _commands(path.read_text(encoding="utf-8"))]
+    assert {command[1] for command in commands} == set(new_spec.OWN_OPTIONS)
+    for command in commands:
+        assert new_spec._problem(new_spec._parser().parse_args(command)) is None, command
+
+
+def test_the_guides_describe_the_deck_each_mode_draws():
+    guides = {path.stem: " ".join(path.read_text(encoding="utf-8").split()) for path in REFERENCES.rglob("*.md")}
+    order = next(part for part in guides["visual-qa"].split(" - ") if part.startswith("The order is"))
+    assert "`meta.dividers` is `false`" in order and "A quick deck" in order
+    assert "G-04" in guides["quick"]
+    for name in ("strategy", "quick"):  # a source without it is never looked up
+        assert "`input_id`" in guides[name], name
+    from ucd.checks import rules_modes
+    said = "%d to %d sections, each with %d to %d content slides" % (
+        *rules_modes.STRATEGY_SECTIONS, *rules_modes.STRATEGY_SLIDES)
+    assert said in guides["strategy"]
+
+
+def test_the_component_named_for_each_job_exists():
+    bodies = {path.stem.split(".")[0] for path in (TEMPLATES.parent / "scripts/ucd/spec/schema/body").glob("*.json")}
+    guide = (REFERENCES / "modes" / "strategy.md").read_text(encoding="utf-8")
+    named = {name for row in _table(guide, "The section is about") for name in re.findall(r"`(\w+)`", row[-1])}
+    assert named and named <= bodies, named - bodies
+
+
 def test_the_strategy_guide_lists_each_storyline_with_its_sections():
     guide = (REFERENCES / "modes" / "strategy.md").read_text(encoding="utf-8")
-    listed = {row[0].strip("`"): row[-1] for row in _rows(guide) if row[0].strip("`") in STORYLINES}
+    listed = {row[0].strip("`"): row[-1] for row in _table(guide, "Type")}
     assert set(listed) == set(STORYLINES)
     for name, said in listed.items():
         story = json.loads((TEMPLATES / "strategy" / (name + ".json")).read_text(encoding="utf-8"))
@@ -315,12 +489,15 @@ def test_the_strategy_guide_lists_each_storyline_with_its_sections():
 
 def test_the_checks_guide_gives_the_modes_of_each_rule():
     from ucd.checks.core import REGISTRY
-    said = {row[0]: row[2] for row in _rows((REFERENCES / "checks.md").read_text(encoding="utf-8"))
-            if row[0] in REGISTRY}
+    from ucd.checks.rules_storyline import ALL_MODES
+    rows = _table((REFERENCES / "checks.md").read_text(encoding="utf-8"), "Rule | Level")
+    said = {row[0]: row[2] for row in rows}
     assert set(said) == set(REGISTRY)
+    assert {row[0]: row[1] for row in rows} == {rule_id: info.level for rule_id, info in REGISTRY.items()}
     modes = {rule_id: info.modes for rule_id, info in REGISTRY.items()}
     prefix = {("case",): "case: ", ("case", "strategy"): "case, strategy: ", ("strategy",): "strategy: ",
               ("quick",): "quick: ", ("case", "strategy", "deep", "restyle"): "not quick: "}
+    assert set(modes.values()) <= {ALL_MODES, *prefix}  # a new set of modes needs a prefix of its own
     for rule_id, text in said.items():
         started = [start for start in prefix.values() if text.startswith(start)]
         assert started == ([prefix[modes[rule_id]]] if modes[rule_id] in prefix else []), (rule_id, text)

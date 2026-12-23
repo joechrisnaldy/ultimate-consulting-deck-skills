@@ -27,8 +27,9 @@ python -I <skill>/scripts/new_spec.py --mode strategy --storyline business-case 
 ```
 
 The scaffold is a start, not a form to fill in. Rename, merge, drop or add sections until the story fits this reader:
-3 to 7 sections, each with 1 to 5 content slides. Keep `storyline.type` as it is. A section the material says nothing
-about is either a gap to raise at checkpoint 2 or a section to drop, never one to pad.
+3 to 7 sections, each with 1 to 5 content slides. When you rename or drop a section's id, change `section` on its slides
+and on its executive summary row too. Keep `storyline.type` as it is. A section the material says
+nothing about is either a gap to raise at checkpoint 2 or a section to drop, never one to pad.
 
 ## From the material to the answer
 
@@ -72,21 +73,23 @@ it is possible. The Bottom line row must name the winner in the register's words
 the same one. Judge every option on the same measure, period and assumptions. If the winner is best on every line, the
 measures were chosen to fit the answer.
 
-A deck of another type may list options too, and the same rules then apply. If the deck compares none, leave
-`registers.options` empty.
+A deck of another type may compare options too, and the same rules then apply: list them in `registers.options` before
+you draw an `options_matrix`. If the deck compares none, leave the list empty.
 
 ## Executive summary, length and dividers
 
 - One row per section, in deck order, each with that section's message and its number, then a last row labelled
   `Bottom line`: what to do, by when, and what would change the choice.
 - The scaffolds have 8 to 10 content slides. With the cover, the executive summary, the agenda and the end slide, that
-  is a deck of 12 to 14. Past 13 content slides, ask whether the extra ones belong in the backup.
+  is a deck of 12 to 14. Up to 13 content slides is still normal; past that, ask whether the extra ones belong in the
+  backup.
 - `meta.dividers` is `false`, so no slide opens a section; the small text at the top of each slide names it. Set it to
   `true` for a deck of more than 20 slides, or one that several people present. Each divider adds a slide.
 
 ## Sources and research
 
-- What the user gave you is a source of kind `user_provided`. A public page is `web`, with its `url` and `tier`.
+- What the user gave you is a source of kind `user_provided`. Give it the `input_id` of its file, or none of its quotes
+  is looked up. A public page is `web`, with its `url` and `tier`.
 - Ask before you search or open a page, and say on which sites and how many. When the user agrees to a source, add
   `{"source_id", "note"}` to `meta.research_approvals`. The check refuses a web source that is not listed there.
 - The user's own figures never go into a search. Search for the public side of the comparison only.
