@@ -9,8 +9,8 @@ scripts themselves are tested on macOS and Linux, not on Windows.
 
 ## What you need
 
-- **Python 3.10 to 3.14.** Check with `python3 --version`. If yours is older or newer, get 3.14 from
-  [python.org](https://www.python.org/downloads/).
+- **Python 3.10 to 3.14**, tested with 3.10, 3.13 and 3.14. Check with `python3 --version`. If yours is older or newer,
+  get 3.14 from [python.org](https://www.python.org/downloads/).
 - **Five Python packages:** python-pptx, XlsxWriter, lxml, pillow and typing-extensions. You do not have to install them
   yourself: the agent asks for your yes, then puts them in a folder of their own.
 - **LibreOffice and pdftoppm, if you want the agent to see the slides.** The deck builds without them, but the agent

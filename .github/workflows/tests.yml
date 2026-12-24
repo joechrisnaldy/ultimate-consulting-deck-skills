@@ -1,4 +1,4 @@
-# Runs every test on a pull request, and again on main after a merge. It may read the repository and nothing else.
+# Runs the tests on a pull request, and again on main after a merge. It may read the repository and nothing else.
 name: Tests
 
 on:
@@ -37,9 +37,11 @@ jobs:
         run: |
           python -I -m pip install --require-hashes --only-binary=:all: -r skills/ultimate-consulting-deck/requirements.txt
           python -I -m pip install --require-hashes --only-binary=:all: -r requirements-dev.txt
-      - name: Run every test
+      - name: Run the tests
         shell: bash
-        run: python -I -B -m pytest -q -rs | tee tests.log
+        run: python -I -B -m pytest -q -rfEs | tee tests.log
       # one test compares with Arial, which only a Mac has; any other skip means that something was not tested
-      - name: Check that no more than one test was skipped
-        run: tail -n 1 tests.log | grep -Eq '^[0-9]+ passed(, 1 skipped)?(, [0-9]+ warnings?)? in '
+      - name: Check that at least 500 tests passed and no more than one was skipped
+        run: |
+          tail -n 1 tests.log
+          tail -n 1 tests.log | grep -Eq '^([5-9][0-9]{2}|[0-9]{4,}) passed(, 1 skipped)?(, [0-9]+ warnings?)? in '

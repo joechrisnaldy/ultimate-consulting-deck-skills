@@ -14,7 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "skills" / "ulti
 from ucd.draw.theme import contrast, theme_problems  # noqa: E402
 
 HIGHLIGHT_MIN_DE = 20.0
-CONTRAST_FLOORS = (
+PAGE = "#FFFFFF"  # the background of every slide, which is no role of a theme
+CONTRAST_FLOORS = (  # each pair of colours that a slide uses for text; muted is for small notes such as the source
     ("inverse", "structure", 7.0),
     ("structure", "highlight", 4.5),
     ("inverse", "secondary", 4.5),
@@ -24,6 +25,18 @@ CONTRAST_FLOORS = (
     ("text", "wash_bad", 7.0),
     ("text", "wash_worst", 7.0),
     ("structure", "caution", 4.5),
+    ("text", "page", 7.0),
+    ("structure", "page", 7.0),
+    ("secondary", "page", 4.5),
+    ("bad", "page", 4.5),
+    ("muted", "page", 4.0),
+    ("text", "inverse", 7.0),
+    ("text", "panel", 7.0),
+    ("structure", "panel", 7.0),
+    ("structure", "wash_good", 4.5),
+    ("structure", "wash_caution", 4.5),
+    ("structure", "wash_bad", 4.5),
+    ("structure", "wash_worst", 4.5),
 )
 
 
@@ -97,8 +110,9 @@ def check_theme(theme_dict: object) -> list[str]:
     if problems:
         return problems
     roles = theme_dict["roles"]
+    colours = {**roles, "page": PAGE}
     for fg, bg, floor in CONTRAST_FLOORS:
-        ratio = contrast(roles[fg], roles[bg])
+        ratio = contrast(colours[fg], colours[bg])
         if ratio < floor:
             problems.append("%s on %s contrast %.3f is below %s" % (fg, bg, _down(ratio), floor))
     for other in ("good", "bad", "caution"):
@@ -108,15 +122,25 @@ def check_theme(theme_dict: object) -> list[str]:
     return problems
 
 
+def check_file(path: Path) -> list[str]:
+    """The problems of a theme file, one of them being a name that is not the file's, which build.py refuses."""
+    try:
+        theme_dict = json.loads(path.read_text(encoding="utf-8"))
+        problems = check_theme(theme_dict)
+    except (OSError, ValueError, RecursionError) as error:
+        return ["cannot be read: %s" % error]
+    if not problems and theme_dict["name"] != path.stem:
+        return ["name is %r but the file is %s" % (theme_dict["name"], path.name)]
+    return problems
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Check theme files: every role is there and texts stay readable.")
+    parser = argparse.ArgumentParser(description="Check theme files: every role is there, and text stays readable in "
+                                                 "each pair of colours that the slides use for it.")
     parser.add_argument("themes", metavar="THEME.json", nargs="+", type=Path)
     failed = False
     for path in parser.parse_args(argv).themes:
-        try:
-            problems = check_theme(json.loads(path.read_text(encoding="utf-8")))
-        except (OSError, ValueError, RecursionError) as error:
-            problems = ["cannot be read: %s" % error]
+        problems = check_file(path)
         failed = failed or bool(problems)
         print("\n".join("%s: %s" % (path, problem) for problem in problems or ["ok"]))
     return int(failed)

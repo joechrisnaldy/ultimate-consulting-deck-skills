@@ -20,7 +20,12 @@ CONTRAST_ROWS = (
     ("inverse", "structure", 7.0), ("structure", "highlight", 4.5), ("inverse", "secondary", 4.5),
     ("structure", "ghost", 7.0), ("text", "wash_good", 7.0), ("text", "wash_caution", 7.0),
     ("text", "wash_bad", 7.0), ("text", "wash_worst", 7.0), ("structure", "caution", 4.5),
+    ("text", "page", 7.0), ("structure", "page", 7.0), ("secondary", "page", 4.5), ("bad", "page", 4.5),
+    ("muted", "page", 4.0), ("text", "inverse", 7.0), ("text", "panel", 7.0), ("structure", "panel", 7.0),
+    ("structure", "wash_good", 4.5), ("structure", "wash_caution", 4.5), ("structure", "wash_bad", 4.5),
+    ("structure", "wash_worst", 4.5),
 )
+PAGE = "#FFFFFF"  # no theme can change it
 
 
 @pytest.fixture
@@ -102,7 +107,8 @@ def test_jc_theme_has_every_role(theme_mod):
     assert (jc.name, jc.font) == ("jc", "Arial")
 
 
-@pytest.mark.parametrize("path", sorted(JC_JSON.parent.iterdir()), ids=lambda path: path.name)
+@pytest.mark.parametrize("path", sorted(path for path in JC_JSON.parent.iterdir() if path.name != ".DS_Store"),
+                         ids=lambda path: path.name)
 def test_every_theme_passes_theme_check(theme_mod, check_mod, path):
     theme_mod().load_theme(path.stem)
     assert path.suffix == ".json" and check_mod().check_theme(json.loads(path.read_text(encoding="utf-8"))) == []
@@ -114,13 +120,15 @@ def test_theme_check_runs_on_a_file(tmp_path):
                               cwd=tmp_path, capture_output=True, text=True, timeout=60)
         return done.returncode, done.stdout.splitlines(), done.stderr
 
-    pale, broken = tmp_path / "pale.json", tmp_path / "broken.json"
+    pale, broken, copied = tmp_path / "pale.json", tmp_path / "broken.json", tmp_path / "copied.json"
     pale.write_text(json.dumps(dict(_with_role("structure", "#7F7F7F"), name="pale")), encoding="utf-8")
     broken.write_text("{", encoding="utf-8")
     assert run(JC_JSON) == (0, ["%s: ok" % JC_JSON], "")
     code, told, _ = run(JC_JSON, pale)
     assert code == 1 and told[0].endswith("jc.json: ok")
     assert "pale.json: structure on highlight contrast" in "".join(told)
+    copied.write_text(JC_JSON.read_text(encoding="utf-8"), encoding="utf-8")
+    assert run(copied)[:2] == (1, ["%s: name is 'jc' but the file is copied.json" % copied])
     code, told, errors = run(broken)
     assert code == 1 and "broken.json: cannot be read" in told[0] and "Traceback" not in errors
     assert run()[0] == 2
@@ -148,6 +156,18 @@ def test_check_theme_flags_low_contrast(check_mod):
     data["roles"]["structure"] = "#7F7F7F"
     problems = check_mod().check_theme(data)
     assert any("structure on highlight" in p for p in problems)
+
+
+def test_check_theme_flags_text_that_cannot_be_seen(check_mod):
+    """Text on the white page and on a panel, and every pair of colours that a component says it uses."""
+    check = check_mod().check_theme
+    for role, colour, told in (("text", "#FFFFFF", "text on page"), ("muted", "#E8E8E8", "muted on page"),
+                               ("structure", "#FFFFFF", "structure on page"), ("panel", "#000000", "text on panel")):
+        assert any(told in problem for problem in check(_with_role(role, colour))), told
+    from ucd.components import REGISTRY
+    checked = {frozenset(pair[:2]) for pair in check_mod().CONTRAST_FLOORS}
+    used = {frozenset(pair) for kind in REGISTRY for pair in kind.text_on_fill}
+    assert len(used) > 9 and used <= checked, used - checked
 
 
 def test_check_theme_flags_malformed_colour(check_mod):
@@ -274,12 +294,13 @@ def test_check_theme_pins_each_contrast_floor(theme_mod, check_mod, monkeypatch)
     jc = _jc_dict()["roles"]
     wrong = []
     for fg, bg, floor in CONTRAST_ROWS:
-        candidates = _greys() + _one_channel_moves(jc[bg])
-        below, above = _straddle(lambda g: contrast(jc[fg], g), candidates, floor)
+        moved, kept = (fg, PAGE) if bg == "page" else (bg, jc[fg])
+        candidates = _greys() + _one_channel_moves(jc[moved])
+        below, above = _straddle(lambda g: contrast(kept, g), candidates, floor)
         prefix = "%s on %s contrast" % (fg, bg)
-        if not any(p.startswith(prefix) for p in check(_with_role(bg, below))):
+        if not any(p.startswith(prefix) for p in check(_with_role(moved, below))):
             wrong.append((prefix, "not flagged at", below))
-        if any(p.startswith(prefix) for p in check(_with_role(bg, above))):
+        if any(p.startswith(prefix) for p in check(_with_role(moved, above))):
             wrong.append((prefix, "flagged at", above))
     assert wrong == []
     tc = check_mod()

@@ -35,9 +35,10 @@ Pull requests are welcome. For anything larger than a small fix, open an issue f
    ~/.venvs/ucd-dev/bin/python -I -m pytest -q
    ```
 
-4. Open the pull request. GitHub runs all the tests on Linux with Python 3.10, 3.13 and 3.14. If one fails, open its
-   log: the last lines name the test and what it expected. The tests of a first pull request wait for a maintainer to
-   start them.
+4. Open the pull request. GitHub runs the tests on Linux with Python 3.10, 3.13 and 3.14, all but one, which needs the
+   Arial of a Mac. If a run fails, open its log: near the end, each line that starts with `FAILED` names a test and what
+   went wrong. A run also fails when a second test is skipped. The tests of a first pull request wait for a maintainer
+   to start them.
 
 Use only made-up companies and figures in tests and in demo content. Do not copy text or templates from a consulting
 firm or a paid product.
@@ -57,9 +58,11 @@ the steps below name its files. In the paths, `ucd/` stands for `skills/ultimate
    `tests/fixtures/base-case/data.json`.
 4. **The list.** Add the component to `ucd/components/__init__.py`. If its slide is an exhibit with little text, add the
    kind to `EXHIBIT_KINDS` in `ucd/checks/rules_storyline.py` too, or a check may call the slide too empty.
-5. **The test bodies.** Put a full one in `tests/fixtures/components/KIND/filled/body.json` and an unfinished one in
-   `tests/fixtures/components/KIND/ghost/body.json`. In `tests/test_components.py`, add the kind to `BUDGETS` with the
-   number of texts it may draw in the highlight colour. Write a test for what is special about your component.
+5. **The test bodies.** Copy the example of step 3, unchanged, to `tests/fixtures/components/KIND/filled/body.json`; a
+   test compares the two. Put an unfinished body in `tests/fixtures/components/KIND/ghost/body.json`. In
+   `tests/test_components.py`, add the kind to `BUDGETS` with the number of texts it may draw in the highlight colour.
+   If a field holds a code that the slide does not show as written, such as the name of an icon, add the field to
+   `CODES` there. Write a test for what is special about your component.
 6. **The guide and the README's numbers.** Write both again:
 
    ```bash
@@ -84,17 +87,28 @@ A theme is one file of colours: `skills/ultimate-consulting-deck/assets/themes/j
 
 1. Copy it to a new name in the same folder, such as `forest.json`, and set `name` in it to `forest`.
 2. Change the colours. Keep every role and the font: the checks measure text in Arial.
-3. Check that every text stays readable and that the highlight does not look like good, bad or caution:
+3. Check that text stays readable in each pair of colours the slides use for it, and that the highlight does not look
+   like good, bad or caution:
 
    ```bash
    ~/.venvs/ucd-dev/bin/python -I tools/theme_check.py skills/ultimate-consulting-deck/assets/themes/forest.json
    ```
 
-4. Build the demo in it, draw it and look at the pictures:
+4. Build the demo in it, draw it and look at the pictures. The names along the axis of a chart stay black in every
+   theme:
 
    ```bash
    ~/.venvs/ucd-dev/bin/python -I skills/ultimate-consulting-deck/scripts/build.py examples/demo-harbour-line/spec --theme forest --out /tmp/forest.pptx
    ~/.venvs/ucd-dev/bin/python -I skills/ultimate-consulting-deck/scripts/qa_render.py /tmp/forest.pptx --out /tmp/forest-pictures
+   ```
+
+5. Some pages say that `jc` is the only theme. Name yours here, in `README.md` under "The look", and in three guides
+   that the agent reads: `skills/ultimate-consulting-deck/references/workflow.md`,
+   `skills/ultimate-consulting-deck/references/defaults.md` and
+   `skills/ultimate-consulting-deck/references/spec-guide.md`. Write the README's numbers again, then run all the tests:
+
+   ```bash
+   ~/.venvs/ucd-dev/bin/python -I tools/readme_numbers.py --write README.md
    ```
 
 Do not copy the colours of a real consulting firm.

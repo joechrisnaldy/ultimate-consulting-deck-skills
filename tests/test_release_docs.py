@@ -99,7 +99,7 @@ def test_the_contribution_guide_names_what_is_there():
     commands = [line.strip() for fence in FENCE.findall(re.sub(r"^ {3}", "", asked, flags=re.M))
                 for line in fence.splitlines() if "/bin/python -I " in line]
     ran = [re.search(r"python -I (\S+\.py)", command).group(1) for command in commands]
-    assert len(ran) == 7 and [name for name in ran if not (REPO / name).is_file()] == []
+    assert len(ran) == 8 and [name for name in ran if not (REPO / name).is_file()] == []
     options = {flag for command in commands for flag in re.findall(r"--[a-z]+", command)}
     shown = "".join(subprocess.run([sys.executable, "-I", "-B", str(REPO / name), "--help"], capture_output=True,
                                    text=True, timeout=60).stdout for name in sorted(set(ran)))

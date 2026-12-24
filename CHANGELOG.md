@@ -7,15 +7,14 @@ All five modes are there, and every change to the skill is now tested in the ope
 
 New:
 
-- **Tests on GitHub:** every pull request, and every change to the main version, runs all the tests on Linux with Python
-  3.10, 3.13 and 3.14.
+- **Tests on GitHub:** every pull request, and every change to the main version, runs the tests on Linux with Python
+  3.10, 3.13 and 3.14, all but one, which needs the Arial of a Mac.
 - **Steps for adding a component or a theme** in `CONTRIBUTING.md`, and forms for bugs, ideas and pull requests.
 - **A check for a new theme's colours** that you can run by itself, `tools/theme_check.py`.
 
 Not tested yet:
 
-- strategy, quick, restyle and deep modes in a fresh session: their examples were made in the session that built the
-  modes;
+- strategy, quick, restyle and deep modes in a fresh session: so far they were used only in the session that built them;
 - agents other than Claude Code, which was tried in case mode only, with the versions just before 0.1.0;
 - an agent on Linux, and Windows altogether;
 - Python versions other than 3.10, 3.13 and 3.14;

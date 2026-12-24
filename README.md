@@ -173,12 +173,13 @@ The scripts themselves do not use the network.
 
 ## Not tested yet
 
-Version 1.0.0 was built on a Mac with Claude Code. Its scripts are tested on Linux too: every change runs all the tests
-there. Case mode was also tried in fresh Claude Code sessions on the Mac, just before the first release. Strategy,
-quick, restyle and deep modes were not.
+Version 1.0.0 was built on a Mac with Claude Code. Its scripts are tested on Linux too: every change runs the tests
+there, all but one, which needs the Arial of a Mac. Case mode was also tried in fresh Claude Code sessions on the Mac,
+just before the first release. Strategy, quick, restyle and deep modes were not.
 
-Nobody has checked the skill in any other agent, with an agent on Linux, on Windows at all, in Keynote, with the
-workbook in Excel, or with Chinese, Japanese or Korean text in PowerPoint. If you try one of these, please
+Nobody has checked the skill in any other agent, with an agent on Linux, on Windows at all, on a Python version that
+[INSTALL.md](INSTALL.md) does not list as tested, in Keynote, with the workbook in Excel, or with Chinese, Japanese or
+Korean text in PowerPoint. If you try one of these, please
 [open an issue](https://github.com/joechrisnaldy/ultimate-consulting-deck-skills/issues) and say how it went.
 
 ## Credits
