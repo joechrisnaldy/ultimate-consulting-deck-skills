@@ -37,8 +37,8 @@
         "kind": "icon_rows",
         "items": [
           {
-            "icon": "scale",
-            "label": "The claim holds in part",
+            "icon": "x",
+            "label": "The claim fails, if only just",
             "text": "The rate has recovered from {g26x} to {g_ttmx}, but was {g24x} in FY24"
           },
           {

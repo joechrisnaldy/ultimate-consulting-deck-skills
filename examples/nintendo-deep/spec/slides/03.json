@@ -52,8 +52,8 @@
           },
           {
             "icon": "calendar",
-            "label": "October to December decides",
-            "text": "Last year {hw_q3} of the {h2_last} sold in those months. The same pattern now needs {q3_need}"
+            "label": "December gives an early sign",
+            "text": "Last year {hw_q3} of the {h2_last} sold from October to December. The same pattern now needs {q3_need}"
           },
           {
             "icon": "filetext",
@@ -64,7 +64,7 @@
       }
     }
   },
-  "source": "Source: Nintendo, results material, November 2026, and price notice, May 2026; team analysis",
+  "source": "Source: Nintendo, results material, November 2026, sales by region, March 2026, and price notice, May 2026; team analysis",
   "footnotes": [
     "Units are sales by Nintendo, mostly to retailers. Switch 2 went on sale in June 2025. The last column is the yearly forecast less the first half."
   ]

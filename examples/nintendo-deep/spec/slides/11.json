@@ -3,14 +3,14 @@
   "role": "content",
   "section": "next",
   "status": "filled",
-  "title": "Four signs would show that holding the price was wrong",
+  "title": "Four signs would make us look at the answer again",
   "highlight": "Four signs",
   "count_word": 4,
   "layout": "full",
   "body": {
     "kind": "table",
     "columns": [
-      "What could prove it wrong",
+      "What could change the answer",
       "Sign to watch",
       "Owner",
       "What we would do"
@@ -29,7 +29,7 @@
         },
         {
           "kind": "txt",
-          "text": "Fewer than {q3_need} consoles from October to December 2026"
+          "text": "Fewer than {h2_need} consoles this winter; the early sign is fewer than {q3_need} by the end of December"
         },
         {
           "kind": "label",
@@ -43,11 +43,11 @@
       [
         {
           "kind": "bold",
-          "text": "A console earns more than we assume"
+          "text": "A buyer brings in more than we assume"
         },
         {
           "kind": "txt",
-          "text": "Nintendo's own profit per console"
+          "text": "Nintendo's own profit per console, and its sales of memberships and add-ons"
         },
         {
           "kind": "label",
@@ -98,6 +98,6 @@
   },
   "source": "Source: Nintendo, results material and policy briefing, November 2026; team analysis",
   "footnotes": [
-    "The signs, the owners and the responses are the team's proposal."
+    "The signs, the owners and the responses are the team's proposal. Winter means October to March. Units are sales by Nintendo, mostly to retailers, so check shop stocks too."
   ]
 }

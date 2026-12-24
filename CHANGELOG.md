@@ -5,12 +5,12 @@
 New:
 
 - **Deep mode, first version:** a deck for a hard question that is still open. The question is taken apart into claims,
-  each claim is tested on a slide of its own, and the answer is built from what held. You approve the question and the
+  each claim is tested on at least one slide, and the answer is built from what held. You approve the question and the
   issue tree before the work starts. It has no maps, organization charts or tornado charts.
 - **An issue tree component**, drawn from the claims in the spec: first with how each one is tested, then with its
   verdict and what was found.
-- **Checks for the tree:** a deck fails while a claim has no slide that tests it, or a tested claim has no verdict. No
-  check can tell whether a verdict is right.
+- **Checks for the tree:** a deck fails while a claim has no slide that tests it, a tested claim has no verdict, or no
+  slide shows the verdicts. No check can tell whether a verdict is right.
 - **An example of a deep deck:** whether Nintendo should hold the raised price of the Switch 2 or cut it.
 
 Changed:

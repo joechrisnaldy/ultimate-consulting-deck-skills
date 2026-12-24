@@ -3,7 +3,7 @@
   "role": "content",
   "section": "profit",
   "status": "filled",
-  "title": "Even over five years, a {cut} cut pays only if it sells {need5} more consoles every year",
+  "title": "Even counting five years of games, a {cut} cut pays only if it sells {need5} more consoles every year",
   "tests": [
     "payback"
   ],
@@ -59,12 +59,12 @@
           {
             "icon": "up",
             "label": "When it could pay",
-            "text": "Counting five years of games, sales must rise by about {need5_share}"
+            "text": "Counting five years of games for each console, sales must rise by about {need5_share}"
           },
           {
             "icon": "search",
             "label": "What we do not know",
-            "text": "What Nintendo earns on a console. We assume zero; if it earns more, fewer extra consoles are enough"
+            "text": "What Nintendo earns on a console; we assume zero. Memberships and add-ons are left out too: counting them could bring the {need5_share} down to about {all_share}"
           }
         ]
       }

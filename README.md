@@ -174,8 +174,8 @@ The scripts themselves do not use the network.
 ## Not tested yet
 
 Version 0.4.0 was built on a Mac with Claude Code. Case mode was also tried there in fresh sessions, just before the
-first release; strategy, quick, restyle and deep modes were not. The skill has not been checked in any other agent, on any
-computer other than a Mac, in Keynote, with the workbook in Excel, or with Chinese, Japanese or Korean text in
+first release; strategy, quick, restyle and deep modes were not. The skill has not been checked in any other agent, on
+any computer other than a Mac, in Keynote, with the workbook in Excel, or with Chinese, Japanese or Korean text in
 PowerPoint. If you try one of these, please
 [open an issue](https://github.com/joechrisnaldy/ultimate-consulting-deck-skills/issues) and say how it went.
 

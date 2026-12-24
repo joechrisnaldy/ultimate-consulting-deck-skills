@@ -14,7 +14,7 @@ Nintendo should hold the Switch 2 price for now, and test a cut only if winter s
 
 ## Does holding earn more?
 
-- Even over five years, a $50 cut pays only if it sells 4.6M more consoles every year
+- Even counting five years of games, a $50 cut pays only if it sells 4.6M more consoles every year
 - The higher price covers dearer parts and tariffs only over a full year, not within FY27
 
 ## Do players keep buying games?
@@ -24,10 +24,10 @@ Nintendo should hold the Switch 2 price for now, and test a cut only if winter s
 
 ## The answer
 
-- Two claims hold, three hold in part, one fails, and the one about buyers is still open
-- Hold the price now, and test a cut only if fewer than 7.4M consoles sell from October to December
+- Two claims hold, two hold in part, two fail, and the one about buyers is still open
+- Hold the price now, and test a cut only if fewer than 10.0M consoles sell this winter
 
 ## What happens next
 
-- Four signs would show that holding the price was wrong
+- Four signs would make us look at the answer again
 - Winter sales and the May 2027 results decide between holding the price and testing a cut

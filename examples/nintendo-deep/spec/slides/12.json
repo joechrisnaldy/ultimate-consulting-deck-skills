@@ -9,8 +9,8 @@
   "body": {
     "kind": "plan_grid",
     "phases": [
-      "By March 2027",
-      "April to September 2027",
+      "By May 2027",
+      "June to September 2027",
       "October 2027 to March 2028"
     ],
     "tracks": [
@@ -18,10 +18,11 @@
         "label": "Leadership",
         "bullets": [
           [
-            "Hold the price"
+            "Hold the price",
+            "Decide in May: hold, or test a cut"
           ],
           [
-            "Decide in May: hold, or test a cut"
+            "Keep the price everywhere else"
           ],
           [
             "Decide whether to cut everywhere"
@@ -32,7 +33,7 @@
         "label": "Sales",
         "bullets": [
           [
-            "Compare October to December sales with {q3_need}",
+            "Compare winter sales with {q3_need} after December, and {h2_need} after March",
             "Choose a test country and a similar one"
           ],
           [
@@ -61,7 +62,7 @@
     ],
     "milestones": [
       {
-        "phase": "By March 2027",
+        "phase": "By May 2027",
         "label": "Decision at the May results"
       },
       {

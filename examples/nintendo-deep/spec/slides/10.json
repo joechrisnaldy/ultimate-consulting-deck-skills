@@ -3,7 +3,7 @@
   "role": "content",
   "section": "answer",
   "status": "filled",
-  "title": "Hold the price now, and test a cut only if fewer than {q3_need} consoles sell from October to December",
+  "title": "Hold the price now, and test a cut only if fewer than {h2_need} consoles sell this winter",
   "highlight": "Hold the price now",
   "layout": "full",
   "body": {
@@ -14,7 +14,7 @@
         "icon": "shield",
         "bullets": [
           "Keep {price_new} in the U.S. until the May 2027 results",
-          "A cut costs about {cut_cost} a year at once, and pays back over years if at all"
+          "A cut costs about {cut_cost} a year, and pays back over many years if at all"
         ],
         "implication": "The claims about profit favor holding"
       },
@@ -22,8 +22,9 @@
         "head": "Check the winter",
         "icon": "calendar",
         "bullets": [
-          "Compare console sales from October to December 2026 with the {q3_need} needed",
-          "Above it, keep the price and look again in May"
+          "What decides, in May 2027: did {h2_need} consoles sell from October to March?",
+          "The early sign: {q3_need} by the end of December 2026",
+          "Look at shop stocks too, as Nintendo counts what it sells to retailers"
         ],
         "implication": "This tells us most about the claim that is still open"
       },
@@ -31,7 +32,7 @@
         "head": "Test before cutting",
         "icon": "microscope",
         "bullets": [
-          "If sales fall short, cut by {cut} in one country after May and compare it with a similar one",
+          "If the winter falls short, cut by {cut} in one country after May and compare it with a similar one",
           "Cut everywhere only if sales there rise by more than {need5_share}"
         ],
         "implication": "The test shows whether price is the reason"
@@ -41,14 +42,14 @@
         "icon": "quote",
         "bullets": [
           "Waiting may lose buyers this winter that a cut would have won",
-          "But a cut today would cost {cut_cost} before anyone knows that price is the problem"
+          "But a cut from January would cost about {cut_rest} by March, before anyone knows that price is the problem"
         ],
-        "implication": "We judge one winter of waiting to be the smaller risk"
+        "implication": "We judge waiting until May to be the smaller risk"
       }
     ]
   },
   "source": "Source: Nintendo, results material, November 2026, and price notice, May 2026; team analysis",
   "footnotes": [
-    "The {need5_share} counts five years of games, and assumes that Nintendo earns nothing on the console itself."
+    "The {need5_share} leaves out profit on the console, memberships and add-ons."
   ]
 }

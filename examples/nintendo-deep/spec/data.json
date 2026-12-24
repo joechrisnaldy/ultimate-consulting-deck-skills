@@ -1014,6 +1014,54 @@
       ]
     },
     {
+      "id": "all_share",
+      "label": "Extra consoles against the FY27 forecast, counting five years of all software sales",
+      "value": 19.327718,
+      "unit": "%",
+      "decimals": 0,
+      "source_id": "src-calc",
+      "calc": "cut_cost / (5 * rate27 * dig26 / (digsh / 100) / paid26 - cut_yen) / fc_hw * 100",
+      "derived_from": [
+        "cut_cost",
+        "rate27",
+        "dig26",
+        "digsh",
+        "paid26",
+        "cut_yen",
+        "fc_hw"
+      ],
+      "assumptions": [
+        "The same cut in every region, on every console in the FY27 forecast",
+        "Nintendo neither earns nor loses money on a console at today's price",
+        "All game sales count as profit",
+        "Every console brings as many games each year as in the FY27 forecast",
+        "Memberships, add-ons and download-only games rise as fast as games sold"
+      ]
+    },
+    {
+      "id": "cut_rest",
+      "label": "Cost of a cut from January to March 2027",
+      "value": 19.677553,
+      "unit": "¥B",
+      "decimals": 0,
+      "period": "January to March 2027",
+      "source_id": "src-calc",
+      "calc": "(h2_need - q3_need) * cut * fx / 1000",
+      "derived_from": [
+        "h2_need",
+        "q3_need",
+        "cut",
+        "fx"
+      ],
+      "estimate": true,
+      "basis": "{cut} a console in every region",
+      "assumptions": [
+        "The same cut in every region",
+        "Consoles sell as forecast",
+        "Retail margins unchanged, so Nintendo bears the whole cut"
+      ]
+    },
+    {
       "id": "rise_h2",
       "label": "Rise from October to March",
       "value": 75.075,

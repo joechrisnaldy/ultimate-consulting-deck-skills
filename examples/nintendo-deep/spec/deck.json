@@ -70,7 +70,7 @@
       {
         "label": "Consoles",
         "section": "consoles",
-        "text": "The weak point. To meet the FY27 forecast (the year to March 2027), {h2_need} consoles must sell this winter, against {h2_last} last winter. Only one month of sales since the U.S. rise is published"
+        "text": "The weak point. To meet the FY27 forecast (the year to March 2027), {h2_need} consoles must sell this winter, against {h2_last} last winter. Published sales end one month after the U.S. rise"
       },
       {
         "label": "Profit",
@@ -85,12 +85,12 @@
       {
         "label": "Answer",
         "section": "answer",
-        "text": "Two claims hold, three hold in part, one fails and one is open. That is enough to hold the price now, but not enough to promise it until March 2028"
+        "text": "Two claims hold, two hold in part, two fail and one is open. A cut would cost more than it brings in for years, so hold the price now, but do not promise it until March 2028"
       },
       {
         "label": "Next",
         "section": "next",
-        "text": "Compare sales from October to December 2026 with the {q3_need} needed. If they fall short, test the cut in one country"
+        "text": "Compare winter sales with the {h2_need} needed; {q3_need} by the end of December is the early sign. If the winter falls short, test the cut in one country"
       },
       {
         "label": "Bottom line",
@@ -152,7 +152,7 @@
             "claim": "Buyers accept the higher price",
             "test": "Compare sales before and after the rise",
             "verdict": "open",
-            "finding": "Only one month at that price is published; Nintendo has the rest"
+            "finding": "Published sales end one month after the rise; Nintendo has the rest"
           }
         ]
       },
@@ -165,7 +165,7 @@
             "claim": "A {cut} cut would not pay for itself",
             "test": "Count the extra consoles whose games would cover it",
             "verdict": "partly",
-            "finding": "Not in one year; over five it could, with {need5} more a year"
+            "finding": "Not on one year of games; on five it could, with {need5} more a year"
           },
           {
             "id": "parts",
@@ -191,15 +191,15 @@
             "id": "rate",
             "claim": "Each buys as many games as in FY24",
             "test": "Compare games per player, without bundled copies",
-            "verdict": "partly",
-            "finding": "{g_ttmx} a year, up from {g26x}, but below {g24x}"
+            "verdict": "fails",
+            "finding": "{g_ttmx} a year: up from {g26x} in FY26, but below {g24x}"
           }
         ]
       },
       {
         "id": "model",
         "claim": "A cheaper model would do more than a cut",
-        "cut": "Memory prices are rising, so it is a question for FY28"
+        "cut": "Memory prices are rising, and our sources give no cost for a cheaper model"
       }
     ]
   },
@@ -223,7 +223,7 @@
       },
       "B-11": {
         "verdict": "pass",
-        "note": "Closest: page 18, 'Above it, keep the price and look again in May', which needs the bullet over it, '7.4M needed'; the two are read together"
+        "note": "Closest: page 18, 'The early sign: 7.4M by the end of December 2026', which needs the bullet over it, '10.0M consoles from October to March'; the two are read together"
       },
       "G-01": {
         "verdict": "pass",
@@ -231,15 +231,15 @@
       },
       "G-02": {
         "verdict": "pass",
-        "note": "Page 8 'more than last winter' is 10.0M against 9.5M in the chart. A cut costs ¥124B on pages 2, 11 and 18, and a full year of the rise brings the same on page 12. 7.4M and 28% are the same on pages 2, 18 and 20, and May 2027 on pages 2, 5, 18 and 21"
+        "note": "Page 8 'more than last winter' is 10.0M against 9.5M in the chart. A full year of the cut costs ¥124B on pages 2, 11 and 18, and a full year of the rise brings the same on page 12; ¥20B on page 18 is January to March alone. The test is 10.0M for the winter on pages 2, 18, 20 and 21, with 7.4M by December as the early sign, and 28% is the same on pages 2, 11, 18 and 20"
       },
       "G-03": {
         "verdict": "pass",
-        "note": "Strongest objection: waiting may lose buyers this winter. Page 18 answers it by comparing the cost of a cut now with not knowing whether price is the problem, and calls it a judgment. Closest overlap: the claims 'stays cheaper than a PS5' and 'buyers accept the price'; one is a list price, the other is sales"
+        "note": "Strongest objection: waiting may lose buyers this winter. Page 18 answers it by setting ¥20B of cost by March against not knowing whether price is the problem, and calls it a judgment. Closest overlap: the claims 'stays cheaper than a PS5' and 'buyers accept the price'; one is a list price, the other is sales"
       },
       "G-04": {
         "verdict": "pass",
-        "note": "Page 2 gives the 7.4M and 28% conditions, the date, and that a console is taken to earn nothing. The other signs, dearer parts and fewer players, are on page 20"
+        "note": "Page 2 gives the 10.0M and 28% conditions, the date, and that a console is taken to earn nothing. That memberships and add-ons could lower the 28% is on pages 11 and 18; the other signs, dearer parts and fewer players, are on page 20"
       },
       "G-05": {
         "verdict": "pass",
@@ -251,7 +251,7 @@
       },
       "V-02-JUDGED": {
         "verdict": "pass",
-        "note": "129M counts accounts in twelve months, as page 14 notes. 1.45, 1.33 and 1.51 leave out bundles, as page 15 says. The PS5 gap is in U.S. list prices (pages 9, 17). ¥75B and ¥124B assume the U.S. rise in every region, as page 12 notes. 4.6M and 28% rest on the assumptions listed on pages 11 and 18"
+        "note": "129M counts accounts in twelve months, as page 14 notes. 1.45, 1.33 and 1.51 leave out bundles, as page 15 says. The PS5 gap is in U.S. list prices (pages 9, 17). ¥75B and ¥124B assume the U.S. rise in every region, as page 12 notes. 4.6M and 28% rest on the assumptions listed on pages 11 and 18, and 19% also on memberships and add-ons rising with games sold, as page 11 says"
       }
     },
     "checkpoints": {
