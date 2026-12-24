@@ -1,0 +1,45 @@
+# Runs every test on a pull request, and again on main after a merge. It may read the repository and nothing else.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      # one test needs Python 3.10 as well; the last version listed is the one that runs
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: |
+            3.10
+            ${{ matrix.python }}
+      - name: Install LibreOffice and Poppler, which draw the slides
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy --no-install-recommends \
+            libreoffice-impress libreoffice-calc poppler-utils fonts-liberation
+      - name: Install the pinned packages
+        run: |
+          python -I -m pip install --require-hashes --only-binary=:all: -r skills/ultimate-consulting-deck/requirements.txt
+          python -I -m pip install --require-hashes --only-binary=:all: -r requirements-dev.txt
+      - name: Run every test
+        shell: bash
+        run: python -I -B -m pytest -q -rs | tee tests.log
+      # one test compares with Arial, which only a Mac has; any other skip means that something was not tested
+      - name: Check that no more than one test was skipped
+        run: tail -n 1 tests.log | grep -Eq '^[0-9]+ passed(, 1 skipped)?(, [0-9]+ warnings?)? in '
