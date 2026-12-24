@@ -1,0 +1,79 @@
+{
+  "id": "games-players",
+  "role": "content",
+  "section": "games",
+  "status": "filled",
+  "title": "The number of yearly players holds at {pl26} but no longer grows",
+  "tests": [
+    "players"
+  ],
+  "highlight": "holds at {pl26}",
+  "layout": "split_60",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "column_bar",
+        "name": "Yearly players on Switch and Switch 2, year to September",
+        "unit": "million players",
+        "categories": [
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025",
+          "2026"
+        ],
+        "points": [
+          {
+            "data_ref": "pl21"
+          },
+          {
+            "data_ref": "pl22"
+          },
+          {
+            "data_ref": "pl23"
+          },
+          {
+            "data_ref": "pl24"
+          },
+          {
+            "data_ref": "pl25"
+          },
+          {
+            "data_ref": "pl26"
+          }
+        ],
+        "highlight": "2026"
+      },
+      "right": {
+        "kind": "icon_rows",
+        "items": [
+          {
+            "icon": "check",
+            "label": "The claim holds",
+            "text": "Nintendo counts {pl26} players in each of the last three years"
+          },
+          {
+            "icon": "alert",
+            "label": "Growth has stopped",
+            "text": "The number rose by {pl_rise} from 2021 to 2024 and has not moved since"
+          },
+          {
+            "icon": "users",
+            "label": "Why price matters less here",
+            "text": "People who play on the older Switch count too, so a dearer Switch 2 does not shrink the audience by itself"
+          },
+          {
+            "icon": "clock",
+            "label": "What it cannot show yet",
+            "text": "Only the last month of these figures came after the U.S. price rise"
+          }
+        ]
+      }
+    }
+  },
+  "source": "Source: Nintendo, policy briefing, November 2026",
+  "footnotes": [
+    "Nintendo's estimate of the Nintendo Accounts that used Switch or Switch 2 software at least once in twelve months."
+  ]
+}

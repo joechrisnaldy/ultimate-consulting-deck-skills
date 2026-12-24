@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.4.0
+
+New:
+
+- **Deep mode, first version:** a deck for a hard question that is still open. The question is taken apart into claims,
+  each claim is tested on a slide of its own, and the answer is built from what held. You approve the question and the
+  issue tree before the work starts. It has no maps, organization charts or tornado charts.
+- **An issue tree component**, drawn from the claims in the spec: first with how each one is tested, then with its
+  verdict and what was found.
+- **Checks for the tree:** a deck fails while a claim has no slide that tests it, or a tested claim has no verdict. No
+  check can tell whether a verdict is right.
+- **An example of a deep deck:** whether Nintendo should hold the raised price of the Switch 2 or cut it.
+
+Changed:
+
+- The two checks on how options are compared, U-C3 and U-C4, now run in deep mode too.
+
+Not tested yet:
+
+- deep mode in a fresh session: the example was made in the session that built the mode;
+- everything listed as not tested under 0.3.0, 0.2.0 and 0.1.0.
+
 ## 0.3.0
 
 New:

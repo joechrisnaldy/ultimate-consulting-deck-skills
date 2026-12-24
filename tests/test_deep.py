@@ -20,7 +20,7 @@ from test_workbook import _book, _by_label, _page
 
 QUESTION = "Which ferries should Harbour Line run next?"
 CUT = "Not pursued: The city sets the fares"
-SCAFFOLD = {3: 15, 4: 18, 5: 21}  # the content slides of a new deep spec, by its branches
+SCAFFOLD = {3: 12, 4: 14, 5: 16}  # the content slides of a new deep spec, by its branches
 
 
 def _tree(show="verdicts") -> dict:

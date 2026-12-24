@@ -1,0 +1,269 @@
+{
+  "spec_version": "1.0",
+  "meta": {
+    "mode": "deep",
+    "title": "Switch 2: hold the price or cut it?",
+    "kicker": "Pricing question",
+    "footer": "Sample analysis, not affiliated with Nintendo",
+    "theme": "jc",
+    "max_slides": 12,
+    "research_approvals": [
+      {
+        "source_id": "src-units",
+        "note": "User approved official filings and press on 2026-12-22"
+      },
+      {
+        "source_id": "src-explain",
+        "note": "User approved official filings and press on 2026-12-22"
+      },
+      {
+        "source_id": "src-brief",
+        "note": "User approved official filings and press on 2026-12-22"
+      },
+      {
+        "source_id": "src-qa",
+        "note": "User approved official filings and press on 2026-12-22"
+      },
+      {
+        "source_id": "src-fy26",
+        "note": "User approved official filings and press on 2026-12-22"
+      },
+      {
+        "source_id": "src-fy24",
+        "note": "User approved official filings and press on 2026-12-22"
+      },
+      {
+        "source_id": "src-h1p",
+        "note": "User approved official filings and press on 2026-12-22"
+      },
+      {
+        "source_id": "src-sales",
+        "note": "User approved official filings and press on 2026-12-22"
+      },
+      {
+        "source_id": "src-price",
+        "note": "User approved official filings and press on 2026-12-22"
+      },
+      {
+        "source_id": "src-sony",
+        "note": "User approved official filings and press on 2026-12-22"
+      },
+      {
+        "source_id": "src-ps",
+        "note": "User approved official filings and press on 2026-12-22"
+      }
+    ],
+    "names": [
+      "Switch 2",
+      "PS5"
+    ]
+  },
+  "inputs": [],
+  "storyline": {
+    "answer": "Nintendo should hold the Switch 2 price for now, and test a cut only if winter sales fall short",
+    "exec_rows": [
+      {
+        "label": "Question",
+        "section": "frame",
+        "text": "In the U.S., Switch 2 went from {price_old} to {price_new} in September 2026. Should that price stay until March 2028? We took the question apart into seven claims and tested each"
+      },
+      {
+        "label": "Consoles",
+        "section": "consoles",
+        "text": "The weak point. To meet the FY27 forecast (the year to March 2027), {h2_need} consoles must sell this winter, against {h2_last} last winter. Only one month of sales since the U.S. rise is published"
+      },
+      {
+        "label": "Profit",
+        "section": "profit",
+        "text": "A {cut} cut would cost about {cut_cost} a year. Counting five years of games, and no profit on the console itself, it pays only if it sells {need5_share} more consoles"
+      },
+      {
+        "label": "Games",
+        "section": "games",
+        "text": "Nintendo counts {pl26} yearly players, as in 2024. Each buys {g_ttmx} games a year: more than in FY26, fewer than in FY24"
+      },
+      {
+        "label": "Answer",
+        "section": "answer",
+        "text": "Two claims hold, three hold in part, one fails and one is open. That is enough to hold the price now, but not enough to promise it until March 2028"
+      },
+      {
+        "label": "Next",
+        "section": "next",
+        "text": "Compare sales from October to December 2026 with the {q3_need} needed. If they fall short, test the cut in one country"
+      },
+      {
+        "label": "Bottom line",
+        "text": "Hold {price_new} until the May 2027 results. Cut everywhere only if a test in one country lifts sales by more than {need5_share}"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "frame",
+      "title": "The question"
+    },
+    {
+      "id": "consoles",
+      "title": "Do enough consoles sell?"
+    },
+    {
+      "id": "profit",
+      "title": "Does holding earn more?"
+    },
+    {
+      "id": "games",
+      "title": "Do players keep buying games?"
+    },
+    {
+      "id": "answer",
+      "title": "The answer"
+    },
+    {
+      "id": "next",
+      "title": "What happens next"
+    }
+  ],
+  "registers": {
+    "options": [],
+    "risks": [],
+    "levers": [],
+    "branches": [
+      {
+        "id": "consoles",
+        "claim": "Enough consoles sell at the higher price",
+        "leaves": [
+          {
+            "id": "winter",
+            "claim": "The forecast needs no more consoles this winter than last",
+            "test": "Take the first half from the yearly forecast, and compare the rest with last winter",
+            "verdict": "fails",
+            "finding": "It needs {h2_need}; last winter sold {h2_last}"
+          },
+          {
+            "id": "rival",
+            "claim": "It stays cheaper than a PS5",
+            "test": "Compare list prices in the U.S.",
+            "verdict": "holds",
+            "finding": "{ps_gap_dig} below the PS5 Digital Edition"
+          },
+          {
+            "id": "buyers",
+            "claim": "Buyers accept the higher price",
+            "test": "Compare sales before and after the rise",
+            "verdict": "open",
+            "finding": "Only one month at that price is published; Nintendo has the rest"
+          }
+        ]
+      },
+      {
+        "id": "profit",
+        "claim": "Holding earns more than cutting",
+        "leaves": [
+          {
+            "id": "payback",
+            "claim": "A {cut} cut would not pay for itself",
+            "test": "Count the extra consoles whose games would cover it",
+            "verdict": "partly",
+            "finding": "Not in one year; over five it could, with {need5} more a year"
+          },
+          {
+            "id": "parts",
+            "claim": "The higher price covers dearer parts and tariffs",
+            "test": "Set the rise against the extra cost in the forecast",
+            "verdict": "partly",
+            "finding": "In a full year, but not in FY27"
+          }
+        ]
+      },
+      {
+        "id": "games",
+        "claim": "Players stay and keep buying games",
+        "leaves": [
+          {
+            "id": "players",
+            "claim": "The number of players holds",
+            "test": "Compare yearly players since 2021",
+            "verdict": "holds",
+            "finding": "{pl26} in each of the last three years"
+          },
+          {
+            "id": "rate",
+            "claim": "Each buys as many games as in FY24",
+            "test": "Compare games per player, without bundled copies",
+            "verdict": "partly",
+            "finding": "{g_ttmx} a year, up from {g26x}, but below {g24x}"
+          }
+        ]
+      },
+      {
+        "id": "model",
+        "claim": "A cheaper model would do more than a cut",
+        "cut": "Memory prices are rising, so it is a question for FY28"
+      }
+    ]
+  },
+  "qa": {
+    "judged": {
+      "B-01": {
+        "verdict": "pass",
+        "note": "Closest: page 9; its title gives the $100 gap and says that the effect on buyers is unknown, and the body only adds why: the figures end one month after the rise"
+      },
+      "B-02": {
+        "verdict": "pass",
+        "note": "Closest: page 18, four columns; each opens with its step, 'Hold for now', 'Check the winter', 'Test before cutting', and the last holds the strongest objection"
+      },
+      "B-03": {
+        "verdict": "pass",
+        "note": "Closest: page 9, which tests two claims; both are about how the price looks to a buyer, and each has its own row with its verdict"
+      },
+      "B-07": {
+        "verdict": "pass",
+        "note": "Closest: page 11; without 4.6M the title still says that a cut pays only by selling more consoles every year. Page 8 still says that this winter needs more than the last"
+      },
+      "B-11": {
+        "verdict": "pass",
+        "note": "Closest: page 18, 'Above it, keep the price and look again in May', which needs the bullet over it, '7.4M needed'; the two are read together"
+      },
+      "G-01": {
+        "verdict": "pass",
+        "note": "Read in order: decide in May, what must be true, winter needs more, buyers unknown, a cut pays late, the rise covers costs, players hold, each buys a little less, the count, hold and test, the signs, the plan. Closest to a jump: page 15 to page 17, bridged by the divider 'The answer'"
+      },
+      "G-02": {
+        "verdict": "pass",
+        "note": "Page 8 'more than last winter' is 10.0M against 9.5M in the chart. A cut costs ¥124B on pages 2, 11 and 18, and a full year of the rise brings the same on page 12. 7.4M and 28% are the same on pages 2, 18 and 20, and May 2027 on pages 2, 5, 18 and 21"
+      },
+      "G-03": {
+        "verdict": "pass",
+        "note": "Strongest objection: waiting may lose buyers this winter. Page 18 answers it by comparing the cost of a cut now with not knowing whether price is the problem, and calls it a judgment. Closest overlap: the claims 'stays cheaper than a PS5' and 'buyers accept the price'; one is a list price, the other is sales"
+      },
+      "G-04": {
+        "verdict": "pass",
+        "note": "Page 2 gives the 7.4M and 28% conditions, the date, and that a console is taken to earn nothing. The other signs, dearer parts and fewer players, are on page 20"
+      },
+      "G-05": {
+        "verdict": "pass",
+        "note": "Page 8 compares half-years, page 11 shows the need falling as more years count, against the forecast line. Closest: page 14, where three columns are equal; that is its message"
+      },
+      "TITLES-ONLY": {
+        "verdict": "pass",
+        "note": "The twelve titles give the question, the tests, the count and the decision. A newcomer may not know FY27; pages 2 and 5 define it"
+      },
+      "V-02-JUDGED": {
+        "verdict": "pass",
+        "note": "129M counts accounts in twelve months, as page 14 notes. 1.45, 1.33 and 1.51 leave out bundles, as page 15 says. The PS5 gap is in U.S. list prices (pages 9, 17). ¥75B and ¥124B assume the U.S. rise in every region, as page 12 notes. 4.6M and 28% rest on the assumptions listed on pages 11 and 18"
+      }
+    },
+    "checkpoints": {
+      "cp1": {
+        "default_id": "cp1-question"
+      },
+      "cp2": {
+        "default_id": "cp2-tree"
+      },
+      "cp3": {
+        "default_id": "cp3-delivery"
+      }
+    }
+  }
+}

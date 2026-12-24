@@ -1,0 +1,62 @@
+{
+  "id": "games-rate",
+  "role": "content",
+  "section": "games",
+  "status": "filled",
+  "title": "Each player now buys {g_ttmx} games a year, more than in FY26 but fewer than in FY24",
+  "tests": [
+    "rate"
+  ],
+  "highlight": "{g_ttmx}",
+  "layout": "split_60",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "column_bar",
+        "name": "Games bought per yearly player, without bundled copies",
+        "unit": "games a year",
+        "categories": [
+          "FY24",
+          "FY26",
+          "Year to Sep 2026"
+        ],
+        "points": [
+          {
+            "data_ref": "g24x"
+          },
+          {
+            "data_ref": "g26x"
+          },
+          {
+            "data_ref": "g_ttmx"
+          }
+        ],
+        "highlight": "Year to Sep 2026"
+      },
+      "right": {
+        "kind": "icon_rows",
+        "items": [
+          {
+            "icon": "scale",
+            "label": "The claim holds in part",
+            "text": "The rate has recovered from {g26x} to {g_ttmx}, but was {g24x} in FY24"
+          },
+          {
+            "icon": "target",
+            "label": "The gap that is left",
+            "text": "About {gap_games} more games a year would close it"
+          },
+          {
+            "icon": "route",
+            "label": "Why that is not a case for a cut",
+            "text": "The cut costs as much as the sales of about {cut_games} games. Closing the whole gap would not pay for it"
+          }
+        ]
+      }
+    }
+  },
+  "source": "Source: Nintendo, results material, May 2024 to November 2026, sales by region, March 2026, and policy briefing, November 2026; team analysis",
+  "footnotes": [
+    "Games for both consoles. FY25 is left out, as our sources do not give its bundled copies."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "frame-problem",
+  "role": "content",
+  "section": "frame",
+  "status": "filled",
+  "title": "In May 2027 Nintendo should decide whether to keep the raised Switch 2 price for another year",
+  "highlight": "decide",
+  "layout": "full",
+  "body": {
+    "kind": "table",
+    "columns": [
+      "Part of the question",
+      "What we agreed"
+    ],
+    "aligns": [
+      "l",
+      "l"
+    ],
+    "rows": [
+      [
+        {
+          "kind": "label",
+          "text": "The question"
+        },
+        {
+          "kind": "txt",
+          "text": "Should Nintendo hold the raised Switch 2 price until March 2028, or cut it?"
+        }
+      ],
+      [
+        {
+          "kind": "label",
+          "text": "Who decides"
+        },
+        {
+          "kind": "txt",
+          "text": "Nintendo's leadership, in May 2027, when it sets the forecast for the year to March 2028"
+        }
+      ],
+      [
+        {
+          "kind": "label",
+          "text": "What a good answer does"
+        },
+        {
+          "kind": "txt",
+          "text": "Says which price earns more over the life of a console, and what would change that"
+        }
+      ],
+      [
+        {
+          "kind": "label",
+          "text": "How exact it must be"
+        },
+        {
+          "kind": "txt",
+          "text": "Rough figures do: a {cut} cut costs about {cut_share} of the operating profit forecast for FY27"
+        }
+      ],
+      [
+        {
+          "kind": "label",
+          "text": "Left out"
+        },
+        {
+          "kind": "txt",
+          "text": "Prices that differ by region, the price of games, and a further rise"
+        }
+      ]
+    ]
+  },
+  "source": "Source: Nintendo, results material, November 2026, and price notice, May 2026; team analysis",
+  "footnotes": [
+    "The question and the date are ours, not Nintendo's; we assume results in May, as in 2026. FY27 is the year to March 2027."
+  ]
+}

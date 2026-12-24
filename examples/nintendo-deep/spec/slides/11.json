@@ -1,0 +1,103 @@
+{
+  "id": "next-risks",
+  "role": "content",
+  "section": "next",
+  "status": "filled",
+  "title": "Four signs would show that holding the price was wrong",
+  "highlight": "Four signs",
+  "count_word": 4,
+  "layout": "full",
+  "body": {
+    "kind": "table",
+    "columns": [
+      "What could prove it wrong",
+      "Sign to watch",
+      "Owner",
+      "What we would do"
+    ],
+    "aligns": [
+      "l",
+      "l",
+      "l",
+      "l"
+    ],
+    "rows": [
+      [
+        {
+          "kind": "bold",
+          "text": "Buyers reject the price"
+        },
+        {
+          "kind": "txt",
+          "text": "Fewer than {q3_need} consoles from October to December 2026"
+        },
+        {
+          "kind": "label",
+          "text": "Sales"
+        },
+        {
+          "kind": "txt",
+          "text": "Test the cut in one country"
+        }
+      ],
+      [
+        {
+          "kind": "bold",
+          "text": "A console earns more than we assume"
+        },
+        {
+          "kind": "txt",
+          "text": "Nintendo's own profit per console"
+        },
+        {
+          "kind": "label",
+          "text": "Finance"
+        },
+        {
+          "kind": "txt",
+          "text": "Work out the {need5_share} again; a cut would then need fewer extra consoles"
+        }
+      ],
+      [
+        {
+          "kind": "bold",
+          "text": "Parts get dearer again"
+        },
+        {
+          "kind": "txt",
+          "text": "Extra cost above the {comp_cost} in the FY27 forecast"
+        },
+        {
+          "kind": "label",
+          "text": "Purchasing"
+        },
+        {
+          "kind": "txt",
+          "text": "Keep the price, even if sales are weak, until the cost is known"
+        }
+      ],
+      [
+        {
+          "kind": "bold",
+          "text": "Players leave or buy less"
+        },
+        {
+          "kind": "txt",
+          "text": "Fewer than {pl26} yearly players, or fewer than {g26x} games each"
+        },
+        {
+          "kind": "label",
+          "text": "Games"
+        },
+        {
+          "kind": "txt",
+          "text": "Look at new games and offers first, then at the price"
+        }
+      ]
+    ]
+  },
+  "source": "Source: Nintendo, results material and policy briefing, November 2026; team analysis",
+  "footnotes": [
+    "The signs, the owners and the responses are the team's proposal."
+  ]
+}

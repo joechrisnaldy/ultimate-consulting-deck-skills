@@ -1,0 +1,77 @@
+{
+  "id": "profit-payback",
+  "role": "content",
+  "section": "profit",
+  "status": "filled",
+  "title": "Even over five years, a {cut} cut pays only if it sells {need5} more consoles every year",
+  "tests": [
+    "payback"
+  ],
+  "highlight": "{need5}",
+  "layout": "split_60",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "column_bar",
+        "name": "Extra consoles a year that pay for the cut, by years of games counted",
+        "unit": "million units",
+        "categories": [
+          "Two years",
+          "Three years",
+          "Four years",
+          "Five years"
+        ],
+        "points": [
+          {
+            "data_ref": "need2"
+          },
+          {
+            "data_ref": "need3"
+          },
+          {
+            "data_ref": "need4"
+          },
+          {
+            "data_ref": "need5"
+          }
+        ],
+        "highlight": "Five years",
+        "benchmark": {
+          "label": "FY27 forecast",
+          "point": {
+            "data_ref": "fc_hw"
+          }
+        }
+      },
+      "right": {
+        "kind": "icon_rows",
+        "items": [
+          {
+            "icon": "coins",
+            "label": "What it costs",
+            "text": "{cut} on each of {fc_hw} consoles is about {cut_cost} a year, or {cut_share} of forecast operating profit"
+          },
+          {
+            "icon": "receipt",
+            "label": "Why one year is too short",
+            "text": "An extra console brings about {yen_console} of game sales a year, less than the {cut_yen} taken off its price"
+          },
+          {
+            "icon": "up",
+            "label": "When it could pay",
+            "text": "Counting five years of games, sales must rise by about {need5_share}"
+          },
+          {
+            "icon": "search",
+            "label": "What we do not know",
+            "text": "What Nintendo earns on a console. We assume zero; if it earns more, fewer extra consoles are enough"
+          }
+        ]
+      }
+    }
+  },
+  "source": "Source: Nintendo, results material, May and November 2026, and price notice, May 2026; team analysis",
+  "footnotes": [
+    "All game sales count as profit, which favors the cut. Switch games bought by Switch 2 owners are not in our sources and are left out, which favors holding."
+  ]
+}

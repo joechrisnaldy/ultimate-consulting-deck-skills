@@ -89,10 +89,6 @@
       "text": "[Insert what the claims of this branch came to, with the number behind it]",
       "slides": [
         {
-          "id": "branch-{n}-lead",
-          "title": "[Insert what the claims of this branch show together]"
-        },
-        {
           "id": "branch-{n}-a",
           "title": "[Insert what the test of the first claim showed]",
           "tests": [

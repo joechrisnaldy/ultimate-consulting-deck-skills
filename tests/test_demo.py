@@ -56,7 +56,7 @@ def test_demo_image_numbers_marked_in_workbook(demo):
         assert marked == set(EXHIBIT_3)
 
 
-@pytest.mark.parametrize("name", ["nintendo-switch", "nintendo-strategy"])
+@pytest.mark.parametrize("name", ["nintendo-switch", "nintendo-strategy", "nintendo-deep"])
 def test_a_shipped_example_is_what_its_spec_builds(tmp_path, name):
     example = REPO / "examples" / name
     shutil.copytree(example / "spec", tmp_path / "spec", ignore=shutil.ignore_patterns(".ucd-cache"))

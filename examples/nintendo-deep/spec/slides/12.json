@@ -1,0 +1,77 @@
+{
+  "id": "next-plan",
+  "role": "content",
+  "section": "next",
+  "status": "filled",
+  "title": "Winter sales and the May 2027 results decide between holding the price and testing a cut",
+  "highlight": "decide",
+  "layout": "full",
+  "body": {
+    "kind": "plan_grid",
+    "phases": [
+      "By March 2027",
+      "April to September 2027",
+      "October 2027 to March 2028"
+    ],
+    "tracks": [
+      {
+        "label": "Leadership",
+        "bullets": [
+          [
+            "Hold the price"
+          ],
+          [
+            "Decide in May: hold, or test a cut"
+          ],
+          [
+            "Decide whether to cut everywhere"
+          ]
+        ]
+      },
+      {
+        "label": "Sales",
+        "bullets": [
+          [
+            "Compare October to December sales with {q3_need}",
+            "Choose a test country and a similar one"
+          ],
+          [
+            "If the test goes ahead, cut the price in the test country"
+          ],
+          [
+            "Compare sales in the two countries"
+          ]
+        ]
+      },
+      {
+        "label": "Finance",
+        "bullets": [
+          [
+            "Work out what a console earns",
+            "Update the cost of parts"
+          ],
+          [
+            "Set the rise in sales that the test must reach"
+          ],
+          [
+            "Count the games that the new buyers purchase"
+          ]
+        ]
+      }
+    ],
+    "milestones": [
+      {
+        "phase": "By March 2027",
+        "label": "Decision at the May results"
+      },
+      {
+        "phase": "October 2027 to March 2028",
+        "label": "Price for the year to March 2029"
+      }
+    ]
+  },
+  "source": "Source: team analysis",
+  "footnotes": [
+    "Dates are proposals, and assume that Nintendo reports in May, as it did in 2026."
+  ]
+}

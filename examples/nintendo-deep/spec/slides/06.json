@@ -1,0 +1,67 @@
+{
+  "id": "profit-parts",
+  "role": "content",
+  "section": "profit",
+  "status": "filled",
+  "title": "The higher price covers dearer parts and tariffs only over a full year, not within FY27",
+  "tests": [
+    "parts"
+  ],
+  "highlight": "only over a full year",
+  "layout": "split_60",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "column_bar",
+        "name": "Extra cost against what the higher price brings in",
+        "unit": "¥ billion",
+        "categories": [
+          "Extra cost in FY27",
+          "Price rise, Oct to Mar",
+          "Price rise, full year"
+        ],
+        "points": [
+          {
+            "data_ref": "comp_cost"
+          },
+          {
+            "data_ref": "rise_h2"
+          },
+          {
+            "data_ref": "rise_year"
+          }
+        ],
+        "highlight": "Price rise, full year"
+      },
+      "right": {
+        "kind": "icon_rows",
+        "items": [
+          {
+            "icon": "x",
+            "label": "Not in FY27",
+            "text": "From October to March the rise brings in about {rise_h2}, against {comp_cost} of extra cost in the forecast"
+          },
+          {
+            "icon": "check",
+            "label": "Yes in a full year",
+            "text": "It brings in about {rise_year} if {fc_hw} consoles sell"
+          },
+          {
+            "icon": "cpu",
+            "label": "Costs may not stand still",
+            "text": "In November 2026 Nintendo said that memory prices are rising. That could use up the margin"
+          },
+          {
+            "icon": "scale",
+            "label": "What it means for a cut",
+            "text": "Taking the {cut} back would leave the dearer parts without cover"
+          }
+        ]
+      }
+    }
+  },
+  "source": "Source: Nintendo, results material and Q&A, November 2026, and price notice, May 2026; team analysis",
+  "footnotes": [
+    "We assume that every region's price rose by as much as the U.S. price. Sales before October 2026 are left out."
+  ]
+}

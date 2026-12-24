@@ -13,8 +13,8 @@ In case mode each question gets a section, an exec row and M ghost slides: facts
 them at 3 (the default) and analysis then implications at 4. Every question is of kind analysis; change it to decision
 or risk where the case asks for a choice or its risks. In strategy mode the storyline, a file of templates/strategy,
 gives the sections, their exec rows and their ghost slides, and three options where the storyline turns on a choice.
-In deep mode the issue tree has N branches, 3 (the default) to 5, of two claims each. Each branch gets a section with a
-lead slide and one slide per claim, between a section for the question and those for the answer and the next steps.
+In deep mode the issue tree has N branches, 3 (the default) to 5, of two claims each. Each branch gets a section with
+one slide per claim, between a section for the question and those for the answer and the next steps.
 In quick mode the deck is N ghost slides, 1 (the default) to 5, and nothing else. In restyle mode the old deck is read
 into the new folder, as extract.py does, and gives one ghost slide for each of its slides, the map from the old slides
 to the new ones, and old-deck.json, which lists the numbers and pictures of each. A WARN line names each old slide that

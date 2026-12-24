@@ -13,7 +13,7 @@ python -I <skill>/scripts/new_spec.py --mode deep --slug <slug> [--branches 3|4|
 ```
 
 The scaffold has a section for the question, one per branch of the issue tree, one for the answer and one for what
-happens next: 15 content slides with three branches, 21 with five.
+happens next: 12 content slides with three branches, 16 with five.
 
 ## Four stops, three checkpoints
 
@@ -76,6 +76,8 @@ Fill `frame-problem` and `frame-tree` and build the ghost deck. That is the tree
   it lists the claim in `tests`, and its title says what you expect to find.
 - One slide per claim is the start. The claim that matters most may need two or three; a small one can share a slide
   with its neighbour, which then lists both.
+- Start a branch that has three or more slides with one that says what its claims add up to. In a shorter branch that
+  slide would only repeat the tree.
 - Write the answer you expect today. It will be wrong in places, and that is its use: it shows which claims matter.
 
 Then hold the second round of checkpoint 2, as `workflow.md` describes the storyline stop.
@@ -106,8 +108,8 @@ the tree. It is often what the reader most needs to know.
 
 - Read every title against the verdict of the claims its slide tests. A title that still states a claim that failed is
   the commonest fault of a deep deck, and no script catches it. Rewrite it to what was found.
-- The lead slide of each branch says what its claims add up to, not that they were tested.
-- Rewrite `storyline.answer` and the executive summary rows from the findings. If they still read as they did at
+- The executive summary row of each branch says what its claims add up to, not that they were tested.
+- Rewrite `storyline.answer` from the findings. If the summary still reads as it did at
   checkpoint 2, check that the work changed nothing, rather than assume it.
 - `answer-tree` draws the same tree with `"show": "verdicts"`. `answer-recommendation` says what to do, and carries the
   strongest objection as `workflow.md` asks.

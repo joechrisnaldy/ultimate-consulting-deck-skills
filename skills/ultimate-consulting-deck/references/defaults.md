@@ -30,7 +30,7 @@ Never write `answer` for something the user did not say.
 | `cp1-message` | Quick: what must each slide say? | The strongest message the material proves. |
 | `cp1-old-deck` | Restyle: hidden slides, the order, pictures of charts? | Leave hidden slides out, with the reason in the map. Keep the old order. Keep a picture as a picture. |
 | `cp1-audience` | Who reads it, and what do they decide? | The person or board the material names, deciding its main question. If it names nobody, the company's leadership. |
-| `cp1-length` | How long? | Case: the table below. Strategy: 8 to 13 content slides, starting from those of the storyline. Deep: the 15 to 21 content slides of the scaffold. Quick: one slide. Restyle: as many content slides as the old deck, plus one for each slide too full to read. |
+| `cp1-length` | How long? | Case: the table below. Strategy: 8 to 13 content slides, starting from those of the storyline. Deep: the 12 to 16 content slides of the scaffold. Quick: one slide. Restyle: as many content slides as the old deck, plus one for each slide too full to read. |
 | `cp1-outside-data` | May outside facts be used? | No. The user's material only, with a placeholder where a needed figure is missing. |
 | `cp1-theme` | Which theme? | `jc`, the only one in this version. |
 

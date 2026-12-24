@@ -10,7 +10,7 @@ from build_helpers import REPO
 README = REPO / "README.md"
 TOOL = REPO / "tools" / "readme_numbers.py"
 START, END = "<!-- numbers:start -->", "<!-- numbers:end -->"
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 LINKING = ("README.md", "INSTALL.md", "CONTRIBUTING.md")
 FENCE = re.compile(r"^```.*?^```", re.MULTILINE | re.DOTALL)
 CODE = re.compile(r"`[^`\n]+`")

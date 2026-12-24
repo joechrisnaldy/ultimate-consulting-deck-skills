@@ -28,6 +28,7 @@ CELL_GAP = 0.16  # between a claim and what stands beside it
 CLAIM_SHARE = {"tests": 0.5, "verdicts": 0.46}  # of the width the claims and the texts beside them share
 HEAD_H = 0.34
 GROUP_GAP = 0.14
+FOOT = 0.08  # left free under the last branch, so that its box does not touch the footnotes
 SIZE, HEAD_SIZE, QUESTION_SIZE, PILL_SIZE = 10.5, 10.5, 13, 9.5
 PAD, AIR = 0.12, 0.14  # beside the text of a box, and above and below a text together
 PILL_H = 0.25
@@ -98,7 +99,7 @@ def _fitted(ctx: RenderCtx, groups: list[_Group], box: Box) -> list[_Group]:
     """The groups with the row heights they are drawn at: grown evenly into the room there is, or closed up, with a fit
     warning, when they need more."""
     count = sum(len(group.rows) for group in groups)
-    room = box.h - HEAD_H - GROUP_GAP * (len(groups) - 1)
+    room = box.h - HEAD_H - FOOT - GROUP_GAP * (len(groups) - 1)
     total = math.fsum(h for group in groups for h in group.heights)
     if total > room + SLACK:
         holds = int((room + SLACK) // MIN_ROW_H)

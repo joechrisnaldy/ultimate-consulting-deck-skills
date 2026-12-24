@@ -1,0 +1,18 @@
+{
+  "id": "frame-tree",
+  "role": "content",
+  "section": "frame",
+  "status": "filled",
+  "title": "Holding the price is right if consoles sell, a cut earns less and players keep buying games",
+  "highlight": "right if",
+  "layout": "full",
+  "body": {
+    "kind": "issue_tree",
+    "question": "Should Nintendo hold the raised Switch 2 price until March 2028, or cut it?",
+    "show": "tests"
+  },
+  "source": "Source: Nintendo, Q&A, November 2026 (memory prices); team analysis",
+  "footnotes": [
+    "Winter means October to March. FY24 is the year to March 2024. Bundled copies are games sold together with a console."
+  ]
+}

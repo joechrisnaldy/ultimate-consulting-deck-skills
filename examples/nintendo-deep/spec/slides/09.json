@@ -1,0 +1,18 @@
+{
+  "id": "answer-tree",
+  "role": "content",
+  "section": "answer",
+  "status": "filled",
+  "title": "Two claims hold, three hold in part, one fails, and the one about buyers is still open",
+  "highlight": "still open",
+  "layout": "full",
+  "body": {
+    "kind": "issue_tree",
+    "question": "Should Nintendo hold the raised Switch 2 price until March 2028, or cut it?",
+    "show": "verdicts"
+  },
+  "source": "Source: Nintendo, Sony and PlayStation, as on the pages before; team analysis",
+  "footnotes": [
+    "Winter means October to March. The PS5 gap is in U.S. list prices. The verdicts are the team's judgment."
+  ]
+}

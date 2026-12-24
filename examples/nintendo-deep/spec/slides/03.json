@@ -1,0 +1,71 @@
+{
+  "id": "consoles-winter",
+  "role": "content",
+  "section": "consoles",
+  "status": "filled",
+  "title": "The forecast needs {h2_need} consoles this winter, more than last winter sold at a lower U.S. price",
+  "tests": [
+    "winter"
+  ],
+  "highlight": "{h2_need}",
+  "layout": "split_60",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "column_bar",
+        "name": "Switch 2 consoles sold in each half-year",
+        "unit": "million units",
+        "categories": [
+          "Jun to Sep 2025",
+          "Oct 2025 to Mar 2026",
+          "Apr to Sep 2026",
+          "Needed by Mar 2027"
+        ],
+        "points": [
+          {
+            "data_ref": "hw_h1_26"
+          },
+          {
+            "data_ref": "h2_last"
+          },
+          {
+            "data_ref": "hw_h1_27"
+          },
+          {
+            "data_ref": "h2_need"
+          }
+        ],
+        "highlight": "Needed by Mar 2027"
+      },
+      "right": {
+        "kind": "icon_rows",
+        "items": [
+          {
+            "icon": "x",
+            "label": "The claim fails",
+            "text": "The forecast needs {h2_rise} more consoles than last winter sold"
+          },
+          {
+            "icon": "down",
+            "label": "Sales had already fallen",
+            "text": "From April to September 2026 they were {hw_drop} below the launch period a year earlier"
+          },
+          {
+            "icon": "calendar",
+            "label": "October to December decides",
+            "text": "Last year {hw_q3} of the {h2_last} sold in those months. The same pattern now needs {q3_need}"
+          },
+          {
+            "icon": "filetext",
+            "label": "Nintendo has not lowered the bar",
+            "text": "It set the forecast of {fc_hw} for the year in May 2026 and kept it in November"
+          }
+        ]
+      }
+    }
+  },
+  "source": "Source: Nintendo, results material, November 2026, and price notice, May 2026; team analysis",
+  "footnotes": [
+    "Units are sales by Nintendo, mostly to retailers. Switch 2 went on sale in June 2025. The last column is the yearly forecast less the first half."
+  ]
+}

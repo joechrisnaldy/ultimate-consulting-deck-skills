@@ -1,0 +1,67 @@
+{
+  "id": "consoles-price",
+  "role": "content",
+  "section": "consoles",
+  "status": "filled",
+  "title": "Switch 2 stays {ps_gap_dig} below the cheapest PS5, but sales do not yet show how buyers took the rise",
+  "tests": [
+    "rival",
+    "buyers"
+  ],
+  "highlight": "do not yet show",
+  "layout": "split_60",
+  "body": {
+    "slots": {
+      "left": {
+        "kind": "column_bar",
+        "name": "List prices in the U.S.",
+        "unit": "U.S. dollars",
+        "categories": [
+          "Switch 2 until Aug 2026",
+          "Switch 2 now",
+          "PS5 Digital Edition",
+          "PS5 with disc drive"
+        ],
+        "points": [
+          {
+            "data_ref": "price_old"
+          },
+          {
+            "data_ref": "price_new"
+          },
+          {
+            "data_ref": "ps5_dig"
+          },
+          {
+            "data_ref": "ps5"
+          }
+        ],
+        "highlight": "Switch 2 now"
+      },
+      "right": {
+        "kind": "icon_rows",
+        "items": [
+          {
+            "icon": "check",
+            "label": "Cheaper than a PS5: holds",
+            "text": "The gap is {ps_gap_dig} to the Digital Edition and {ps_gap} to the PS5 with a disc drive"
+          },
+          {
+            "icon": "search",
+            "label": "Accepted by buyers: open",
+            "text": "The published figures end in September 2026, one month after the U.S. price rose"
+          },
+          {
+            "icon": "alert",
+            "label": "The PS5 is a warning",
+            "text": "It sold {ps5_h1} from April to September 2026, after new prices took effect in April, against {ps5_h1p} a year earlier. The price need not be the cause"
+          }
+        ]
+      }
+    }
+  },
+  "source": "Source: Nintendo, price notice, May 2026; PlayStation Blog, March 2026; Sony, supplement, November 2026; team analysis",
+  "footnotes": [
+    "List prices of the standard models. Shop prices can differ."
+  ]
+}

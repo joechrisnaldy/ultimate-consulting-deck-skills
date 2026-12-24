@@ -1,0 +1,54 @@
+{
+  "id": "answer-recommendation",
+  "role": "content",
+  "section": "answer",
+  "status": "filled",
+  "title": "Hold the price now, and test a cut only if fewer than {q3_need} consoles sell from October to December",
+  "highlight": "Hold the price now",
+  "layout": "full",
+  "body": {
+    "kind": "four_columns",
+    "columns": [
+      {
+        "head": "Hold for now",
+        "icon": "shield",
+        "bullets": [
+          "Keep {price_new} in the U.S. until the May 2027 results",
+          "A cut costs about {cut_cost} a year at once, and pays back over years if at all"
+        ],
+        "implication": "The claims about profit favor holding"
+      },
+      {
+        "head": "Check the winter",
+        "icon": "calendar",
+        "bullets": [
+          "Compare console sales from October to December 2026 with the {q3_need} needed",
+          "Above it, keep the price and look again in May"
+        ],
+        "implication": "This tells us most about the claim that is still open"
+      },
+      {
+        "head": "Test before cutting",
+        "icon": "microscope",
+        "bullets": [
+          "If sales fall short, cut by {cut} in one country after May and compare it with a similar one",
+          "Cut everywhere only if sales there rise by more than {need5_share}"
+        ],
+        "implication": "The test shows whether price is the reason"
+      },
+      {
+        "head": "Strongest objection",
+        "icon": "quote",
+        "bullets": [
+          "Waiting may lose buyers this winter that a cut would have won",
+          "But a cut today would cost {cut_cost} before anyone knows that price is the problem"
+        ],
+        "implication": "We judge one winter of waiting to be the smaller risk"
+      }
+    ]
+  },
+  "source": "Source: Nintendo, results material, November 2026, and price notice, May 2026; team analysis",
+  "footnotes": [
+    "The {need5_share} counts five years of games, and assumes that Nintendo earns nothing on the console itself."
+  ]
+}
