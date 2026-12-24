@@ -141,8 +141,8 @@ For each slide:
 filled slides and after each chapter, and clear every `FAIL FIT`. While any slide is still a ghost, keep
 `--out ghost/<slug>-ghost.pptx`: a deck that is half ghosts can pass, and would take the final file's name.
 
-`spec_edit.py` changes one field and runs the same check, or the whole deck's after a change of `role`, `section` or
-`status`:
+`spec_edit.py` changes one field and runs the same check, or the whole deck's after a change of `role`, `section`,
+`status` or `tests`, or in the body of an `issue_tree`:
 
 ```
 python -I <skill>/scripts/spec_edit.py <slug>/slides/03.json /title '"Leasing keeps the choice open until the rules settle"'

@@ -256,8 +256,8 @@ def highlight_is_shown(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
 def count_word_matches_body(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
     """count_word equals the length of the body's first list among options, rows, items, risks and levers, or for a
     body of a kind that draws a register's rows, the number of rows in that register; for an issue tree, the branches
-    that were kept, the claims, or the claims with one verdict, since a title may count any of them; in a slotted body,
-    the first such list in slot order (check.py 437-442)."""
+    that were kept, the claims, or, where it shows the verdicts, the claims with one verdict, since a title may count
+    any of them; in a slotted body, the first such list in slot order (check.py 437-442)."""
     for index, slide in enumerate(spec.slides):
         count = slide.get("count_word")
         if count is None:
@@ -268,21 +268,21 @@ def count_word_matches_body(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
                       "Make the count in the title match the body, then set count_word to it.")
 
 
-def _tree_counts(spec: Spec) -> tuple[str, set[int]]:
+def _tree_counts(spec: Spec, verdicts_shown: bool) -> tuple[str, set[int]]:
     """The size of the issue tree in words, and what a title can count in it."""
     branches = (spec.deck.get("registers") or {}).get("branches") or ()
     kept = [branch for branch in branches if not branch_is_cut(branch)]
     verdicts = Counter(verdict_of(leaf) for branch in kept for leaf in branch.get("leaves") or ())
     claims = sum(verdicts.values())
     return ("the issue tree has %d branches and %d claims" % (len(kept), claims),
-            {len(kept), claims, *verdicts.values()})
+            {len(kept), claims, *(verdicts.values() if verdicts_shown else ())})
 
 
 def _counted(part: Mapping, spec: Spec) -> tuple[str, set[int]] | None:
     """What A-04 counts in a body, in words, and the numbers a title may give: the size of the register a register kind
     draws, those of an issue tree, or the length of the first list."""
     if part.get("kind") == "issue_tree":
-        return _tree_counts(spec)
+        return _tree_counts(spec, part.get("show") == "verdicts")
     register = _register_rows(part, spec)
     if register is not None:
         return "the %s register the body draws has %d" % (register[0], len(register[1])), {len(register[1])}
@@ -420,6 +420,7 @@ def slide_density(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
         elif chars > CROWDED:
             yield _at("A-12", "warn", index, slide, "",
                       "the slide shows about %d characters; above %d it reads as crowded" % (chars, CROWDED),
+                      "Shorten the claims and the texts beside them, or merge claims." if "issue_tree" in kinds else
                       "Cut the text, or split the slide in two.")
 
 

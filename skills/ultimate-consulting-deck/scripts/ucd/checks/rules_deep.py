@@ -76,7 +76,8 @@ def _branch_findings(pointer: str, branch: Mapping, sections: Mapping[str, int])
                     "Add a section with the id %s, or cut the branch and say why." % name)
     elif not sections[name]:
         yield _fail("U-D1", pointer, "section %s has no content slide" % name,
-                    "Move a slide that tests a claim of the branch out of the backup, or cut the branch and say why.")
+                    "Add a slide that tests a claim of the branch to the section, or move one out of the backup; or "
+                    "cut the branch and say why.")
 
 
 def _size_findings(branches: tuple[Mapping, ...]) -> Iterator[Finding]:

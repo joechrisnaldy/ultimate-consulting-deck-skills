@@ -55,8 +55,10 @@ are what would prove it:
   would use it" can.
 - **Three to five branches, two to four claims each.** Together the branches cover the question, and no two ask the same
   thing. If every branch held, would a doubtful reader agree? If not, one is missing.
-- **Few and short enough for one slide.** The tree's slide holds 13 rows, and a branch you cut takes one too. With up to
-  eight rows, claims and tests may run to two lines; with more, keep most of them to one, about 40 characters.
+- **Few and short enough for one slide.** The tree's slide holds 13 rows, and a branch you cut takes one too. The tree
+  with verdicts has the narrower columns, so write for that one: keep claims, tests and findings to about 34 characters
+  each. With up to six rows they may run to two lines, up to about 65 characters. Aim for 11 rows or fewer: with 12 or
+  13 full ones, the slide reads as crowded.
 - **One test settles one claim.** If you cannot name the comparison or the check, split the claim or drop it.
 - **No typed numbers.** Claims, tests and findings are drawn on slides, so a figure in them is a `{token}`. If a claim
   needs one before the tree stop, put that figure in `data.json` now.

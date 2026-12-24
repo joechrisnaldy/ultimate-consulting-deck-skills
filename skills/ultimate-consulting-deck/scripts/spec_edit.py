@@ -11,10 +11,11 @@ key twice is refused, because only the last of the two would be kept. The field 
 find problems.
 
 What follows is check.py's own output for the slide (check.py --slide), or for the whole deck when the field is not on
-one slide, or is a whole slide or its role, section or status, which rules on the whole deck read: the findings on
-stderr and the one-line JSON summary as the last stdout line. Exit codes: 0 changed and no fail-level finding there;
-1 changed, with fail-level findings; 2 a usage or input error, which leaves the file as it was, or a change after which
-check.py cannot load the spec, in which case stderr says the field was changed."""
+one slide, or is a whole slide or its role, section, status or tests, or the body of a slide with an issue_tree, which
+rules on the whole deck read: the findings on stderr and the one-line JSON summary as the last stdout line. Exit codes:
+0 changed and no fail-level finding there; 1 changed, with fail-level findings; 2 a usage or input error, which leaves
+the file as it was, or a change after which check.py cannot load the spec, in which case stderr says the field was
+changed."""
 import argparse
 import contextlib
 import json
@@ -146,15 +147,23 @@ def _changed(node: Any, keys: list[str], value: Any, base: str = "") -> Any:
     return {**node, key: _changed(node[key], rest, value, where) if rest else value}
 
 
-def _slide_id(root: Path, path: Path, document: Any, keys: list[str]) -> str | None:
-    """The id of the slide to check: the one the changed field is on. None, for the whole deck, when the field is on no
-    slide, is a whole slide or is one of DECK_FIELDS, or the slide has no id."""
-    slide, field = None, keys[:1]
+def _slide_field(root: Path, path: Path, document: Any, keys: list[str]) -> tuple[dict, str]:
+    """The slide the field at keys is on and the slide's own field that holds it; an empty slide for a field on none."""
+    slide, field = {}, keys[0]
     if path.parent != root:
         slide = document
     elif path.name == "deck.json" and keys[0] == "slides" and len(keys) > 2 and isinstance(document["slides"], list):
-        slide, field = document["slides"][int(keys[1])], keys[2:3]
-    slide_id = slide.get("id") if isinstance(slide, dict) and not set(field) & set(DECK_FIELDS) else None
+        slide, field = document["slides"][int(keys[1])], keys[2]
+    return (slide if isinstance(slide, dict) else {}), field
+
+
+def _slide_id(root: Path, path: Path, documents: tuple[Any, Any], keys: list[str]) -> str | None:
+    """The id of the slide to check, given the document before and after the change: the one the changed field is on.
+    None, for the whole deck, when the field is on no slide, is a whole slide or is one of DECK_FIELDS, when it is in
+    the body of a slide that draws the issue tree before or after, or when the slide has no id."""
+    (before, _), (after, field) = (_slide_field(root, path, document, keys) for document in documents)
+    drawn = json.dumps([before.get("body"), after.get("body")]) if field == "body" else ""
+    slide_id = None if field in DECK_FIELDS or '"issue_tree"' in drawn else after.get("id")
     return slide_id if isinstance(slide_id, str) and slide_id else None
 
 
@@ -203,13 +212,14 @@ def edit(file: str, pointer: str, text: str) -> tuple[Path, str | None]:
     target = path.resolve()  # so a link to the file stays a link
     with _lock(target.parent):  # from before the read, so that no other edit is lost
         old = target.read_bytes()
-        document = _changed(_document(path, old), keys, value)
+        before = _document(path, old)
+        document = _changed(before, keys, value)
         try:
             data = (json.dumps(document, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
         except (ValueError, RecursionError) as exc:
             raise EditError("%s cannot be written as JSON: %s" % (path, exc)) from exc
         _replace(target, old, data)
-    return root, _slide_id(root, path, document, keys)
+    return root, _slide_id(root, path, (before, document), keys)
 
 
 def main(argv: list[str] | None = None) -> int:

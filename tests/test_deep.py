@@ -6,6 +6,7 @@ branches with two claims each, and one that was cut.
 import dataclasses
 import json
 import re
+from pathlib import Path
 
 import pytest
 from pptx import Presentation
@@ -128,6 +129,13 @@ def test_a_tree_too_large_says_so_and_stays_in_its_box(tmp_path):
     branches[1]["leaves"][0]["finding"] = "Lenders asked for a guarantee from the city " * 24
     [told] = _draw(tmp_path, "issue_tree", "filled", spec=_spec_with(branches))[2].report.warnings
     assert "Lenders asked" in told.text
+    # a finding with more letters than the claims, but on one line, is not what makes the tree too tall
+    branches = _branches([3, 3, 2, 2], claim="Most members live closer to the new site")
+    for branch in branches:
+        for leaf in branch["leaves"]:
+            leaf["finding"] = "All three offered terms that we could take up"
+    [told] = _draw(tmp_path, "issue_tree", "filled", spec=_spec_with(branches))[2].report.warnings
+    assert told.text == "Most members live closer to the new site"
 
 
 def test_the_most_rows_the_rule_allows_is_what_the_slide_holds(tmp_path):
@@ -137,8 +145,31 @@ def test_the_most_rows_the_rule_allows_is_what_the_slide_holds(tmp_path):
         leaf = {"id": "x", "claim": "C", "test": "T", "verdict": "holds", "finding": "D"}
         short = [{"id": "b", "claim": "A", **({"leaves": [leaf] * n} if n else {"cut": "B"})} for n in shape]
         return _draw(tmp_path, "issue_tree", "filled", spec=_spec_with(short))[2].report.warnings == ()
-    assert TREE_ROWS == 13 and all(map(fits, ([4, 4, 4, 0], [3, 3, 3, 2, 2], [4, 3, 2, 2, 2], [4, 4, 3, 0, 0])))
+    assert TREE_ROWS == 13 and all(map(fits, ([4, 4, 4, 0], [3, 3, 3, 2, 2], [4, 3, 2, 2, 2], [4, 4, 3, 0, 0],
+                                              [3, 3, 2, 2, 2, 0], [2] * 5 + [0] * 3, [2] * 3 + [0] * 7)))
     assert not any(map(fits, ([4, 4, 4, 2], [3, 3, 3, 3, 2])))
+
+
+def test_texts_as_long_as_the_guide_allows_fit(tmp_path):
+    from ucd.draw.geometry import BODY
+    from ucd.spec.freeze import freeze
+    guide = " ".join((REPO / "skills/ultimate-consulting-deck/references/modes/deep.md").read_text("utf-8").split())
+    one, two = map(int, re.search(r"to about (\d+) characters.*? up to about (\d+)", guide).groups())
+    said = ("Most of the members of the first site live closer to the second one and would move there within the year "
+            "if the price stayed the same")
+
+    def cut(length: int) -> str:
+        return said[:length + 1].rsplit(" ", 1)[0]
+    for shape, length in (([3, 3, 3, 2, 2], one), ([4, 4, 4, 0], one), ([3, 3, 2], two), ([2, 2, 2, 2], two)):
+        branches = _branches(shape, claim=cut(length))
+        for branch in branches:
+            branch["claim"] = "Enough people nearby would use it"
+            for leaf in branch.get("leaves", ()):
+                leaf.update(test=cut(length), finding=cut(length))
+        for show in ("tests", "verdicts"):
+            deck, slide = _draw(tmp_path, "issue_tree", "filled", freeze(_tree(show)), spec=_spec_with(branches))[2:4]
+            assert deck.report.warnings == (), (shape, show, deck.report.warnings)
+            assert max(_bounds(shape)[3] for shape in slide.shapes) <= BODY.y + BODY.h + 0.01
 
 
 def test_a_tree_that_does_not_fit_is_not_told_to_split(tmp_path):
@@ -202,6 +233,9 @@ def test_the_count_word_of_a_tree_counts_what_its_title_can(tmp_path):
         told = [(rule, message) for rule, _, message in _found(tmp_path / str(count), document)]
         assert told == ([] if count in (3, 4, 6) else [
             ("A-04", "count_word is %d but the issue tree has 3 branches and 6 claims" % count)])
+    # a tree of tests shows no verdict to count
+    slide.update(body=_tree("tests"), count_word=4)
+    assert "A-04" in {rule for rule, _, _ in _found(tmp_path / "frame", document)}
 
 
 def _kept(document: dict) -> list:
@@ -271,10 +305,44 @@ def test_the_fix_for_too_few_branches_is_not_to_cut_one(tmp_path):
         assert fix.startswith(wanted), fix
 
 
-def test_an_edit_of_tests_checks_the_whole_deck(tmp_path):
+def _fixes(folder: Path, document: dict) -> dict:
+    """The fix of each finding of a deck, by its message."""
+    from ucd.checks import core
+    from ucd.checks.core import CheckContext
+    from ucd.spec.load import load_spec
+    found = core.run_checks(load_spec(_written(folder, document)), CheckContext(extracted=None, only_slide=None))
+    return {finding.message: finding.fix for finding in found.findings}
+
+
+def test_the_advice_can_be_followed(tmp_path):
+    document = json.loads(json.dumps(as_mode(_document(), "deep")))
+    _as_backup(document["slides"][6:9])
+    [fix] = [fix for told, fix in _fixes(tmp_path / "empty", document).items() if "has no content slide" in told]
+    assert fix.startswith("Add a slide that tests a claim of the branch to the section"), fix
+    document = json.loads(json.dumps(as_mode(_document(), "deep")))
+    for branch in _kept(document):
+        for leaf in branch["leaves"]:
+            leaf["finding"] = "Cover for the oldest ferries is running out " * 6
+    [fix] = [fix for told, fix in _fixes(tmp_path / "crowded", document).items() if "reads as crowded" in told]
+    assert "merge claims" in fix and "split" not in fix, fix
+
+
+@pytest.mark.parametrize("pointer, value, told", [
+    ("/slides/1/tests", '["cheaper"]', "no slide tests claim leave-early"),
+    ("/slides/%d/body/show" % TREE_SLIDE, '"tests"', "no content slide shows the verdicts"),
+    ("/slides/%d/body" % TREE_SLIDE, '{"kind": "band", "text": "Lease two ferries"}', "no content slide shows")])
+def test_an_edit_the_whole_deck_depends_on_checks_all_of_it(tmp_path, pointer, value, told):
     deck = _written(tmp_path / "deep", as_mode(_document(), "deep")) / "deck.json"
-    run = _run("spec_edit.py", deck, "/slides/1/tests", '["cheaper"]')
-    assert run.returncode == 1 and "no slide tests claim leave-early" in run.stderr, run.stderr
+    run = _run("spec_edit.py", deck, pointer, value)
+    assert run.returncode == 1 and told in run.stderr, run.stderr
+
+
+def test_the_guides_say_which_edits_check_the_whole_deck():
+    import spec_edit
+    guide = (REPO / "skills/ultimate-consulting-deck/references/workflow.md").read_text("utf-8")
+    listed = re.search(r"or the whole deck's after a change of (.*?):\n", guide, re.S).group(1)
+    assert re.findall(r"`(\w+)`", listed) == [*spec_edit.DECK_FIELDS, "issue_tree"], listed
+    assert all(field in spec_edit.__doc__ for field in spec_edit.DECK_FIELDS)
 
 
 def test_only_a_deep_deck_draws_an_issue_tree(tmp_path):

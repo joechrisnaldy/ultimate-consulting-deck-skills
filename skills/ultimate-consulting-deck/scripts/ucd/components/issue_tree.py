@@ -8,7 +8,7 @@ register through registers.drawn_rows, so every tree of a deck draws the same on
 A branch's box is as tall as its rows, and lines join the question to each box and each box to its rows. Rows take the
 height their text needs and grow evenly while the box has room. A tree that needs more height than the box gives closes
 up to fit it, never past its bottom edge, and reports one fit warning: the counts when there are more rows than the box
-holds however short their text, else the longest text in it.
+holds however short their text, else the text that adds the most height.
 """
 import math
 from collections.abc import Mapping
@@ -29,6 +29,7 @@ CELL_GAP = 0.16  # between a claim and what stands beside it
 CLAIM_SHARE = {"tests": 0.5, "verdicts": 0.46}  # of the width the claims and the texts beside them share
 HEAD_H = 0.34
 GROUP_GAP = 0.14
+GAPS_H = 4 * GROUP_GAP  # all the gaps together, so that more branches leave as much room for rows as five do
 FOOT = 0.08  # left free under the last branch, so that its box does not touch the footnotes
 SIZE, HEAD_SIZE, QUESTION_SIZE, PILL_SIZE = 10.5, 10.5, 13, 9.5
 PAD, AIR = 0.12, 0.14  # beside the text of a box, and above and below a text together
@@ -56,11 +57,13 @@ class _Columns(NamedTuple):
 
 class _Group(NamedTuple):
     """A branch as drawn: its claim, whether it was cut, its rows as (claim, pill word, text beside), the height each
-    row takes, and whether the tree fits, so that each text is measured on its own only when it does."""
+    row takes, the most height that one text adds to a row of one line, with that text, and whether the tree fits, so
+    that each text is measured on its own only when it does."""
     claim: str
     cut: bool
     rows: tuple[tuple[str, str, str], ...]
     heights: tuple[float, ...]
+    tallest: tuple[float, str]
     fits: bool = True
 
 
@@ -86,27 +89,33 @@ def _group(ctx: RenderCtx, branch: Mapping, columns: _Columns) -> _Group:
     claim, cut = ctx.text(branch["claim"]), "cut" in branch
     if cut:
         rows = (("", "", ctx.text(branch["cut"])),)
-        needed = [max(MIN_ROW_H, _height(rows[0][2], columns.rows.w))]
+        texts = [[(_height(rows[0][2], columns.rows.w), rows[0][2])]]
     else:
         rows = tuple((ctx.text(leaf["claim"]), leaf.get("verdict", ""), ctx.text(leaf.get("finding", leaf.get("test"))))
                      for leaf in branch["leaves"]) or (("", "", ""),)
-        needed = [max(MIN_ROW_H, _height(row[0], columns.claim.w, bold=True), _height(row[2], columns.beside.w))
-                  for row in rows]
-    short = max(0.0, _height(claim, columns.branch.w - 2 * PAD, bold=True) - math.fsum(needed)) / len(needed)
-    return _Group(claim, cut, rows, tuple(h + short for h in needed))
+        texts = [[(_height(row[0], columns.claim.w, bold=True), row[0]), (_height(row[2], columns.beside.w), row[2])]
+                 for row in rows]
+    needed = [max(MIN_ROW_H, *(height for height, _ in row)) for row in texts]
+    short = max(0.0, _height(claim, columns.branch.w - 2 * PAD, bold=True) - math.fsum(needed))
+    added = [(height - MIN_ROW_H, text) for row in texts for height, text in row] + [(short, claim)]
+    return _Group(claim, cut, rows, tuple(h + short / len(needed) for h in needed), max(added, key=lambda one: one[0]))
+
+
+def _gap(groups: list[_Group]) -> float:
+    """The space between two branches."""
+    return min(GROUP_GAP, GAPS_H / max(1, len(groups) - 1))
 
 
 def _fitted(ctx: RenderCtx, groups: list[_Group], box: Box) -> list[_Group]:
     """The groups with the row heights they are drawn at: grown evenly into the room there is, or closed up, with a fit
     warning, when they need more."""
     count = sum(len(group.rows) for group in groups)
-    room = box.h - HEAD_H - FOOT - GROUP_GAP * (len(groups) - 1)
+    room = box.h - HEAD_H - FOOT - _gap(groups) * (len(groups) - 1)
     total = math.fsum(h for group in groups for h in group.heights)
     if total > room + SLACK:
         holds = int((room + SLACK) // MIN_ROW_H)
-        texts = [text for group in groups for text in (group.claim, *(text for row in group.rows for text in row))]
         ctx.warn_fit("issue_tree:", "%d rows; the box holds %d" % (count, holds) if count > holds
-                     else max(texts, key=len), total + box.h - room, box.h)
+                     else max(group.tallest for group in groups)[1], total + box.h - room, box.h)
         return [group._replace(heights=tuple(h * max(room, 0.1) / total for h in group.heights), fits=False)
                 for group in groups]
     extra = min(GROWTH, (room - total) / count)
@@ -160,7 +169,7 @@ def render(ctx: RenderCtx, body: Mapping, box: Box) -> Ledger:
         shape_text(deck, shape, group.claim, size=SIZE, bold=True, align="l", ml=PAD, mt=0, check=group.fits)
         _rows(ctx, group, columns, y)
         middles.append(y + h / 2)
-        y += h + GROUP_GAP
+        y += h + _gap(groups)
     _question(ctx, question, columns, middles, box)
     return Ledger()
 

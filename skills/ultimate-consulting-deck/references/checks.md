@@ -22,7 +22,7 @@ modes it runs in; "not quick" is every mode but quick.
 |---|---|---|
 | A-01 | fail | Every `{token}` in a title names a data point |
 | A-02 | fail | A filled slide has a `highlight` that its title or body shows; capitals do not matter |
-| A-04 | warn | `count_word` equals the number of items in the body; for an issue tree, the number of branches kept, of claims, or of claims with one verdict |
+| A-04 | warn | `count_word` equals the number of items in the body; for an issue tree, the number of branches kept, of claims, or, once it shows verdicts, of claims with one verdict |
 | A-05 | warn | A title with two clauses sits on a layout with two parts |
 | A-07 | fail | Every other reference resolves: data points, sources, inputs, tokens in the text and in a data point's `label`, `basis` and `assumptions`; a derived number lists its inputs in `derived_from`, unless it is an estimate resting on assumptions alone |
 | A-09 | warn | With 8 or more titles, their sentence shapes vary |
