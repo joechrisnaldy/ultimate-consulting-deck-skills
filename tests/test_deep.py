@@ -15,7 +15,7 @@ from build_helpers import REPO, _build, _slide_texts, _summary
 from test_components import _bounds, _draw, _overlap, _text
 from test_helpers import _last_json, _refused, _run
 from test_modes import _document, _found, _written
-from test_rule_fixtures import BASE, as_mode
+from test_rule_fixtures import BASE, TREE_SLIDE, as_mode
 from test_workbook import _book, _by_label, _page
 
 QUESTION = "Which ferries should Harbour Line run next?"
@@ -70,7 +70,27 @@ def test_each_claim_stands_beside_its_branch(tmp_path):
     assert branch[1] <= claims[0][1] and claims[1][3] <= branch[3] + 0.1
     boxes = [_bounds(shape) for shape in slide.shapes if shape.has_text_frame and shape.text_frame.text]
     assert not [(a, b) for k, a in enumerate(boxes) for b in boxes[k + 1:] if _overlap(a, b)]
-    assert len([shape for shape in slide.shapes if shape.shape_type == MSO_SHAPE_TYPE.LINE]) > 10
+    # seven rows joined to four branches, a line between two rows of a branch, and the question's own: one to the spine,
+    # the spine, and one to each branch
+    assert len([shape for shape in slide.shapes if shape.shape_type == MSO_SHAPE_TYPE.LINE]) == 7 + 3 + 2 + 4
+
+
+def test_a_verdict_has_its_colour(tmp_path):
+    from ucd.draw.theme import load_theme
+    slide, theme = _draw(tmp_path, "issue_tree", "filled")[3], load_theme("jc")
+    drawn = {shape.text_frame.text: str(shape.fill.fore_color.rgb) for shape in slide.shapes
+             if shape.has_text_frame and shape.text_frame.text in ("Holds", "Partly holds", "Fails")}
+    assert drawn == {word: str(theme.rgb(role)) for word, role in (
+        ("Holds", "wash_good"), ("Partly holds", "wash_caution"), ("Fails", "wash_bad"))}
+
+
+def test_a_branch_is_as_tall_as_its_own_text(tmp_path):
+    branches = _branches([2, 2, 2, 0])
+    claim = "Harbour Line could raise its fares enough to pay for new ferries without losing the riders it has today"
+    spec = _spec_with([*branches[:3], dict(branches[3], claim=claim)])
+    deck, slide = _draw(tmp_path, "issue_tree", "filled", spec=spec)[2:4]
+    top, bottom = _place(slide, claim)[1::2]
+    assert deck.report.warnings == () and bottom - top > 0.6
 
 
 def test_an_open_claim_and_a_ghost_tree(tmp_path):
@@ -87,7 +107,8 @@ def test_trees_that_fit(tmp_path, shape):
     from ucd.spec.freeze import freeze
     from ucd.draw.geometry import BODY
     for show in ("tests", "verdicts"):
-        deck, slide = _draw(tmp_path, "issue_tree", "filled", freeze(_tree(show)), spec=_spec_with(_branches(shape)))[2:4]
+        spec = _spec_with(_branches(shape))
+        deck, slide = _draw(tmp_path, "issue_tree", "filled", freeze(_tree(show)), spec=spec)[2:4]
         assert deck.report.warnings == (), (show, deck.report.warnings)
         assert max(_bounds(shape)[3] for shape in slide.shapes) <= BODY.y + BODY.h + 0.01
 
@@ -102,6 +123,30 @@ def test_a_tree_too_large_says_so_and_stays_in_its_box(tmp_path):
     told = [warning for warning in _draw(tmp_path, "issue_tree", "filled", spec=long)[2].report.warnings
             if warning.label == "issue_tree:"]
     assert len(told) == 1 and "Buyers of ferries" in told[0].text
+    # the text that makes the tree too tall is named, whichever column it stands in
+    branches = _branches([2, 2, 2])
+    branches[1]["leaves"][0]["finding"] = "Lenders asked for a guarantee from the city " * 24
+    [told] = _draw(tmp_path, "issue_tree", "filled", spec=_spec_with(branches))[2].report.warnings
+    assert "Lenders asked" in told.text
+
+
+def test_the_most_rows_the_rule_allows_is_what_the_slide_holds(tmp_path):
+    from ucd.checks.rules_deep import TREE_ROWS
+
+    def fits(shape) -> bool:
+        leaf = {"id": "x", "claim": "C", "test": "T", "verdict": "holds", "finding": "D"}
+        short = [{"id": "b", "claim": "A", **({"leaves": [leaf] * n} if n else {"cut": "B"})} for n in shape]
+        return _draw(tmp_path, "issue_tree", "filled", spec=_spec_with(short))[2].report.warnings == ()
+    assert TREE_ROWS == 13 and all(map(fits, ([4, 4, 4, 0], [3, 3, 3, 2, 2], [4, 3, 2, 2, 2], [4, 4, 3, 0, 0])))
+    assert not any(map(fits, ([4, 4, 4, 2], [3, 3, 3, 3, 2])))
+
+
+def test_a_tree_that_does_not_fit_is_not_told_to_split(tmp_path):
+    document = as_mode(_document(), "deep")
+    document["registers"]["branches"][1]["leaves"][0]["finding"] = "Cover for the oldest ferries is running out " * 16
+    run = _build(_written(tmp_path / "long", document), "--out", tmp_path / "out" / "long.pptx")
+    advice = run.stderr.split("FAIL FIT ")[1].split("fix: ")[1].split("\n")[0]
+    assert run.returncode == 1 and "merge claims" in advice and "split the slide" not in advice, run.stderr
 
 
 def test_a_word_wider_than_its_column_is_reported(tmp_path):
@@ -136,20 +181,108 @@ def test_a_deep_deck_has_no_findings_and_builds(tmp_path):
     assert labels <= set(_by_label(_page(_book(tmp_path / "out" / "deep-sources.xlsx"), "choice-verdict")))
 
 
-def test_a_typed_number_in_a_claim_is_found(tmp_path):
+@pytest.mark.parametrize("field", ["0/claim", "3/cut", "0/leaves/0/claim", "0/leaves/0/test", "0/leaves/0/finding"])
+def test_a_typed_number_in_the_tree_is_found(tmp_path, field):
     document = as_mode(_document(), "deep")
-    document["registers"]["branches"][0]["leaves"][0]["finding"] = "It saves $4.7M a year"
+    *path, name = field.split("/")
+    entry = document["registers"]["branches"]
+    for part in path:
+        entry = entry[int(part)] if part.isdigit() else entry[part]
+    entry[name] = "It saves $4.7M a year"
     assert [(rule, pointer) for rule, pointer, _ in _found(tmp_path / "typed", document)] == [
-        ("D5", "/registers/branches/0/leaves/0/finding")]
+        ("D5", "/registers/branches/" + field)]
 
 
-def test_the_count_word_counts_the_branches_that_were_kept(tmp_path):
+def test_the_count_word_of_a_tree_counts_what_its_title_can(tmp_path):
+    """The branches that were kept, the claims, or the claims with one verdict: 3, 6, and 4 that hold."""
     document = as_mode(_document(), "deep")
-    [slide] = [slide for slide in document["slides"] if (slide.get("body") or {}).get("kind") == "issue_tree"]
-    slide["count_word"] = 3
-    assert _found(tmp_path / "three", document) == []
-    slide["count_word"] = 4
-    assert [rule for rule, _, _ in _found(tmp_path / "four", document)] == ["A-04"]
+    slide = document["slides"][TREE_SLIDE]
+    for count in range(2, 8):
+        slide["count_word"] = count
+        told = [(rule, message) for rule, _, message in _found(tmp_path / str(count), document)]
+        assert told == ([] if count in (3, 4, 6) else [
+            ("A-04", "count_word is %d but the issue tree has 3 branches and 6 claims" % count)])
+
+
+def _kept(document: dict) -> list:
+    return document["registers"]["branches"][:3]
+
+
+def _as_backup(slides: list) -> None:
+    for slide in slides:
+        slide["role"] = "backup"
+        del slide["section"]
+
+
+def _grown(document: dict, shape: list, cut: int = 0) -> None:
+    """The tree of document with as many claims in each branch as shape says, and that many cut branches; no slide tests
+    the added claims."""
+    kept, dropped = _kept(document), document["registers"]["branches"][3]
+    branches = [*kept, *(dict(kept[0], id="more-%d" % n) for n in range(3))]
+    document["registers"]["branches"] = [
+        dict(branch, leaves=(branch["leaves"] + [dict(branch["leaves"][0], id="%s-%d" % (branch["id"], n))
+                                                 for n in range(count)])[:count])
+        for branch, count in zip(branches, shape)] + [dict(dropped, id="cut-%d" % n) for n in range(cut)]
+
+
+BROKEN = {  # what is wrong with a deep deck: how to break it so, the rule that says it and a part of its message
+    "a verdict before the evidence": (lambda d: d["slides"][3].update(status="ghost"), "U-D2",
+                                      "insured has a verdict, but"),
+    "a blank finding": (lambda d: _kept(d)[0]["leaves"][0].update(finding=" "), "U-D2", "cheaper has a verdict and no"),
+    "no slide shows the verdicts": (lambda d: d["slides"][TREE_SLIDE]["body"].update(show="tests"), "U-D2",
+                                    "no content slide shows the verdicts"),
+    "the verdicts in the backup": (lambda d: _as_backup([d["slides"][TREE_SLIDE]]), "U-D2",
+                                   "no content slide shows the verdicts"),
+    "a branch with no section": (lambda d: _kept(d)[2].update(id="money"), "U-D1", "branch money has no section"),
+    "a branch with no slide": (lambda d: _as_backup(d["slides"][6:9]), "U-D1", "section s3 has no content slide"),
+    "a cut branch with a section": (lambda d: (_kept(d)[2].pop("leaves"), _kept(d)[2].update(cut="No")), "U-D1",
+                                    "branch s3 is cut, but it still has a section"),
+    "a slide of no section": (lambda d: d["slides"][8].update(section="s9"), "U-D1", "names section 's9'"),
+    "a blank branch": (lambda d: _kept(d)[1].update(claim="  "), "U-D1", "branch s2 has no claim"),
+    "a blank claim": (lambda d: _kept(d)[1]["leaves"][0].update(claim=" "), "U-D1", "claim insured has no claim"),
+    "a blank test": (lambda d: _kept(d)[1]["leaves"][0].update(test=" "), "U-D1", "claim insured has no test"),
+    "a blank cut branch": (lambda d: d["registers"]["branches"][3].update(claim=" "), "U-D1", "fares has no claim"),
+    "five claims": (lambda d: _grown(d, [5, 2, 2]), "U-D1", "branch s1 has 5 claims"),
+    "six branches": (lambda d: _grown(d, [2] * 6), "U-D1", "keeps 6 branches"),
+    "too many rows": (lambda d: _grown(d, [4, 4, 4, 2]), "U-D1", "the issue tree has 14 rows; its slide holds 13"),
+    "too many rows with the cut ones": (lambda d: _grown(d, [4, 4, 4], cut=2), "U-D1", "the issue tree has 14 rows"),
+}
+
+
+@pytest.mark.parametrize("name", BROKEN)
+def test_a_broken_deep_deck_is_told_what_is_wrong(tmp_path, name):
+    document = json.loads(json.dumps(as_mode(_document(), "deep")))
+    broken, rule_id, message = BROKEN[name]
+    broken(document)
+    found = _found(tmp_path / "broken", document)
+    assert [rule for rule, _, told in found if message in told] == [rule_id], found
+
+
+def test_the_fix_for_too_few_branches_is_not_to_cut_one(tmp_path):
+    from ucd.checks import core
+    from ucd.checks.core import CheckContext
+    from ucd.spec.load import load_spec
+    for shape, wanted in (([2, 2], "Add the branch"), ([2] * 6, "Merge")):
+        document = json.loads(json.dumps(as_mode(_document(), "deep")))
+        _grown(document, shape)
+        spec = load_spec(_written(tmp_path / str(len(shape)), document))
+        findings = core.run_checks(spec, CheckContext(extracted=None, only_slide=None)).findings
+        [fix] = [finding.fix for finding in findings if "the issue tree keeps" in finding.message]
+        assert fix.startswith(wanted), fix
+
+
+def test_an_edit_of_tests_checks_the_whole_deck(tmp_path):
+    deck = _written(tmp_path / "deep", as_mode(_document(), "deep")) / "deck.json"
+    run = _run("spec_edit.py", deck, "/slides/1/tests", '["cheaper"]')
+    assert run.returncode == 1 and "no slide tests claim leave-early" in run.stderr, run.stderr
+
+
+def test_only_a_deep_deck_draws_an_issue_tree(tmp_path):
+    document = as_mode(_document(), "strategy")
+    slide = document["slides"][TREE_SLIDE]
+    document["slides"][TREE_SLIDE] = {**{k: v for k, v in slide.items() if k != "layout"}, "body": _tree()}
+    assert ("U-D2", "/slides/%d/body" % TREE_SLIDE) in {
+        (rule, pointer) for rule, pointer, _ in _found(tmp_path / "strategy", document)}
 
 
 def test_deep_options_need_three_and_one_winner(tmp_path):
@@ -175,9 +308,9 @@ def test_deep_scaffold_passes_and_builds(tmp_path, branches):
 
 
 def test_deep_options_are_refused_where_they_do_not_belong(tmp_path):
-    for count in (0, 2, 6):
+    for count, fix in ((0, "add the branch"), (2, "add the branch"), (6, "merge branches")):
         _refused(_run("new_spec.py", "--mode", "deep", "--slug", "x", "--branches", count, "--dir", tmp_path),
-                 "--branches must be 3 to 5")
+                 "--branches must be 3 to 5, not %d; %s" % (count, fix))
     _refused(_run("new_spec.py", "--mode", "quick", "--slug", "x", "--branches", 3, "--dir", tmp_path),
              "--branches is an option of --mode deep")
     _refused(_run("new_spec.py", "--mode", "deep", "--slug", "x", "--questions", 3, "--dir", tmp_path),
@@ -197,4 +330,9 @@ def test_the_deep_guide_gives_the_numbers_the_code_uses(monkeypatch):
     assert new_spec.BRANCHES == rules_deep.KEPT_BRANCHES
     assert "**%s to %s branches, %s to %s claims each.**" % (fewest.capitalize(), most, few, many) in guide
     assert "%d content slides with three branches, %d with five" % (SCAFFOLD[3], SCAFFOLD[5]) in guide
+    assert "The tree's slide holds %d rows" % rules_deep.TREE_ROWS in guide
+    defaults = " ".join((path.parents[1] / "defaults.md").read_text(encoding="utf-8").split())
+    whole = [SCAFFOLD[n] + n + 3 + 4 for n in (3, 5)]  # a divider for each section, and four slides around them
+    assert "%d to %d content slides of the scaffold, %d to %d slides in all" % (
+        SCAFFOLD[3], SCAFFOLD[5], *whole) in defaults
     assert set(VERDICTS) == set(re.findall(r"\| `(\w+)` \| ", guide.split("| Verdict | When |")[1]))

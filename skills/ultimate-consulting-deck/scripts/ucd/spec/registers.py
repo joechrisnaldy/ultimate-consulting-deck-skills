@@ -4,8 +4,9 @@ workbook read one account of it.
 A body shows register entries in two ways. An options, risks or levers list of a body holds ids, and the slide shows
 each entry's name. A body of a register kind lists nothing and draws every row of its register: REGISTER_KINDS says
 which register, and REGISTER_FIELDS which fields of a row, so a number in a field the slide does not draw earns that
-slide no note, no label and no row in the workbook. An issue tree's show says whether it draws the test of each claim
-or its verdict and finding. drawn_rows also adds the words a kind writes itself, which its component takes from here.
+slide no note, no label and no row in the workbook. For an issue tree _branch_as_drawn says it: its show picks the test
+of each claim, or its verdict and finding. drawn_rows also adds the words a kind writes itself, which its component
+takes from here.
 """
 from collections.abc import Mapping
 from types import MappingProxyType
@@ -15,13 +16,12 @@ REGISTER_LISTS = ("options", "risks", "levers")  # body lists of register ids, s
 # body kinds that list nothing and draw every row of a register, by the register they draw
 REGISTER_KINDS: Mapping[str, str] = MappingProxyType({"risk_table": "risks", "residual_table": "risks",
                                                       "mitigation_levers": "levers", "issue_tree": "branches"})
-# the fields of a row each of those kinds draws; an item of a lever's items shows its name and desc, and the ids in
-# its addresses as chips
+# the fields of a row each of those kinds draws, issue_tree aside; an item of a lever's items shows its name and desc,
+# and the ids in its addresses as chips
 REGISTER_FIELDS: Mapping[str, tuple[str, ...]] = MappingProxyType({
     "risk_table": ("name", "evidence", "inherent"),
     "residual_table": ("name", "further_actions", "residual", "note"),
     "mitigation_levers": ("name", "items"),
-    "issue_tree": ("claim", "cut", "leaves"),
 })
 RATINGS = ("Low", "Medium", "Medium-High", "High")  # the register's rating words, lowest first
 NO_ACTION = "No further action"

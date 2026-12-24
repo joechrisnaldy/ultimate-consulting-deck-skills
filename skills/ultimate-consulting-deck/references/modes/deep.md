@@ -55,20 +55,26 @@ are what would prove it:
   would use it" can.
 - **Three to five branches, two to four claims each.** Together the branches cover the question, and no two ask the same
   thing. If every branch held, would a doubtful reader agree? If not, one is missing.
+- **Few and short enough for one slide.** The tree's slide holds 13 rows, and a branch you cut takes one too. With up to
+  eight rows, claims and tests may run to two lines; with more, keep most of them to one, about 40 characters.
 - **One test settles one claim.** If you cannot name the comparison or the check, split the claim or drop it.
-- **No typed numbers.** Claims, tests and findings are drawn on slides, so a figure in them is a `{token}`.
+- **No typed numbers.** Claims, tests and findings are drawn on slides, so a figure in them is a `{token}`. If a claim
+  needs one before the tree stop, put that figure in `data.json` now.
 
 Draft two trees that cut the question in different ways, such as by customer and by cost, and recommend one. Give each
-branch a section with the branch's id. The `issue_tree` component draws the tree; `show` is `tests` until the work is
-done.
+branch a section with the branch's id. If you change the id later, change it in four places: the branch, its section,
+`section` on its slides, and its executive summary row. The `issue_tree` component draws the tree; `show` is `tests`
+until the work is done.
 
 ## 3. Choose what to test
 
 Ask of each branch: does the answer depend on it, and can the reader do anything about it? Where both answers are no,
 cut it early and say why. Replace its `leaves` with `"cut": "The city sets the price"`, and remove its section, its
-slides and its executive summary row. The tree keeps showing it in grey, so nobody asks why you forgot it.
+slides and its executive summary row. The tree keeps showing it in grey, so nobody asks why you forgot it. At least
+three branches must be left: if you have only three, add the one that was missing before you cut.
 
-Fill `frame-problem` and `frame-tree` and build the ghost deck. That is the tree stop, the first round of checkpoint 2.
+Fill `frame-problem` and `frame-tree`, with `status` set to `filled`, and build the ghost deck. Every other slide stays
+a ghost until the storyline is settled. That is the tree stop, the first round of checkpoint 2.
 
 ## 4. Plan the work and the deck
 
@@ -88,7 +94,8 @@ Test first the claim that could end the matter on its own. If it fails, half of 
 
 Look at the rough size of a number before you work it out in detail. Then fill the claim's slides, and give the claim a
 `verdict` and a `finding` in the register. U-D2 asks for both once all its slides are filled, and refuses a verdict
-before that.
+before that. After each claim run `check.py <slug>` on the whole deck: with `--slide` it does not say that a verdict is
+missing.
 
 | Verdict | When |
 |---|---|
@@ -100,9 +107,10 @@ before that.
 Never settle a claim to make the tree look finished. An open one is listed for the user at checkpoint 3, and the
 recommendation says what happens if it turns out false.
 
-**When a claim fails,** stop and ask what it does to its branch. If the branch falls with it, change the tree and tell
-the user before you fill another slide; do not go on proving an answer that no longer stands. Keep the failed claim in
-the tree. It is often what the reader most needs to know.
+**When a claim fails,** stop and ask what it does to its branch and to the answer. If the branch falls with it, tell the
+user before you fill another slide, and change the answer you expect and the titles that rest on it; do not go on
+proving an answer that no longer stands. Do not cut the branch or reword the claim to fit what you found: `cut` is for
+what was never tested. The failed claim stays in the tree. It is often what the reader most needs to know.
 
 ## 6. Build the answer from the verdicts
 
@@ -111,15 +119,17 @@ the tree. It is often what the reader most needs to know.
 - The executive summary row of each branch says what its claims add up to, not that they were tested.
 - Rewrite `storyline.answer` from the findings. If the summary still reads as it did at
   checkpoint 2, check that the work changed nothing, rather than assume it.
-- `answer-tree` draws the same tree with `"show": "verdicts"`. `answer-recommendation` says what to do, and carries the
-  strongest objection as `workflow.md` asks.
-- If the answer is a choice, put the options in `registers.options` and compare them; the rules for a choice then apply.
+- `answer-tree` draws the same tree with `"show": "verdicts"`, and U-D2 asks for such a slide. `answer-recommendation`
+  says what to do, and carries the strongest objection as `workflow.md` asks.
+- If the answer is a choice among three or more options, put them in `registers.options` and compare them; the rules for
+  a choice then apply. For a choice of two, such as hold or cut, leave that list empty: the claims compare them.
 
 ## 7. Tell it
 
 Fill the last section with `risk_table` and `plan_grid`, or with what suits the case better, and go on with steps 8 to
 10 of `workflow.md`. At checkpoint 3, say how many claims held, partly held, failed or stayed open, and what the
-failed ones changed. Hold the answer against `frame-problem` once more: does it do what the reader said a good answer does?
+failed ones changed. Hold the answer against `frame-problem` once more: does it do what the reader said a good answer
+does?
 
 A deep deck is long. Work on one section at a time, and build after each.
 

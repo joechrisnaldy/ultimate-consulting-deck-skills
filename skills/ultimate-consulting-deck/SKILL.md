@@ -90,11 +90,13 @@ If you have no web tool, tell the user and carry on with placeholders.
 
 ## Asking the user
 
-If you have a tool for asking the user questions, use it; otherwise ask in plain text and wait for the answer. If you cannot ask the user, apply the defaults in references/defaults.md and list each one you applied in your final message.
+If you have a tool for asking the user questions, use it; otherwise ask in plain text and wait for the answer. If you
+cannot ask the user, apply the defaults in references/defaults.md and list each one you applied in your final message.
 
 Stop for content decisions at the three checkpoints below and nowhere else. Quick mode skips the second; deep mode holds
-it in two rounds, one for the issue tree and one for the storyline. Ask at most 3 questions per round, each with 2 or 3 suggested answers, your recommendation first. Ask the install question of step 0 alone and wait for the
-answer before checkpoint 1; it does not count. Do the work between checkpoints on your own.
+it in two rounds, one for the issue tree and one for the storyline. Ask at most 3 questions per round, each with 2 or 3
+suggested answers, your recommendation first. Ask the install question of step 0 alone and wait for the answer before
+checkpoint 1; it does not count. Do the work between checkpoints on your own.
 
 The user sees the messages you write and the question itself. Command output, files you opened and your own reasoning do
 not count as shown. Before each checkpoint question, write out in a message what you are asking about, in full. Put the
@@ -124,7 +126,8 @@ the slide titles, shown at checkpoint 1.
    ghosts. Build the ghost deck.
 6. **Checkpoint 2 (cp2): storyline.** Write out in a message the answer, the executive summary rows, every slide title
    by section, each source from outside the material, and your one or two weakest points. Then ask, and settle them
-   before you fill any slide.
+   before you fill any slide. In deep mode the two slides that frame the question come first: see
+   `references/modes/deep.md`.
 7. **Fill** each slide with a component from `references/components.md`, following `references/style.md`. Check each
    one as you go. Then argue against your own recommendation, and put the strongest objection and its answer on the
    slide that gives the recommendation, under a label of its own. If it is a cost you cannot size, say so there. Not in
@@ -161,7 +164,8 @@ python -I <skill>/scripts/qa_render.py <deck>.pptx [--out <folder>]
 ```
 
 Without `--slides-per-question`, `new_spec.py` writes 3 slides for each question, however many questions there are; the
-table in `references/defaults.md` gives the number to pass. `references/modes/strategy.md` lists the ten storyline types.
+table in `references/defaults.md` gives the number to pass. `references/modes/strategy.md` lists the ten storyline
+types.
 
 Without `--out`, the deck goes to `$OUTPUT_DIR/<slug>.pptx` when `OUTPUT_DIR` is set, else to `./<slug>.pptx`. A file
 already at one of its names that this spec's builds did not write, or that was edited since, is not overwritten: it is
@@ -181,7 +185,8 @@ once if they are missing; do not insist.
 
 ## Delivery
 
-Give the user the finished file. If your environment can attach or share files with the user, do so; otherwise report its absolute path. In a repository-based cloud run, the file ships with your changes; name its path.
+Give the user the finished file. If your environment can attach or share files with the user, do so; otherwise report
+its absolute path. In a repository-based cloud run, the file ships with your changes; name its path.
 
 Take the facts for the note from the last line `build.py` printed, and the layout warnings from its stderr. Keep it
 short and include:

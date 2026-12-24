@@ -17,7 +17,7 @@ from ucd.draw.measure import paragraph_text, run_text, wrap_lines
 from ucd.spec.formula import ids_in
 from ucd.spec.load import Spec
 from ucd.spec.numbers import TOKEN_RE, format_value
-from ucd.spec.registers import REGISTER_KINDS, REGISTER_LISTS, branch_is_cut, drawn_rows
+from ucd.spec.registers import REGISTER_KINDS, REGISTER_LISTS, branch_is_cut, drawn_rows, verdict_of
 
 ALL_MODES = ("case", "strategy", "deep", "restyle", "quick")
 STORY_MODES = ("case", "strategy", "deep", "restyle")  # the modes whose deck has an executive summary
@@ -171,14 +171,12 @@ def _register_names(spec: Spec) -> dict:
 
 
 def _register_rows(part: Mapping, spec: Spec) -> tuple[str, list] | None:
-    """For a body of a kind that draws a register's rows (REGISTER_KINDS), the register's name and its rows, without the
-    branches of the issue tree that were cut."""
+    """For a body of a kind that draws a register's rows (REGISTER_KINDS), the register's name and its rows."""
     register = REGISTER_KINDS.get(part.get("kind"))
     if register is None:
         return None
     rows = (spec.deck.get("registers") or {}).get(register)
-    return register, [row for row in rows if register != "branches" or not branch_is_cut(row)] \
-        if isinstance(rows, (list, tuple)) else []
+    return register, list(rows) if isinstance(rows, (list, tuple)) else []
 
 
 def _body_shown(body: Any, spec: Spec) -> list[str]:
@@ -257,27 +255,39 @@ def highlight_is_shown(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
 @rule("A-04", "warn", "storyline", ALL_MODES)
 def count_word_matches_body(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
     """count_word equals the length of the body's first list among options, rows, items, risks and levers, or for a
-    body of a kind that draws a register's rows, the number of rows in that register; in a slotted body, the first
-    such list in slot order (check.py 437-442)."""
+    body of a kind that draws a register's rows, the number of rows in that register; for an issue tree, the branches
+    that were kept, the claims, or the claims with one verdict, since a title may count any of them; in a slotted body,
+    the first such list in slot order (check.py 437-442)."""
     for index, slide in enumerate(spec.slides):
         count = slide.get("count_word")
         if count is None:
             continue
         found = next(filter(None, (_counted(part, spec) for part in component_bodies(slide.get("body")))), None)
-        if found is not None and len(found[1]) != count:
-            where, items = found
-            yield _at("A-04", "warn", index, slide, "count_word",
-                      "count_word is %d but %s has %d" % (count, where, len(items)),
+        if found is not None and count not in found[1]:
+            yield _at("A-04", "warn", index, slide, "count_word", "count_word is %d but %s" % (count, found[0]),
                       "Make the count in the title match the body, then set count_word to it.")
 
 
-def _counted(part: Mapping, spec: Spec) -> tuple[str, list] | None:
-    """What A-04 counts in a body, and what to call it: the register a register kind draws, or the first list."""
+def _tree_counts(spec: Spec) -> tuple[str, set[int]]:
+    """The size of the issue tree in words, and what a title can count in it."""
+    branches = (spec.deck.get("registers") or {}).get("branches") or ()
+    kept = [branch for branch in branches if not branch_is_cut(branch)]
+    verdicts = Counter(verdict_of(leaf) for branch in kept for leaf in branch.get("leaves") or ())
+    claims = sum(verdicts.values())
+    return ("the issue tree has %d branches and %d claims" % (len(kept), claims),
+            {len(kept), claims, *verdicts.values()})
+
+
+def _counted(part: Mapping, spec: Spec) -> tuple[str, set[int]] | None:
+    """What A-04 counts in a body, in words, and the numbers a title may give: the size of the register a register kind
+    draws, those of an issue tree, or the length of the first list."""
+    if part.get("kind") == "issue_tree":
+        return _tree_counts(spec)
     register = _register_rows(part, spec)
     if register is not None:
-        return "the %s register the body draws" % register[0], register[1]
+        return "the %s register the body draws has %d" % (register[0], len(register[1])), {len(register[1])}
     key = next((key for key in COUNTED_LISTS if isinstance(part.get(key), (list, tuple))), None)
-    return None if key is None else ("the body's %s list" % key, list(part[key]))
+    return None if key is None else ("the body's %s list has %d" % (key, len(part[key])), {len(part[key])})
 
 
 @rule("A-05", "warn", "storyline", ALL_MODES)

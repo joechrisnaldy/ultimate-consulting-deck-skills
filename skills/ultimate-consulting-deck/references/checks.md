@@ -22,7 +22,7 @@ modes it runs in; "not quick" is every mode but quick.
 |---|---|---|
 | A-01 | fail | Every `{token}` in a title names a data point |
 | A-02 | fail | A filled slide has a `highlight` that its title or body shows; capitals do not matter |
-| A-04 | warn | `count_word` equals the number of items in the body |
+| A-04 | warn | `count_word` equals the number of items in the body; for an issue tree, the number of branches kept, of claims, or of claims with one verdict |
 | A-05 | warn | A title with two clauses sits on a layout with two parts |
 | A-07 | fail | Every other reference resolves: data points, sources, inputs, tokens in the text and in a data point's `label`, `basis` and `assumptions`; a derived number lists its inputs in `derived_from`, unless it is an estimate resting on assumptions alone |
 | A-09 | warn | With 8 or more titles, their sentence shapes vary |
@@ -53,8 +53,8 @@ modes it runs in; "not quick" is every mode but quick.
 | U-S2 | fail | quick: the deck has 1 to 5 content slides, and no sections and no executive summary rows, which it would not draw |
 | U-S3 | fail | restyle: `restyle` maps each slide of the old deck once, to slides of this deck or to none with a reason, and names the old deck's extracted text, which must hold its slides. A number in `dropped` is one the old slide shows, with a reason |
 | U-S4 | fail | restyle: each number an old slide shows is on a slide it maps to, on the executive summary, or in `dropped`. An old slide is compared once all its new slides are filled. The number must be the one the slide prints, or within 1% of it; a chart's value may be rounded to the last place shown, by up to 10%. Scale, currency and percent must agree. A number shown with the other sign, and no word that says so, is a warning. `restyle.md` lists what the rule cannot see |
-| U-D1 | fail | deep: the issue tree in `registers.branches` keeps 3 to 5 branches, each with 2 to 4 claims and a section of its own id. A cut branch has its reason, no claims and no section. No two branches or claims share an id |
-| U-D2 | fail | Each id in a slide's `tests` is a claim of the branch whose section the slide is in; a backup slide may test any claim. Every claim is tested by a slide. Once all the slides that test it are filled, a claim has a verdict and a finding; before that, no verdict but `open`. No slide of another mode has `tests` |
+| U-D1 | fail | deep: the issue tree in `registers.branches` keeps 3 to 5 branches, each with 2 to 4 claims and a section of its own id that holds a content slide. A cut branch has its reason, no claims and no section. The tree has at most 13 rows, one for each claim and each cut branch. No claim or test is blank, and no two branches or claims share an id. Every content slide names a section of the deck |
+| U-D2 | fail | Each id in a slide's `tests` is a claim of the branch whose section the slide is in; a backup slide may test any claim. Every claim is tested by a slide. Once all the slides that test it are filled, a claim has a verdict and a finding; before that, no verdict but `open`. A content slide shows the tree with its verdicts. No slide of another mode has `tests` or draws an `issue_tree` |
 | U-I1 | fail | Each picture a slide shows is a PNG or JPEG file inside the spec folder |
 | U-W1 | fail | Every web source has the user's recorded yes, in `meta.outside_case_approvals` in case mode and in `meta.research_approvals` in any other |
 | U-L1 | fail | Source links are plain http or https addresses |

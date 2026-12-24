@@ -34,15 +34,15 @@ def _type_findings(spec: Spec) -> Iterator[Finding]:
                     "List the options in registers.options and mark one as the winner, or choose another storyline.")
 
 
-def _homeless_slides(spec: Spec, known: set) -> Iterator[Finding]:
+def homeless_slides(rule_id: str, spec: Spec, known: set) -> Iterator[Finding]:
     """A content slide that names no section, or one that does not exist: it would be drawn after the last section."""
     for k, slide in _content(spec):
         section = slide.get("section")
         if not section:
-            yield _fail("U-S1", "/slides/%d" % k, "slide %s names no section" % slide["id"],
+            yield _fail(rule_id, "/slides/%d" % k, "slide %s names no section" % slide["id"],
                         "Set the slide's section to the one whose message it proves.", slide["id"])
         elif section not in known:
-            yield _fail("U-S1", "/slides/%d/section" % k, "slide %s names section %r, which does not exist"
+            yield _fail(rule_id, "/slides/%d/section" % k, "slide %s names section %r, which does not exist"
                         % (slide["id"], section),
                         "Use the id of the section whose message the slide proves, or add the section.", slide["id"])
 
@@ -65,7 +65,7 @@ def strategy_deck_follows_a_storyline(spec: Spec, ctx: CheckContext) -> Iterator
                         % (section["id"], counts[section["id"]], fewest, most),
                         "Add a slide that proves the section's message, merge the section into another, or move slides "
                         "to the backup.")
-    yield from _homeless_slides(spec, {section["id"] for section in sections})
+    yield from homeless_slides("U-S1", spec, {section["id"] for section in sections})
 
 
 @rule("U-S2", "fail", "mode", ("quick",))

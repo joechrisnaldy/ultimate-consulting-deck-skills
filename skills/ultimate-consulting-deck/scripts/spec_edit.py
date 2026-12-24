@@ -41,7 +41,7 @@ from ucd.places import in_skill_folder, is_file  # noqa: E402
 _PLAIN_DASHES = {0x2013: "-", 0x2014: "-"}  # stderr echoes the arguments, and the skill never writes a dash
 LIST_INDEX = re.compile(r"0|[1-9][0-9]{0,8}")
 LIST_END = "-"
-DECK_FIELDS = ("role", "section", "status")  # fields of a slide that rules on the whole deck read, such as U-C1
+DECK_FIELDS = ("role", "section", "status", "tests")  # fields of a slide that rules on the whole deck read: U-C1, U-D2
 VALUE_ADVICE = "a string needs its double quotes, inside single quotes in the shell, as in '\"New title\"'"
 
 

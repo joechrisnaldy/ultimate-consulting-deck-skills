@@ -64,8 +64,8 @@ python -I <skill>/scripts/extract.py case.pdf --work <slug>
 ```
 
 In strategy mode the first command is `new_spec.py --mode strategy --slug <slug> --storyline <type>`, in deep mode
-`new_spec.py --mode deep --slug <slug>`, and in quick mode `new_spec.py --mode quick --slug <slug> --slides <N>`. In restyle mode it is
-`new_spec.py --mode restyle --slug <slug> --from <old>.pptx`, and there is no second one.
+`new_spec.py --mode deep --slug <slug>`, and in quick mode `new_spec.py --mode quick --slug <slug> --slides <N>`. In
+restyle mode it is `new_spec.py --mode restyle --slug <slug> --from <old>.pptx`, and there is no second one.
 
 The first command writes `<slug>/deck.json`, `<slug>/data.json` and one file per slide in `<slug>/slides/`. The second
 puts the extracted text inside the spec folder, because a path in the spec is read from there. Then list each file
@@ -96,7 +96,8 @@ A quick deck has none: write its titles, then go to step 7.
 
 In `deck.json`, write in this order: `storyline.answer`, one executive summary row per section, the Bottom line row,
 the section titles, then the registers a decision or risk question needs. After that, write the title of every slide
-in `slides/`, leaving `status` at `ghost`.
+in `slides/`, leaving `status` at `ghost`. In deep mode the two slides that frame the question are filled first, as
+the guide of that mode says.
 
 A title states the finding, so all the titles read in a row must tell the whole story. Read them aloud in order. If a
 listener would ask "so what?" or "says who?", fix the title or move the slide.
@@ -172,7 +173,8 @@ python -I <skill>/scripts/qa_render.py <slug>.DRAFT.pptx --out qa-pass
   last line then has `audit_fails` and `audits`, which hold the failures only; warnings such as `WARN L-HALF` are on
   stderr. Step 10 says how to read them. Fix both kinds, or note the layout warnings you keep, before checkpoint 3. The
   same line has `placeholders`, `allowed_fits`, `image_numbers`, `pictures`, `dropped`, `estimates`, `literals` and
-  `judged_fails` for checkpoint 3, `ghosts` with the slides still to fill, and `kept` with the files the build moved aside.
+  `judged_fails` for checkpoint 3, `ghosts` with the slides still to fill, and `kept` with the files the build moved
+  aside.
 - `FAIL BODY` names a slide whose body cannot be drawn, one slide at a time, once no rule fails but U-Q1 and U-Q2.
   Before that, the slide alone shows it: it reads "This slide could not be drawn", with the reason. Look for those words
   on every page. If you cannot view images, run

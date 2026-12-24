@@ -1,19 +1,22 @@
 """The rules of deep mode: the issue tree and the slides that test it. Stdlib only.
 
 registers.branches is the issue tree: what must be true, each branch taken apart into claims, its leaves, that a slide
-can test, or cut with a reason. U-D1 checks the shape of the tree, and U-D2 that slides test its claims and that a
-tested claim has a verdict. No script can tell whether a verdict is right.
+can test, or cut with a reason. U-D1 checks the shape of the tree and that each branch has its slides, and U-D2 that
+slides test its claims, that a tested claim has a verdict and that the deck shows it. No script can tell whether a
+verdict is right.
 """
 from collections import Counter
 from collections.abc import Iterator, Mapping
 
 from ucd.checks.core import CheckContext, Finding, rule
-from ucd.checks.rules_storyline import ALL_MODES
+from ucd.checks.rules_modes import homeless_slides
+from ucd.checks.rules_storyline import ALL_MODES, component_bodies
 from ucd.spec.load import Spec
 from ucd.spec.registers import VERDICTS, branch_is_cut, verdict_of
 
 KEPT_BRANCHES = (3, 5)
 LEAVES = (2, 4)  # the claims of one branch
+TREE_ROWS = 13  # one line each, the most a slide holds; components/issue_tree.py draws a claim or a cut branch in a row
 BRANCHES = "/registers/branches"
 
 
@@ -36,8 +39,27 @@ def _kept_leaves(spec: Spec) -> Iterator[tuple[str, str, Mapping]]:
             yield "%s/%d/leaves/%d" % (BRANCHES, k, n), branch["id"], leaf
 
 
-def _branch_findings(pointer: str, branch: Mapping, sections: set) -> Iterator[Finding]:
+def _trees(slide: Mapping) -> list[Mapping]:
+    """The issue trees among the bodies of a slide."""
+    return [body for body in component_bodies(slide.get("body")) if body.get("kind") == "issue_tree"]
+
+
+def _blank_findings(pointer: str, branch: Mapping) -> Iterator[Finding]:
+    """A branch or claim whose words are blank: the tree would draw an empty box, or a verdict beside nothing."""
+    entries = [(pointer, "branch", branch, ("claim",))]
+    entries += [("%s/leaves/%d" % (pointer, n), "claim", leaf, ("claim", "test"))
+                for n, leaf in enumerate(_leaves(branch))]
+    for where, what, entry, fields in entries:
+        for field in fields:
+            if not entry[field].strip():
+                yield _fail("U-D1", "%s/%s" % (where, field), "%s %s has no %s" % (what, entry["id"], field),
+                            "Say what must be true." if field == "claim" else "Say how the claim will be tested.")
+
+
+def _branch_findings(pointer: str, branch: Mapping, sections: Mapping[str, int]) -> Iterator[Finding]:
+    """What is wrong with one branch, given the count of content slides in each section."""
     name, count, (fewest, most) = branch["id"], len(_leaves(branch)), LEAVES
+    yield from _blank_findings(pointer, branch)
     if branch_is_cut(branch):
         if not branch["cut"].strip():
             yield _fail("U-D1", pointer + "/cut", "branch %s is cut with no reason" % name,
@@ -52,19 +74,37 @@ def _branch_findings(pointer: str, branch: Mapping, sections: set) -> Iterator[F
     if name not in sections:
         yield _fail("U-D1", pointer, "branch %s has no section" % name,
                     "Add a section with the id %s, or cut the branch and say why." % name)
+    elif not sections[name]:
+        yield _fail("U-D1", pointer, "section %s has no content slide" % name,
+                    "Move a slide that tests a claim of the branch out of the backup, or cut the branch and say why.")
+
+
+def _size_findings(branches: tuple[Mapping, ...]) -> Iterator[Finding]:
+    """A tree of too few or too many branches, or of more rows than its slide holds."""
+    kept, (fewest, most) = sum(not branch_is_cut(branch) for branch in branches), KEPT_BRANCHES
+    if not fewest <= kept <= most:
+        yield _fail("U-D1", BRANCHES, "the issue tree keeps %d branches; a deep deck has %d to %d"
+                    % (kept, fewest, most),
+                    "Add the branch that is missing, or split one that asks two things." if kept < fewest else
+                    "Merge branches that ask the same thing, or cut the ones that would not change the answer and say "
+                    "why.")
+    rows = sum(1 if branch_is_cut(branch) else len(_leaves(branch)) for branch in branches)
+    if rows > TREE_ROWS:
+        yield _fail("U-D1", BRANCHES, "the issue tree has %d rows; its slide holds %d" % (rows, TREE_ROWS),
+                    "Each claim takes a row, and so does a branch that was cut. Merge claims, or drop those that would "
+                    "not change the answer.")
 
 
 @rule("U-D1", "fail", "mode", ("deep",))
 def issue_tree_is_whole(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
-    """The issue tree keeps 3 to 5 branches, each with 2 to 4 claims and a section of its own id; a cut branch has a
-    reason, no claims and no section; and no two branches or claims share an id."""
+    """The issue tree keeps 3 to 5 branches, each with 2 to 4 claims and a section of its own id that holds a content
+    slide; a cut branch has a reason, no claims and no section; the tree has at most 13 rows; no claim or test is blank;
+    no two branches or claims share an id; and every content slide names a section of the deck."""
     branches = _branches(spec)
-    kept, (fewest, most) = sum(not branch_is_cut(branch) for branch in branches), KEPT_BRANCHES
-    if not fewest <= kept <= most:
-        yield _fail("U-D1", BRANCHES, "the issue tree keeps %d branches; a deep deck has %d to %d"
-                    % (kept, fewest, most), "Merge branches that ask the same thing, or cut the ones that would not "
-                    "change the answer and say why.")
-    sections = {section["id"] for section in spec.deck.get("sections") or ()}
+    yield from _size_findings(branches)
+    used = Counter(slide.get("section") for slide in spec.slides if slide.get("role") != "backup")
+    sections = {section["id"]: used[section["id"]] for section in spec.deck.get("sections") or ()}
+    yield from homeless_slides("U-D1", spec, set(sections))
     for k, branch in enumerate(branches):
         yield from _branch_findings("%s/%d" % (BRANCHES, k), branch, sections)
     ids = Counter(entry["id"] for branch in branches for entry in (branch, *_leaves(branch)))
@@ -101,24 +141,39 @@ def _verdict_finding(pointer: str, leaf: Mapping, slides: list) -> Finding | Non
         return None
     if "verdict" not in leaf:
         return _fail("U-D2", pointer, "every slide that tests claim %s is filled, but it has no verdict" % name,
-                     "Set its verdict to %s; open is for a claim whose evidence could not be had." % ", ".join(VERDICTS))
+                     "Set its verdict to %s; open is for a claim whose evidence could not be had."
+                     % ", ".join(VERDICTS))
     if not leaf.get("finding", "").strip():
         return _fail("U-D2", pointer, "claim %s has a verdict and no finding" % name,
                      "Write in finding what the test showed, or what evidence is missing, in a few words.")
     return None
 
 
+def _deep_only(spec: Spec) -> Iterator[Finding]:
+    """What a slide of another mode takes from deep mode, where no rule would check it."""
+    for k, slide in enumerate(spec.slides):
+        if "tests" in slide:
+            yield _fail("U-D2", "/slides/%d/tests" % k, "slide %s has tests, which only a deep deck uses" % slide["id"],
+                        "Remove tests, or set meta.mode to deep.", slide["id"])
+        if _trees(slide):
+            yield _fail("U-D2", "/slides/%d/body" % k, "slide %s draws an issue tree, which only a deep deck uses"
+                        % slide["id"], "Use another component, or set meta.mode to deep.", slide["id"])
+
+
 @rule("U-D2", "fail", "mode", ALL_MODES)
 def each_claim_is_tested(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
     """In a deep deck, each id in a slide's tests is a claim of the branch whose section the slide is in, a backup slide
-    aside; at least one slide tests each claim; and once all its slides are filled a claim has a verdict and a finding,
-    and before that no verdict but open. No slide of another mode has tests."""
+    aside; at least one slide tests each claim; once all its slides are filled a claim has a verdict and a finding, and
+    before that no verdict but open; and a content slide shows the tree with its verdicts. No slide of another mode has
+    tests or draws an issue tree."""
     if spec.deck["meta"]["mode"] != "deep":
-        for k, slide in enumerate(spec.slides):
-            if "tests" in slide:
-                yield _fail("U-D2", "/slides/%d/tests" % k, "slide %s has tests, which only a deep deck uses"
-                            % slide["id"], "Remove tests, or set meta.mode to deep.", slide["id"])
+        yield from _deep_only(spec)
         return
+    if not any(tree.get("show") == "verdicts" for slide in spec.slides if slide.get("role") != "backup"
+               for tree in _trees(slide)):
+        yield _fail("U-D2", "/slides", "no content slide shows the verdicts",
+                    "Give the section of the answer a slide whose body is an issue_tree with show set to verdicts, so "
+                    "that the reader sees which claims failed.")
     leaves = list(_kept_leaves(spec))
     yield from _test_findings(spec, {leaf["id"]: branch for _, branch, leaf in leaves})
     for pointer, _, leaf in leaves:

@@ -22,7 +22,7 @@ own, and a quick deck has none of them. A field that is not listed here is refus
 
 | Field | Use |
 |---|---|
-| `mode` | `case`, `strategy`, `quick` or `restyle` |
+| `mode` | `case`, `strategy`, `deep`, `quick` or `restyle` |
 | `title` | The cover title. The end slide does not repeat it: its title is always "Thank you" |
 | `kicker` | The short line above the title on both the cover and the end slide, such as the kind of discussion |
 | `footer` | Small text at the bottom of each slide |

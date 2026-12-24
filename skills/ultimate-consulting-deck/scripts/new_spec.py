@@ -143,8 +143,9 @@ def _strategy_problem(args: argparse.Namespace) -> str | None:
 def _deep_problem(args: argparse.Namespace) -> str | None:
     if args.branches is None or BRANCHES[0] <= args.branches <= BRANCHES[1]:
         return None
-    return ("--branches must be %d to %d, not %d; merge branches that ask the same thing, or cut one and say why"
-            % (*BRANCHES, args.branches))
+    fix = ("add the branch that is missing, or split one that asks two things" if args.branches < BRANCHES[0] else
+           "merge branches that ask the same thing, or cut one and say why")
+    return "--branches must be %d to %d, not %d; %s" % (*BRANCHES, args.branches, fix)
 
 
 def _quick_problem(args: argparse.Namespace) -> str | None:

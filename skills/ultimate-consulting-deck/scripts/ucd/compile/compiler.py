@@ -80,8 +80,8 @@ def fit_fix(spec: Spec, warning: BuildWarning) -> str:
     """What to do about a blocking fit warning. A footnote line overruns only once its calculations and the estimates
     behind them have given way as far as they can, so what is left to cut is the slide's own footnotes and what its
     notes still name. A value on a benchmark line, or a rate over too short a CAGR arrow, has no text to cut: its chart
-    is too small. A placeholder's name, in brackets, can be cut. A generated slide can be neither split nor given
-    allow_fit, and has no footnotes of its own."""
+    is too small. An issue tree is drawn whole, so its slide cannot be split. A placeholder's name, in brackets, can be
+    cut. A generated slide can be neither split nor given allow_fit, and has no footnotes of its own."""
     planned = plan(spec)
     footnote = warning.label == chrome.FOOTNOTE_LABEL
     if not 0 < warning.slide_no <= len(planned) or planned[warning.slide_no - 1].slide is not None:
@@ -89,6 +89,9 @@ def fit_fix(spec: Spec, warning: BuildWarning) -> str:
             return ("shorten the slide's own footnotes, or the label and basis of the data points that its Team "
                     "calculation, Estimate and Lower confidence notes name; never drop a caveat, but move it to the "
                     "body or another slide; or give the slide allow_fit with a reason")
+        if warning.label == "issue_tree:":
+            return ("shorten the claims and the texts beside them in registers.branches, or merge claims; the slide "
+                    "draws the whole tree, so it cannot be split; or give the slide allow_fit with a reason")
         rate = " CAGR from " in warning.text and not warning.text.startswith("[")
         if warning.label == "column_bar:" and (rate or "on the benchmark line" in warning.text):
             return ("give the chart a larger slot or show fewer columns; if the warning stays, leave benchmark or cagr "

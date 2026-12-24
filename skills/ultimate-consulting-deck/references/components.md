@@ -149,7 +149,7 @@ Icon rows: one row per item, a round icon at the left with a bold label and a li
 
 ## `issue_tree`
 
-Issue tree: the question, the branches it was taken apart into, and the claims of each branch, from registers.branches.
+Issue tree of a deep deck: the question, the branches it was taken apart into, and the claims of each branch, all but the question from registers.branches.
 
 - `kind` (required): `"issue_tree"`
 - `question` (required): text, not empty

@@ -16,6 +16,7 @@ import dataclasses
 import importlib
 import json
 import re
+import shutil
 from collections.abc import Callable, Mapping
 from pathlib import Path
 
@@ -378,8 +379,18 @@ def _highlight_texts(deck, slide) -> list:
     return texts + [label for fill, label in _chart_points(slide) if fill == str(colour) and label.strip()]
 
 
+def _deep_copy(folder: Path) -> Path:
+    """base-case as a deep deck, in a folder of its own."""
+    from test_rule_fixtures import as_mode
+    from ucd.spec.load import read_document
+    folder.mkdir()
+    (folder / "deck.json").write_text(json.dumps(as_mode(read_document(BASE), "deep")), encoding="utf-8")
+    shutil.copytree(BASE / "inputs", folder / "inputs")
+    return folder
+
+
 @pytest.mark.parametrize("kind", KINDS)
-def test_component_meets_contract(kind):
+def test_component_meets_contract(tmp_path, kind):
     from ucd.components import REGISTRY, by_kind
     from ucd.draw.theme import ROLES, contrast, load_theme
     from ucd.spec.validate import assemble_schema, load_fragments, validate
@@ -410,12 +421,12 @@ def test_component_meets_contract(kind):
         bare = {key: value for key, value in example.items() if key != "highlight"}
         assert validate(bare, body_schema) != []
     # the shipped example passes the deck's own checks: set as the body of base-case's second slide, it leaves no
-    # fail-level finding, so an agent that copies it gets a final deck and not a draft
+    # fail-level finding, so an agent that copies it gets a final deck and not a draft. Only a deep deck draws a tree
     from ucd.checks import core
     from ucd.extract.text import ExtractIndex
     from ucd.spec.freeze import freeze
     from ucd.spec.load import load_spec
-    spec = load_spec(BASE)
+    spec = load_spec(_deep_copy(tmp_path / "deep") if kind == "issue_tree" else BASE)
     slides = list(spec.slides)
     slides[1] = freeze(dict(slides[1], body=example))
     probe = dataclasses.replace(spec, slides=tuple(slides))

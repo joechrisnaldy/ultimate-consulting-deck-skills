@@ -1,4 +1,5 @@
-"""Issue tree: the question, the branches it was taken apart into, and the claims of each branch, from registers.branches.
+"""Issue tree of a deep deck: the question, the branches it was taken apart into, and the claims of each branch, all
+but the question from registers.branches.
 
 show picks what stands beside each claim: how it is tested, before the work, or its verdict and what was found, after
 it. A branch that was cut stands in grey with its reason. The body holds the question alone; the claims come from the
@@ -7,7 +8,7 @@ register through registers.drawn_rows, so every tree of a deck draws the same on
 A branch's box is as tall as its rows, and lines join the question to each box and each box to its rows. Rows take the
 height their text needs and grow evenly while the box has room. A tree that needs more height than the box gives closes
 up to fit it, never past its bottom edge, and reports one fit warning: the counts when there are more rows than the box
-holds however short their text, else the longest claim.
+holds however short their text, else the longest text in it.
 """
 import math
 from collections.abc import Mapping
@@ -103,9 +104,9 @@ def _fitted(ctx: RenderCtx, groups: list[_Group], box: Box) -> list[_Group]:
     total = math.fsum(h for group in groups for h in group.heights)
     if total > room + SLACK:
         holds = int((room + SLACK) // MIN_ROW_H)
-        claims = [text for group in groups for text in (group.claim, *(row[0] or row[2] for row in group.rows))]
+        texts = [text for group in groups for text in (group.claim, *(text for row in group.rows for text in row))]
         ctx.warn_fit("issue_tree:", "%d rows; the box holds %d" % (count, holds) if count > holds
-                     else max(claims, key=len), total + box.h - room, box.h)
+                     else max(texts, key=len), total + box.h - room, box.h)
         return [group._replace(heights=tuple(h * max(room, 0.1) / total for h in group.heights), fits=False)
                 for group in groups]
     extra = min(GROWTH, (room - total) / count)
