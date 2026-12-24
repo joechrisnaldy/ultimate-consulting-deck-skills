@@ -3,8 +3,9 @@
 The skill is one folder, `ultimate-consulting-deck`. You put it where your agent looks for skills. The agent then guides
 you through the rest.
 
-The versions just before 0.1.0 were tried in Claude Code on a Mac, in case mode only. Every other agent below is
-untested, and its folder comes from its maker's documentation, read on 22 December 2026.
+The skill was tried in fresh sessions of Claude Code on a Mac, in case mode only, with the versions just before 0.1.0.
+Every other agent below is untested, and its folder comes from its maker's documentation, read on 22 December 2026. The
+scripts themselves are tested on macOS and Linux, not on Windows.
 
 ## What you need
 
@@ -23,6 +24,12 @@ untested, and its folder comes from its maker's documentation, read on 22 Decemb
 
   ```bash
   brew install poppler
+  ```
+
+  On Ubuntu:
+
+  ```bash
+  sudo apt-get install libreoffice-impress libreoffice-calc poppler-utils fonts-liberation
   ```
 
 ## Claude Code
@@ -48,7 +55,7 @@ The steps are the same; only the folder differs.
 
 | Agent | For all your projects | For one project | Status | Source |
 |---|---|---|---|---|
-| Claude Code | `~/.claude/skills/` | `.claude/skills/` | Tried just before v0.1 | Anthropic, n.d.-b |
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` | Case mode tried, just before 0.1.0 | Anthropic, n.d.-b |
 | Codex | `~/.agents/skills/` | `.agents/skills/` | Untested; reports welcome | OpenAI, n.d.-b |
 | GitHub Copilot CLI | `~/.agents/skills/` | `.agents/skills/` | Untested; reports welcome | GitHub, n.d.-b |
 | GitHub Copilot in VS Code | `~/.copilot/skills/` | `.github/skills/` | Untested; reports welcome | Microsoft, 2026 |

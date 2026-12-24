@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.0.0
+
+All five modes are there, and every change to the skill is now tested in the open. A deck comes out the same as with
+0.4.0.
+
+New:
+
+- **Tests on GitHub:** every pull request, and every change to the main version, runs all the tests on Linux with Python
+  3.10, 3.13 and 3.14.
+- **Steps for adding a component or a theme** in `CONTRIBUTING.md`, and forms for bugs, ideas and pull requests.
+- **A check for a new theme's colours** that you can run by itself, `tools/theme_check.py`.
+
+Not tested yet:
+
+- strategy, quick, restyle and deep modes in a fresh session: their examples were made in the session that built the
+  modes;
+- agents other than Claude Code, which was tried in case mode only, with the versions just before 0.1.0;
+- an agent on Linux, and Windows altogether;
+- Python versions other than 3.10, 3.13 and 3.14;
+- Keynote, and the source workbook in Excel;
+- Chinese, Japanese or Korean text in PowerPoint.
+
 ## 0.4.0
 
 New:

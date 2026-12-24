@@ -115,8 +115,8 @@ one, and shows which held. It has no maps, organization charts or tornado charts
 
 ## The look
 
-This version has one theme, `jc`: Arial, mostly dark blue and grey, with one bright blue for highlights. Red and green
-only mean bad and good. More themes come in a later version.
+There is one theme, `jc`: Arial, mostly dark blue and grey, with one bright blue for highlights. Red and green only mean
+bad and good. [CONTRIBUTING.md](CONTRIBUTING.md) has the steps for adding another.
 
 ## How numbers are traced
 
@@ -173,10 +173,12 @@ The scripts themselves do not use the network.
 
 ## Not tested yet
 
-Version 0.4.0 was built on a Mac with Claude Code. Case mode was also tried there in fresh sessions, just before the
-first release; strategy, quick, restyle and deep modes were not. The skill has not been checked in any other agent, on
-any computer other than a Mac, in Keynote, with the workbook in Excel, or with Chinese, Japanese or Korean text in
-PowerPoint. If you try one of these, please
+Version 1.0.0 was built on a Mac with Claude Code. Its scripts are tested on Linux too: every change runs all the tests
+there. Case mode was also tried in fresh Claude Code sessions on the Mac, just before the first release. Strategy,
+quick, restyle and deep modes were not.
+
+Nobody has checked the skill in any other agent, with an agent on Linux, on Windows at all, in Keynote, with the
+workbook in Excel, or with Chinese, Japanese or Korean text in PowerPoint. If you try one of these, please
 [open an issue](https://github.com/joechrisnaldy/ultimate-consulting-deck-skills/issues) and say how it went.
 
 ## Credits
