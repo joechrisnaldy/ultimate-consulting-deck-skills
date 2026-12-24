@@ -1,0 +1,62 @@
+[
+  [
+    {
+      "op": "remove",
+      "path": "/registers/branches/0/leaves/1"
+    },
+    {
+      "op": "replace",
+      "path": "/slides/1/tests",
+      "value": [
+        "cheaper"
+      ]
+    },
+    {
+      "op": "replace",
+      "path": "/slides/2/highlight",
+      "value": "Holds"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/registers/branches/3/cut",
+      "value": " "
+    }
+  ],
+  [
+    {
+      "op": "add",
+      "path": "/registers/branches/3/leaves",
+      "value": [
+        {
+          "id": "fare-a",
+          "claim": "Buyers will wait",
+          "test": "Ask five buyers",
+          "verdict": "holds",
+          "finding": "Four of them will"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/registers/branches/3/id",
+      "value": "insured"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/registers/branches/3/id",
+      "value": "s3"
+    }
+  ],
+  [
+    {
+      "op": "remove",
+      "path": "/registers/branches/3/cut"
+    }
+  ]
+]

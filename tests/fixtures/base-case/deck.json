@@ -206,6 +206,73 @@
           }
         ]
       }
+    ],
+    "branches": [
+      {
+        "id": "s1",
+        "claim": "A lease beats a refit and a purchase",
+        "leaves": [
+          {
+            "id": "cheaper",
+            "claim": "A lease costs less than a refit",
+            "test": "Compare one year of lease with the refit cost",
+            "verdict": "holds",
+            "finding": "{lease_cost} a year against {refit_cost} at once"
+          },
+          {
+            "id": "leave-early",
+            "claim": "The lease can end before the limits tighten",
+            "test": "Read the terms lessors offer",
+            "verdict": "partly",
+            "finding": "Lessors agree only when asked at the start"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "claim": "Harbour Line can handle the risks",
+        "leaves": [
+          {
+            "id": "insured",
+            "claim": "Insurers will cover older ferries",
+            "test": "Ask three insurers for terms",
+            "verdict": "fails",
+            "finding": "Cover for the oldest ferries is running out"
+          },
+          {
+            "id": "standby",
+            "claim": "A standby vessel is within reach",
+            "test": "Look for a vessel to hire near Pier Nine",
+            "verdict": "holds",
+            "finding": "The harbour authority hires one out"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "claim": "Earnings can pay for the choice",
+        "leaves": [
+          {
+            "id": "earnings",
+            "claim": "Earnings cover a yearly lease",
+            "test": "Compare earnings with the lease",
+            "verdict": "holds",
+            "finding": "Revenue is {rev_25} against a cost of {cost_25}"
+          },
+          {
+            "id": "borrow",
+            "claim": "A purchase would need a loan",
+            "test": "Compare earnings with the purchase price",
+            "verdict": "holds",
+            "finding": "Electric ferries cost {elec_cost}"
+          }
+        ]
+      },
+      {
+        "id": "fares",
+        "claim": "Higher fares could pay for new ferries",
+        "cut": "The city sets the fares"
+      }
     ]
   },
   "qa": {

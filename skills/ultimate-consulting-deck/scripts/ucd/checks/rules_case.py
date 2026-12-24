@@ -19,7 +19,7 @@ from ucd.spec.load import Spec
 from ucd.spec.urls import MAX_URL_LENGTH, PORTS, safe_url
 
 CASE = ("case",)
-CHOICE_MODES = ("case", "strategy")  # the modes whose deck may turn on a choice between options
+CHOICE_MODES = ("case", "strategy", "deep")  # the modes whose deck may turn on a choice between options
 
 # U-C1 to U-C4
 SECTION_SLIDES = (2, 4)

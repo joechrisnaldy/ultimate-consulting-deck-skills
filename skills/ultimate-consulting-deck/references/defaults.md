@@ -24,12 +24,13 @@ Never write `answer` for something the user did not say.
 
 | Id | Question | Default |
 |---|---|---|
-| `cp1-mode` | Which mode? | `case` when the material is a case with questions, `restyle` when the user wants an old deck rebuilt, `quick` when they ask for one to five slides, else `strategy`. If the user wants an open problem solved, stop and say which later mode it fits. |
+| `cp1-mode` | Which mode? | `case` when the material is a case with questions, `restyle` when the user wants an old deck rebuilt, `quick` when they ask for one to five slides, `deep` when the question is open and claims must be tested to answer it, else `strategy`. |
 | `cp1-storyline` | Strategy: which storyline? | The type whose reader must do what this reader must do, from the table in `strategy.md`. If nothing says what they must do, `decision` when the material names options, else `strategy`. |
+| `cp1-question` | Deep: what exactly is the question, and what is left out? | The wording the material supports best, at the level its reader can decide on. |
 | `cp1-message` | Quick: what must each slide say? | The strongest message the material proves. |
 | `cp1-old-deck` | Restyle: hidden slides, the order, pictures of charts? | Leave hidden slides out, with the reason in the map. Keep the old order. Keep a picture as a picture. |
 | `cp1-audience` | Who reads it, and what do they decide? | The person or board the material names, deciding its main question. If it names nobody, the company's leadership. |
-| `cp1-length` | How long? | Case: the table below. Strategy: 8 to 13 content slides, starting from those of the storyline. Quick: one slide. Restyle: as many content slides as the old deck, plus one for each slide too full to read. |
+| `cp1-length` | How long? | Case: the table below. Strategy: 8 to 13 content slides, starting from those of the storyline. Deep: the 15 to 21 content slides of the scaffold. Quick: one slide. Restyle: as many content slides as the old deck, plus one for each slide too full to read. |
 | `cp1-outside-data` | May outside facts be used? | No. The user's material only, with a placeholder where a needed figure is missing. |
 | `cp1-theme` | Which theme? | `jc`, the only one in this version. |
 
@@ -60,6 +61,7 @@ A quick deck has no checkpoint 2, so leave `cp2` out.
 
 | Id | Question | Default |
 |---|---|---|
+| `cp2-tree` | Deep: are these the right branches and claims? | Go ahead with the tree you recommend, cut branches included. |
 | `cp2-storyline` | Is the story right? | Go ahead with the storyline as drafted, after your own titles-only read finds no gap. |
 
 ## Checkpoint 3: delivery

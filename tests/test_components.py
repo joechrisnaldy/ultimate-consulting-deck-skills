@@ -36,14 +36,15 @@ CONTRAST_FLOOR = 4.5  # the floor C-02 applies to text on a fill
 EDGE = 0.1  # inches a component may draw past its box, as the frame around an options matrix's winner does
 LOWEST_Y = 6.8  # content below this fails
 NEAR = 0.01
-BUDGETS = {"band": 1, "chevrons": 1, "column_bar": 1, "four_columns": 2, "icon_rows": 0, "mitigation_levers": 0,
-           "options_matrix": 2, "picture": 0, "plan_grid": 2, "residual_table": 0, "risk_shift": 1, "risk_table": 0, "slope": 2,
-           "stack_items": 0, "stat_rows": 0, "table": 0, "venn": 1, "waterfall": 1, "what_changed": 0}
+BUDGETS = {"band": 1, "chevrons": 1, "column_bar": 1, "four_columns": 2, "icon_rows": 0, "issue_tree": 0,
+           "mitigation_levers": 0, "options_matrix": 2, "picture": 0, "plan_grid": 2, "residual_table": 0,
+           "risk_shift": 1, "risk_table": 0, "slope": 2, "stack_items": 0, "stat_rows": 0, "table": 0, "venn": 1,
+           "waterfall": 1, "what_changed": 0}
 COUNTS = {"plan_grid": ("phases", 2, 5), "four_columns": ("columns", 3, 4), "chevrons": ("items", 2, 6),
           "slope": ("periods", 2, 2)}  # a list of the kind's body, and the fewest and most entries it may have
 # the fields whose strings the code reads, as an option's id, and does not show as written
 CODES = frozenset(("kind", "icon", "icons", "data_ref", "move", "rating", "win", "options", "risks", "aligns",
-                   "path", "alt"))
+                   "path", "alt", "show"))
 REFS = re.compile(r'"data_ref": "([a-z0-9_]+)"|\{([a-z0-9_]+)\}')  # a body's points and its {token}s
 
 

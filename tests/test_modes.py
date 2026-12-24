@@ -424,12 +424,11 @@ def test_guides_name_every_mode_that_works(monkeypatch):
     import new_spec
     skill = (TEMPLATES.parent / "SKILL.md").read_text(encoding="utf-8")
     status = {row[0].strip("*"): row[2] for row in _rows(skill) if row[0].startswith("**")}
-    assert set(status) == set(new_spec.MODES)
+    assert set(status) == set(new_spec.MODES) == set(OTHER_MODES) | {"case"}
     ready = {mode for mode, said in status.items() if said.startswith("Ready")}
     assert ready == set(new_spec.OWN_OPTIONS) == {path.stem for path in (REFERENCES / "modes").glob("*.md")}
     for mode in ready:
         assert "`references/modes/%s.md`" % mode in status[mode] and "new_spec.py --mode %s " % mode in skill, mode
-    assert all("later version" in status[mode] for mode in set(status) - ready)
 
 
 def _table(text: str, first: str) -> list:
@@ -502,7 +501,8 @@ def test_the_checks_guide_gives_the_modes_of_each_rule():
     assert set(said) == set(REGISTRY)
     assert {row[0]: row[1] for row in rows} == {rule_id: info.level for rule_id, info in REGISTRY.items()}
     modes = {rule_id: info.modes for rule_id, info in REGISTRY.items()}
-    prefix = {("case",): "case: ", ("case", "strategy"): "case, strategy: ", ("strategy",): "strategy: ",
+    prefix = {("case",): "case: ", ("case", "strategy", "deep"): "case, strategy, deep: ",
+              ("strategy",): "strategy: ", ("deep",): "deep: ",
               ("quick",): "quick: ", ("restyle",): "restyle: ", ("case", "strategy", "deep", "restyle"): "not quick: "}
     assert set(modes.values()) <= {ALL_MODES, *prefix}  # a new set of modes needs a prefix of its own
     for rule_id, text in said.items():

@@ -1,0 +1,167 @@
+{
+  "answer": "[Insert the answer in one sentence, or what you expect it to be until the claims are tested]",
+  "bottom_line": "[Insert what to do, by which date, and which finding would change that]",
+  "sections": [
+    {
+      "id": "frame",
+      "title": "The question",
+      "label": "Question",
+      "text": "[Insert the question, why it is open and what depends on it]",
+      "slides": [
+        {
+          "id": "frame-problem",
+          "title": "[Insert what must be decided, by whom and by which date]",
+          "body": {
+            "kind": "table",
+            "columns": [
+              "Part of the question",
+              "What we agreed"
+            ],
+            "rows": [
+              [
+                {
+                  "kind": "label",
+                  "text": "The question"
+                },
+                {
+                  "kind": "txt",
+                  "text": "[Insert the question in one sentence]"
+                }
+              ],
+              [
+                {
+                  "kind": "label",
+                  "text": "Who decides"
+                },
+                {
+                  "kind": "txt",
+                  "text": "[Insert the person or group, and by which date they decide]"
+                }
+              ],
+              [
+                {
+                  "kind": "label",
+                  "text": "What a good answer does"
+                },
+                {
+                  "kind": "txt",
+                  "text": "[Insert how they will judge the answer]"
+                }
+              ],
+              [
+                {
+                  "kind": "label",
+                  "text": "How exact it must be"
+                },
+                {
+                  "kind": "txt",
+                  "text": "[Insert the size of error that would change the decision]"
+                }
+              ],
+              [
+                {
+                  "kind": "label",
+                  "text": "Left out"
+                },
+                {
+                  "kind": "txt",
+                  "text": "[Insert what this deck does not answer, and why]"
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "frame-tree",
+          "title": "[Insert what must be true for the answer to hold]",
+          "body": {
+            "kind": "issue_tree",
+            "question": "[Insert the question in one sentence]",
+            "show": "tests"
+          }
+        }
+      ]
+    },
+    {
+      "id": "branch-{n}",
+      "title": "[Insert what this branch is about in a few words]",
+      "label": "[Insert the branch]",
+      "text": "[Insert what the claims of this branch came to, with the number behind it]",
+      "slides": [
+        {
+          "id": "branch-{n}-lead",
+          "title": "[Insert what the claims of this branch show together]"
+        },
+        {
+          "id": "branch-{n}-a",
+          "title": "[Insert what the test of the first claim showed]",
+          "tests": [
+            "claim-{n}a"
+          ]
+        },
+        {
+          "id": "branch-{n}-b",
+          "title": "[Insert what the test of the second claim showed]",
+          "tests": [
+            "claim-{n}b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "title": "The answer",
+      "label": "Answer",
+      "text": "[Insert which claims held, which failed and what that adds up to]",
+      "slides": [
+        {
+          "id": "answer-tree",
+          "title": "[Insert how many claims held and what the failed ones change]",
+          "body": {
+            "kind": "issue_tree",
+            "question": "[Insert the question in one sentence]",
+            "show": "verdicts"
+          }
+        },
+        {
+          "id": "answer-recommendation",
+          "title": "[Insert what to do and the finding that settles it]"
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "What happens next",
+      "label": "Next",
+      "text": "[Insert who does what first and what could still go wrong]",
+      "slides": [
+        {
+          "id": "next-risks",
+          "title": "[Insert what could still prove the answer wrong and who watches it]"
+        },
+        {
+          "id": "next-plan",
+          "title": "[Insert who does what by when and what we check first]"
+        }
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "id": "branch-{n}",
+      "claim": "[Insert what must be true, as a sentence]",
+      "leaves": [
+        {
+          "id": "claim-{n}a",
+          "claim": "[Insert a claim that one test can prove or refute]",
+          "test": "[Insert the comparison or check that would settle it]"
+        },
+        {
+          "id": "claim-{n}b",
+          "claim": "[Insert a second claim]",
+          "test": "[Insert how it is tested]"
+        }
+      ]
+    }
+  ]
+}

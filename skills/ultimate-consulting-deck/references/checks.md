@@ -44,8 +44,8 @@ modes it runs in; "not quick" is every mode but quick.
 | U-N4 | warn | A filled slide holds no placeholder; one that does is tagged "ILLUSTRATIVE: DATA NEEDED" |
 | U-C1 | fail | case: each question has its own section, with 2 to 4 content slides |
 | U-C2 | fail | not quick: the last executive summary row is labelled Bottom line |
-| U-C3 | fail | case, strategy: a choice has at least 3 options. A case deck has a choice when it has a decision question, a strategy deck when it lists any option or shows an `options_matrix` on a content slide |
-| U-C4 | fail | case, strategy: when there is a choice, exactly one option wins, and the Bottom line names it in the register's words; capitals do not matter. Each `options_matrix` that holds the winner on a content slide has it as `win` |
+| U-C3 | fail | case, strategy, deep: a choice has at least 3 options. A case deck has a choice when it has a decision question, any other when it lists any option or shows an `options_matrix` on a content slide |
+| U-C4 | fail | case, strategy, deep: when there is a choice, exactly one option wins, and the Bottom line names it in the register's words; capitals do not matter. Each `options_matrix` that holds the winner on a content slide has it as `win` |
 | U-R1 | fail | Levers address risks that exist |
 | U-R2 | fail | not quick: every risk rated Medium-High or High before action has a lever |
 | U-R3 | fail | A risk rated higher after action has a note saying why |
@@ -53,6 +53,8 @@ modes it runs in; "not quick" is every mode but quick.
 | U-S2 | fail | quick: the deck has 1 to 5 content slides, and no sections and no executive summary rows, which it would not draw |
 | U-S3 | fail | restyle: `restyle` maps each slide of the old deck once, to slides of this deck or to none with a reason, and names the old deck's extracted text, which must hold its slides. A number in `dropped` is one the old slide shows, with a reason |
 | U-S4 | fail | restyle: each number an old slide shows is on a slide it maps to, on the executive summary, or in `dropped`. An old slide is compared once all its new slides are filled. The number must be the one the slide prints, or within 1% of it; a chart's value may be rounded to the last place shown, by up to 10%. Scale, currency and percent must agree. A number shown with the other sign, and no word that says so, is a warning. `restyle.md` lists what the rule cannot see |
+| U-D1 | fail | deep: the issue tree in `registers.branches` keeps 3 to 5 branches, each with 2 to 4 claims and a section of its own id. A cut branch has its reason, no claims and no section. No two branches or claims share an id |
+| U-D2 | fail | Each id in a slide's `tests` is a claim of the branch whose section the slide is in; a backup slide may test any claim. Every claim is tested by a slide. Once all the slides that test it are filled, a claim has a verdict and a finding; before that, no verdict but `open`. No slide of another mode has `tests` |
 | U-I1 | fail | Each picture a slide shows is a PNG or JPEG file inside the spec folder |
 | U-W1 | fail | Every web source has the user's recorded yes, in `meta.outside_case_approvals` in case mode and in `meta.research_approvals` in any other |
 | U-L1 | fail | Source links are plain http or https addresses |

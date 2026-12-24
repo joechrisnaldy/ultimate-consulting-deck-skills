@@ -94,12 +94,13 @@ To look at a finished example first, open the decks in [examples/nintendo-switch
 | strategy | A brief, a report, notes or data that need a storyline | Ready |
 | quick | A message or a topic, for one to five slides | Ready |
 | restyle | An existing `.pptx` to rebuild in this style | Ready |
-| deep | A hard open problem to structure and solve | Coming in a later version |
+| deep | A hard open question to structure and solve | Ready, first version |
 
 Strategy mode starts from one of ten storylines, such as a business case, a market entry or a due diligence. Quick mode
 makes the slides alone, with no cover or agenda. Restyle mode keeps what the old deck says: a check compares the numbers
 in its text, tables and charts with the new deck, and each one that is not carried over is listed for you with the
-reason. The check does not read pictures or compare wording.
+reason. The check does not read pictures or compare wording. Deep mode takes a question apart into claims, tests each
+one, and shows which held. It has no maps, organization charts or tornado charts yet.
 
 ## The look
 
@@ -133,8 +134,8 @@ Counted from the files in this repository by `tools/readme_numbers.py`.
 <!-- numbers:start -->
 | What | How many |
 |---|---|
-| Check rules | 38 |
-| Slide components | 19 |
+| Check rules | 40 |
+| Slide components | 20 |
 | Icons | 48 |
 | Themes | 1 |
 | Slides in the Nintendo Switch example | 17 |

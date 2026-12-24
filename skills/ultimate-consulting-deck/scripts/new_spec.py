@@ -2,6 +2,7 @@
 
     python -I scripts/new_spec.py --mode case --slug SLUG --questions N [--slides-per-question M] [--dir PATH]
     python -I scripts/new_spec.py --mode strategy --slug SLUG --storyline TYPE [--dir PATH]
+    python -I scripts/new_spec.py --mode deep --slug SLUG [--branches N] [--dir PATH]
     python -I scripts/new_spec.py --mode quick --slug SLUG [--slides N] [--dir PATH]
     python -I scripts/new_spec.py --mode restyle --slug SLUG --from OLD.pptx [--timeout S] [--dir PATH]
 
@@ -12,6 +13,8 @@ In case mode each question gets a section, an exec row and M ghost slides: facts
 them at 3 (the default) and analysis then implications at 4. Every question is of kind analysis; change it to decision
 or risk where the case asks for a choice or its risks. In strategy mode the storyline, a file of templates/strategy,
 gives the sections, their exec rows and their ghost slides, and three options where the storyline turns on a choice.
+In deep mode the issue tree has N branches, 3 (the default) to 5, of two claims each. Each branch gets a section with a
+lead slide and one slide per claim, between a section for the question and those for the answer and the next steps.
 In quick mode the deck is N ghost slides, 1 (the default) to 5, and nothing else. In restyle mode the old deck is read
 into the new folder, as extract.py does, and gives one ghost slide for each of its slides, the map from the old slides
 to the new ones, and old-deck.json, which lists the numbers and pictures of each. A WARN line names each old slide that
@@ -38,12 +41,13 @@ from ucd.spec.from_old_deck import LISTING, restyle_files  # noqa: E402
 TEMPLATES = Path(__file__).resolve().parents[1] / "templates"
 CASE = "case"
 STRATEGY = "strategy"
+DEEP = "deep"
 QUICK = "quick"
 RESTYLE = "restyle"
-MODES = (CASE, STRATEGY, "deep", RESTYLE, QUICK)
-# the options that belong to one mode, by the mode this version writes; one given with another mode is refused
-OWN_OPTIONS = {CASE: ("--questions", "--slides-per-question"), STRATEGY: ("--storyline",),
-               QUICK: ("--slides",), RESTYLE: ("--from", "--timeout")}
+# the options that belong to one mode; one given with another mode is refused
+OWN_OPTIONS = {CASE: ("--questions", "--slides-per-question"), STRATEGY: ("--storyline",), DEEP: ("--branches",),
+               RESTYLE: ("--from", "--timeout"), QUICK: ("--slides",)}
+MODES = tuple(OWN_OPTIONS)
 STORYLINES = tuple(sorted(path.stem for path in (TEMPLATES / STRATEGY).glob("*.json")))
 # the slides of one question, by how many there are; U-C1 asks for 2 to 4 per section
 SLIDE_PARTS = {2: ("facts", "verdict"), 3: ("facts", "analysis", "verdict"),
@@ -53,6 +57,7 @@ DEFAULT_SLIDES = 3
 # and the spec has no field that moves them
 MAX_QUESTIONS = 9
 MAX_QUICK_SLIDES = 5  # as U-S2 allows
+BRANCHES = (3, 5)  # as U-D1 allows; without --branches, the fewest
 READ_SECONDS = 120  # for reading the old deck, as extract.py allows a file
 MAX_READ_SECONDS = 86400
 STOP_SIGNALS = tuple(getattr(signal, name) for name in ("SIGTERM", "SIGHUP") if hasattr(signal, name))
@@ -79,7 +84,7 @@ class _Parser(argparse.ArgumentParser):
 def _parser() -> argparse.ArgumentParser:
     parser = _Parser(prog="new_spec.py", description=__doc__.splitlines()[0])
     parser.add_argument("--mode", required=True, choices=MODES,
-                        help="the kind of deck; this version writes %s" % ", ".join(OWN_OPTIONS))
+                        help="the kind of deck")
     parser.add_argument("--slug", required=True, help="the name of the new folder, and so of the deck built from it")
     parser.add_argument("--questions", type=int, metavar="N",
                         help="how many questions the case asks, 1 to %d" % MAX_QUESTIONS)
@@ -87,6 +92,9 @@ def _parser() -> argparse.ArgumentParser:
                         help="%d to %d (default %d)" % (min(SLIDE_PARTS), max(SLIDE_PARTS), DEFAULT_SLIDES))
     parser.add_argument("--storyline", metavar="TYPE",
                         help="the storyline of a strategy deck: " + ", ".join(STORYLINES))
+    parser.add_argument("--branches", type=int, metavar="N",
+                        help="how many branches the issue tree of a deep deck has, %d to %d (default %d)"
+                        % (*BRANCHES, BRANCHES[0]))
     parser.add_argument("--slides", type=int, metavar="N",
                         help="how many slides a quick deck has, 1 to %d (default 1)" % MAX_QUICK_SLIDES)
     parser.add_argument("--from", metavar="OLD", help="the old deck a restyle starts from, a .pptx file")
@@ -132,6 +140,13 @@ def _strategy_problem(args: argparse.Namespace) -> str | None:
     return "--mode %s needs --storyline, one of %s%s" % (STRATEGY, ", ".join(STORYLINES), given)
 
 
+def _deep_problem(args: argparse.Namespace) -> str | None:
+    if args.branches is None or BRANCHES[0] <= args.branches <= BRANCHES[1]:
+        return None
+    return ("--branches must be %d to %d, not %d; merge branches that ask the same thing, or cut one and say why"
+            % (*BRANCHES, args.branches))
+
+
 def _quick_problem(args: argparse.Namespace) -> str | None:
     if args.slides is None or 1 <= args.slides <= MAX_QUICK_SLIDES:
         return None
@@ -151,14 +166,11 @@ def _restyle_problem(args: argparse.Namespace) -> str | None:
 
 
 def _problem(args: argparse.Namespace) -> str | None:
-    if args.mode not in OWN_OPTIONS:
-        return "--mode %s arrives in a later version; this version writes %s" % (
-            args.mode, ", ".join("--mode " + mode for mode in OWN_OPTIONS))
     if not SLUG.fullmatch(args.slug):
         return ("--slug must be lowercase letters, digits, hyphens and underscores, starting with a letter or digit, "
                 "not %r" % args.slug)
-    own = {CASE: _case_problem, STRATEGY: _strategy_problem, QUICK: _quick_problem,
-           RESTYLE: _restyle_problem}[args.mode]
+    own = {CASE: _case_problem, STRATEGY: _strategy_problem, DEEP: _deep_problem,
+           QUICK: _quick_problem, RESTYLE: _restyle_problem}[args.mode]
     return _stray_option(args) or own(args)
 
 
@@ -171,10 +183,10 @@ def _numbered(node: Any, number: int) -> Any:
     return json.loads(json.dumps(node).replace(NUMBER, str(number)))
 
 
-def _repeated(items: list, questions: int) -> list:
-    """The items of a template list: one that holds {n} once per question, any other once."""
+def _repeated(items: list, times: int) -> list:
+    """The items of a template list: one that holds {n} once per question or branch, any other once."""
     return [copy for item in items
-            for copy in ([_numbered(item, n) for n in range(1, questions + 1)] if NUMBER in json.dumps(item)
+            for copy in ([_numbered(item, n) for n in range(1, times + 1)] if NUMBER in json.dumps(item)
                          else [item])]
 
 
@@ -194,20 +206,35 @@ def case_files(questions: int, slides_per_question: int) -> dict[str, Any]:
     return _files(deck, slides)
 
 
-def strategy_files(storyline: str) -> dict[str, Any]:
-    """The JSON document of each file of a strategy spec that follows the storyline, by its path in the spec folder."""
-    base, story = _template(CASE, "deck.json"), _template(STRATEGY, storyline + ".json")
-    options = [{"id": "option-%d" % k, "name": name, **({"winner": True} if k == 1 else {})}
-               for k, name in enumerate(story["options"], start=1)]
+def _story_files(story: dict, meta: dict, told: dict, registers: dict) -> dict[str, Any]:
+    """The JSON document of each file of a spec whose sections, exec rows and ghost slides come from a story template.
+    meta, told and registers go into the deck's meta, storyline and registers."""
+    base = _template(CASE, "deck.json")
     rows = [{"label": s["label"], "text": s["text"], "section": s["id"]} for s in story["sections"]]
-    deck = {**base, "meta": {**base["meta"], "mode": STRATEGY, "dividers": False},
-            "storyline": {"type": storyline, "answer": story["answer"],
+    deck = {**base, "meta": {**base["meta"], **meta},
+            "storyline": {**told, "answer": story["answer"],
                           "exec_rows": [*rows, {"label": "Bottom line", "text": story["bottom_line"]}]},
             "sections": [{"id": s["id"], "title": s["title"]} for s in story["sections"]],
-            "registers": {**base["registers"], "options": options}}
+            "registers": {**base["registers"], **registers}}
     slides = [{"id": slide["id"], "role": "content", "section": s["id"], "status": "ghost", "title": slide["title"],
+               **{key: slide[key] for key in ("tests", "body") if key in slide},
                "source": "Source: [Insert where this comes from]"} for s in story["sections"] for slide in s["slides"]]
     return _files(deck, slides)
+
+
+def strategy_files(storyline: str) -> dict[str, Any]:
+    """The JSON document of each file of a strategy spec that follows the storyline, by its path in the spec folder."""
+    story = _template(STRATEGY, storyline + ".json")
+    options = [{"id": "option-%d" % k, "name": name, **({"winner": True} if k == 1 else {})}
+               for k, name in enumerate(story["options"], start=1)]
+    return _story_files(story, {"mode": STRATEGY, "dividers": False}, {"type": storyline}, {"options": options})
+
+
+def deep_files(branches: int) -> dict[str, Any]:
+    """The JSON document of each file of a deep spec, by its path in the spec folder."""
+    story = _template(DEEP, "deck.json")
+    return _story_files({**story, "sections": _repeated(story["sections"], branches)}, {"mode": DEEP}, {},
+                        {"branches": _repeated(story["branches"], branches)})
 
 
 def quick_files(slides: int) -> dict[str, Any]:
@@ -247,6 +274,10 @@ def _scaffold(args: argparse.Namespace, root: Path) -> tuple[dict[str, Any], dic
     if args.mode == STRATEGY:
         files = strategy_files(args.storyline)
         told = {"storyline": args.storyline, "sections": len(files["deck.json"]["sections"])}
+    elif args.mode == DEEP:
+        branches = args.branches or BRANCHES[0]
+        files = deep_files(branches)
+        told = {"branches": branches, "sections": len(files["deck.json"]["sections"])}
     elif args.mode == QUICK:
         files, told = quick_files(args.slides or 1), {}
     elif args.mode == RESTYLE:

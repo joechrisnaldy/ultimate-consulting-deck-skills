@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "required": [
+    "kind",
+    "question",
+    "show"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "const": "issue_tree"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "show": {
+      "enum": [
+        "tests",
+        "verdicts"
+      ]
+    }
+  }
+}

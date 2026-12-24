@@ -1,0 +1,10 @@
+[
+  {
+    "op": "add",
+    "path": "/slides/3/tests",
+    "value": [
+      "insured",
+      "no-such-claim"
+    ]
+  }
+]

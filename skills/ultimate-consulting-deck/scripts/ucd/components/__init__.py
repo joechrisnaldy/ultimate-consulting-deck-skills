@@ -2,16 +2,17 @@
 
 Each kind ships one example body at examples/<kind>.json.
 """
-from ucd.components import (band, chevrons, column_bar, four_columns, icon_rows, mitigation_levers, options_matrix,
-                            picture, plan_grid, residual_table, risk_shift, risk_table, slope, stack_items, stat_rows,
+from ucd.components import (band, chevrons, column_bar, four_columns, icon_rows, issue_tree, mitigation_levers,
+                            options_matrix, picture, plan_grid, residual_table, risk_shift, risk_table, slope, stack_items, stat_rows,
                             table, venn, waterfall, what_changed)
 from ucd.components.base import Component
 
 REGISTRY: tuple[Component, ...] = tuple(sorted((
     band.COMPONENT, chevrons.COMPONENT, column_bar.COMPONENT, four_columns.COMPONENT, icon_rows.COMPONENT,
-    mitigation_levers.COMPONENT, options_matrix.COMPONENT, picture.COMPONENT, plan_grid.COMPONENT,
-    residual_table.COMPONENT, risk_shift.COMPONENT, risk_table.COMPONENT, slope.COMPONENT, stack_items.COMPONENT, stat_rows.COMPONENT,
-    table.COMPONENT, venn.COMPONENT, waterfall.COMPONENT, what_changed.COMPONENT), key=lambda c: c.kind))
+    issue_tree.COMPONENT, mitigation_levers.COMPONENT, options_matrix.COMPONENT, picture.COMPONENT,
+    plan_grid.COMPONENT, residual_table.COMPONENT, risk_shift.COMPONENT, risk_table.COMPONENT, slope.COMPONENT,
+    stack_items.COMPONENT, stat_rows.COMPONENT, table.COMPONENT, venn.COMPONENT, waterfall.COMPONENT,
+    what_changed.COMPONENT), key=lambda c: c.kind))
 
 
 def by_kind(kind: str) -> Component:

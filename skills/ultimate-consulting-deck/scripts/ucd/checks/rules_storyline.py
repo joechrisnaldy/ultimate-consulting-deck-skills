@@ -17,7 +17,7 @@ from ucd.draw.measure import paragraph_text, run_text, wrap_lines
 from ucd.spec.formula import ids_in
 from ucd.spec.load import Spec
 from ucd.spec.numbers import TOKEN_RE, format_value
-from ucd.spec.registers import REGISTER_KINDS, REGISTER_LISTS, drawn_rows
+from ucd.spec.registers import REGISTER_KINDS, REGISTER_LISTS, branch_is_cut, drawn_rows
 
 ALL_MODES = ("case", "strategy", "deep", "restyle", "quick")
 STORY_MODES = ("case", "strategy", "deep", "restyle")  # the modes whose deck has an executive summary
@@ -52,12 +52,13 @@ FORM_SHARE_LIMIT = 0.25
 
 # A-12 (check.py 388-397): shown characters per slide
 EXHIBIT_KINDS = frozenset({"table", "options_matrix", "column_bar", "waterfall", "slope", "risk_shift", "plan_grid",
-                           "chevrons", "venn", "what_changed", "risk_table", "residual_table", "picture"})
+                           "chevrons", "venn", "what_changed", "risk_table", "residual_table", "picture", "issue_tree"})
 STATEMENT_KINDS = frozenset({"band"})
 THIN_EXHIBIT = 300
 THIN_OTHER = 450
 CROWDED = 1300
-CODE_KEYS = frozenset({"kind", "icon", "icons", "aligns", "rating", "win", "path"})  # body values that are codes, not shown
+# body values that are codes, not shown
+CODE_KEYS = frozenset({"kind", "icon", "icons", "aligns", "rating", "win", "path", "show"})
 UNSEEN_KEYS = CODE_KEYS | {"alt"}  # and a text that only a screen reader reads out
 DRAWN_CODES = MappingProxyType({"options_matrix": frozenset({"rating"})})  # codes a body kind draws as words
 
@@ -170,12 +171,14 @@ def _register_names(spec: Spec) -> dict:
 
 
 def _register_rows(part: Mapping, spec: Spec) -> tuple[str, list] | None:
-    """For a body of a kind that draws a register's rows (REGISTER_KINDS), the register's name and its rows."""
+    """For a body of a kind that draws a register's rows (REGISTER_KINDS), the register's name and its rows, without the
+    branches of the issue tree that were cut."""
     register = REGISTER_KINDS.get(part.get("kind"))
     if register is None:
         return None
     rows = (spec.deck.get("registers") or {}).get(register)
-    return register, list(rows) if isinstance(rows, (list, tuple)) else []
+    return register, [row for row in rows if register != "branches" or not branch_is_cut(row)] \
+        if isinstance(rows, (list, tuple)) else []
 
 
 def _body_shown(body: Any, spec: Spec) -> list[str]:
@@ -187,7 +190,7 @@ def _body_shown(body: Any, spec: Spec) -> list[str]:
     names = _register_names(spec)
     shown = []
     for part in component_bodies(body):
-        rows = drawn_rows(spec.deck.get("registers"), part.get("kind"))
+        rows = drawn_rows(spec.deck.get("registers"), part)
         shown += [_shown(text, spec) for _, key, text in _leaves(rows, "") if key != "addresses"]
         drawn = DRAWN_CODES.get(part.get("kind"), frozenset())
         for _, key, text in _leaves(part, ""):

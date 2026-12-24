@@ -1,6 +1,6 @@
 ---
 name: ultimate-consulting-deck
-description: "Consulting-style PowerPoint decks: business case discussions, strategy decks, proposals, old decks restyled, or one to five slides. Action titles, a source for every number, editable charts."
+description: "Consulting-style PowerPoint decks: business case discussions, strategy decks, proposals, hard open questions, old decks restyled, one to five slides. Action titles, sources, editable charts."
 license: MIT
 ---
 
@@ -52,13 +52,12 @@ What the user brings decides the mode. Confirm it at checkpoint 1.
 |---|---|---|
 | **case** | A business case with discussion questions | Ready: follow `references/modes/case.md` |
 | **strategy** | A brief, a report, notes or data that need a storyline, with or without the slides | Ready: follow `references/modes/strategy.md` |
-| **deep** | A hard open problem to structure and solve | coming in a later version |
+| **deep** | A hard open question to structure and solve | Ready, first version: follow `references/modes/deep.md` |
 | **restyle** | An existing `.pptx` to rebuild in this style | Ready: follow `references/modes/restyle.md` |
 | **quick** | A message or a topic for one to five slides | Ready: follow `references/modes/quick.md` |
 
-If the material fits a mode that is not ready, say so in the first question of checkpoint 1: name that mode, say it is
-not ready, say what you can do instead, and wait for a yes. For an open problem, that is a strategy deck on what is known
-so far, with what is not known marked as such.
+Strategy and deep mode both end in a recommendation. Take deep mode when the answer must first be found by testing
+several claims, and say that it is a first version, whose limits `references/modes/deep.md` lists.
 
 ## Two data rules, in every mode
 
@@ -93,8 +92,8 @@ If you have no web tool, tell the user and carry on with placeholders.
 
 If you have a tool for asking the user questions, use it; otherwise ask in plain text and wait for the answer. If you cannot ask the user, apply the defaults in references/defaults.md and list each one you applied in your final message.
 
-Stop for content decisions at the three checkpoints below and nowhere else; quick mode skips the second. Ask at most 3 questions per round, each
-with 2 or 3 suggested answers, your recommendation first. Ask the install question of step 0 alone and wait for the
+Stop for content decisions at the three checkpoints below and nowhere else. Quick mode skips the second; deep mode holds
+it in two rounds, one for the issue tree and one for the storyline. Ask at most 3 questions per round, each with 2 or 3 suggested answers, your recommendation first. Ask the install question of step 0 alone and wait for the
 answer before checkpoint 1; it does not count. Do the work between checkpoints on your own.
 
 The user sees the messages you write and the question itself. Command output, files you opened and your own reasoning do
@@ -103,7 +102,7 @@ key facts in the question text too, since some tools show the question alone:
 
 - cp1: the audience and the decision you assume, the storyline of a strategy deck, and the mode when it is not the one
   the material fits.
-- cp2: the answer in one sentence.
+- cp2: the answer in one sentence; in deep mode, before that, the question and the branches of the tree.
 - cp3: how many of each: figures missing, numbers read from pictures, estimates, titles changed since checkpoint 2,
   warnings kept, judged rules left at `fail`, and pages you did not open.
 
@@ -150,6 +149,7 @@ python -I <skill>/scripts/check_env.py
 python -I <skill>/scripts/extract.py <file>... --work <folder>
 python -I <skill>/scripts/new_spec.py --mode case --slug <slug> --questions <N> [--slides-per-question 2|3|4] [--dir <folder>]
 python -I <skill>/scripts/new_spec.py --mode strategy --slug <slug> --storyline <type> [--dir <folder>]
+python -I <skill>/scripts/new_spec.py --mode deep --slug <slug> [--branches 3|4|5] [--dir <folder>]
 python -I <skill>/scripts/new_spec.py --mode quick --slug <slug> [--slides 1|2|3|4|5] [--dir <folder>]
 python -I <skill>/scripts/new_spec.py --mode restyle --slug <slug> --from <old>.pptx [--dir <folder>]
 python -I <skill>/scripts/spec_help.py --list
@@ -222,6 +222,7 @@ Open a file when its step needs it, not before.
 | `references/workflow.md` | Each step in detail, helper-agent briefs, and what to do when a step fails |
 | `references/modes/case.md` | The structure of a case deck, slide by slide |
 | `references/modes/strategy.md` | The ten storylines, how to choose one, and what each section must prove |
+| `references/modes/deep.md` | An open question taken apart into claims, tested one by one |
 | `references/modes/quick.md` | One to five slides with nothing around them |
 | `references/modes/restyle.md` | An old deck in the new style: what to keep, the map, and what each old exhibit becomes |
 | `references/defaults.md` | The default for each question, with the id to record |

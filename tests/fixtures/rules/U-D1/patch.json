@@ -1,0 +1,14 @@
+[
+  {
+    "op": "remove",
+    "path": "/registers/branches/2"
+  },
+  {
+    "op": "remove",
+    "path": "/slides/6/tests"
+  },
+  {
+    "op": "remove",
+    "path": "/slides/7/tests"
+  }
+]

@@ -25,11 +25,11 @@ LEVELS = {
     "U-W1": "fail", "U-Q1": "fail", "U-Q2": "fail", "U-L1": "fail", "U-S1": "fail", "U-S2": "fail",
     "U-I1": "fail", "U-S3": "fail", "U-S4": "fail",
     "V-01": "fail", "V-02": "warn", "B-08": "fail", "D5": "fail", "U-N1": "fail", "U-N2": "warn", "U-N3": "fail",
-    "U-N4": "warn",
+    "U-N4": "warn", "U-D1": "fail", "U-D2": "fail",
 }
 
 # The rules that never run in case mode, each with the mode its fixtures are checked in
-MODE_OF = {"U-S1": "strategy", "U-S2": "quick", "U-S3": "restyle", "U-S4": "restyle"}
+MODE_OF = {"U-S1": "strategy", "U-S2": "quick", "U-S3": "restyle", "U-S4": "restyle", "U-D1": "deep", "U-D2": "deep"}
 QUICK_SLIDES = 3  # how many of its slides base-case keeps as a quick deck
 
 
@@ -45,10 +45,25 @@ def _restyled(document):
                                                         {"text": "66.5", "why": "older year"}]}]}}
 
 
+# the claims of base-case's issue tree that each slide of a deep base-case tests, by the slide's place
+TESTS = {1: ["cheaper", "leave-early"], 3: ["insured"], 5: ["standby"], 6: ["earnings"], 7: ["borrow"]}
+TREE = {"kind": "issue_tree", "question": "Which ferries should Harbour Line run next?", "show": "verdicts"}
+TREE_SLIDE = 2
+
+
+def _deepened(document):
+    """The slides of a deep base-case: some name the claims they test, and one draws the issue tree."""
+    slides = [{**slide, "tests": TESTS[k]} if k in TESTS else slide for k, slide in enumerate(document["slides"])]
+    slides[TREE_SLIDE] = {**{key: value for key, value in slides[TREE_SLIDE].items() if key != "layout"}, "body": TREE,
+                          "highlight": "Partly holds"}
+    return {"slides": slides}
+
+
 def as_mode(document, mode):
     """document in that mode, with neither the case questions nor the sections' links to them; a strategy deck names
-    its storyline, a quick deck keeps its first slides alone, with no sections and no executive summary, and a restyled
-    one maps the three slides of an old deck, inputs/in-2.txt, to its first two."""
+    its storyline, a quick deck keeps its first slides alone, with no sections and no executive summary, a restyled one
+    maps the three slides of an old deck, inputs/in-2.txt, to its first two, and a deep one tests the claims of the
+    issue tree."""
     story = {key: value for key, value in document["storyline"].items() if key != "questions"}
     if mode == "quick":
         kept = [{key: value for key, value in slide.items() if key != "section"}
@@ -57,9 +72,9 @@ def as_mode(document, mode):
                 "meta": {**document["meta"], "mode": mode}, "slides": kept,
                 "storyline": {key: value for key, value in story.items() if key != "exec_rows"}}
     story = {**story, "type": "strategy"} if mode == "strategy" else story
-    old = _restyled(document) if mode == "restyle" else {}
+    own = {"restyle": _restyled, "deep": _deepened}.get(mode, lambda _: {})(document)
     sections = [{key: value for key, value in section.items() if key != "question"} for section in document["sections"]]
-    return {**document, "meta": {**document["meta"], "mode": mode}, "storyline": story, "sections": sections, **old}
+    return {**document, "meta": {**document["meta"], "mode": mode}, "storyline": story, "sections": sections, **own}
 
 
 def _with_dashes(value):
@@ -142,6 +157,13 @@ def test_rule_fixture_raises_exactly_its_rule(tmp_path, patch_path):
         assert all(f.level == LEVELS[rule_id] for f in result.findings), (name, seen)
 
 
+def test_a_deck_with_no_slides_is_not_a_finished_one(tmp_path):
+    from ucd.spec.load import read_document
+    document = read_document(BASE)
+    document = {**document, "slides": [], "storyline": {**document["storyline"], "next_steps": ["[Insert a step]"]}}
+    assert "U-P2" not in {f.rule for f in _check(tmp_path / "empty", document, []).findings}
+
+
 def test_missing_verdicts_and_notes_make_one_finding(tmp_path):
     import jsonpatch
     from ucd.checks.judged import JUDGED_RULES
@@ -178,7 +200,9 @@ def test_base_case_has_no_findings(tmp_path):
     assert result.ok and result.crashed == ()
     assert result.rules_run + result.rules_skipped == len(core.REGISTRY)
     assert len(core.REGISTRY) == len(LEVELS)
-    assert result.rules_run == len(LEVELS) - len(MODE_OF)  # a case deck: every rule but another mode's runs on it
+    # a case deck: every rule but another mode's runs on it
+    assert result.rules_run == sum("case" in info.modes for info in core.REGISTRY.values())
+    assert set(MODE_OF) - {"U-D2"} == {rule_id for rule_id, info in core.REGISTRY.items() if "case" not in info.modes}
     # the estimate of A-07's clean.json rests on its assumptions alone, so it lists no inputs. Built on a data point it
     # must list that point: A-07 finds no list, and B-08 the point the calc names
     [[source, estimate]] = _load_patches(FIXTURES / "rules" / "A-07" / "clean.json")

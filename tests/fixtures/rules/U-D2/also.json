@@ -1,0 +1,30 @@
+[
+  [
+    {
+      "op": "remove",
+      "path": "/slides/5/tests"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/3/tests",
+      "value": [
+        "insured",
+        "earnings"
+      ]
+    }
+  ],
+  [
+    {
+      "op": "remove",
+      "path": "/registers/branches/0/leaves/0/verdict"
+    }
+  ],
+  [
+    {
+      "op": "remove",
+      "path": "/registers/branches/0/leaves/0/finding"
+    }
+  ]
+]

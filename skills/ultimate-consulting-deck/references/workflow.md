@@ -44,7 +44,8 @@ faces. Repeat the audience and the decision in the text of the first question, s
 Ask what the material does not settle, at most 3 questions in one round, each with 2 or 3 suggested answers. Skip a
 question when the answer is already clear. The topics:
 
-- **Mode:** confirm it in one line. If the material fits a mode that is not ready, ask as `SKILL.md` says.
+- **Mode:** confirm it in one line.
+- **Question**, for a deep deck: two or three wordings that differ in scope, and what is left out.
 - **Storyline**, for a strategy deck: which of the ten types, and why it fits this reader. `strategy.md` lists them.
 - **Message**, for a quick deck: what each slide must say, when the user gave only a topic.
 - **Audience and decision:** who will read the deck, and what must they decide?
@@ -62,8 +63,8 @@ python -I <skill>/scripts/new_spec.py --mode case --slug <slug> --questions 4 --
 python -I <skill>/scripts/extract.py case.pdf --work <slug>
 ```
 
-In strategy mode the first command is `new_spec.py --mode strategy --slug <slug> --storyline <type>`, and in quick mode
-`new_spec.py --mode quick --slug <slug> --slides <N>`. In restyle mode it is
+In strategy mode the first command is `new_spec.py --mode strategy --slug <slug> --storyline <type>`, in deep mode
+`new_spec.py --mode deep --slug <slug>`, and in quick mode `new_spec.py --mode quick --slug <slug> --slides <N>`. In restyle mode it is
 `new_spec.py --mode restyle --slug <slug> --from <old>.pptx`, and there is no second one.
 
 The first command writes `<slug>/deck.json`, `<slug>/data.json` and one file per slide in `<slug>/slides/`. The second
@@ -110,6 +111,8 @@ python -I <skill>/scripts/build.py <slug> --out ghost/<slug>-ghost.pptx
 done: while any slide is a ghost, the rules about finished decks do not run.
 
 ## 6. Checkpoint 2: storyline
+
+In deep mode the issue tree has a round of its own before this one, and before step 4; `deep.md` says what it shows.
 
 Write a message to the user that holds the answer, the executive summary rows and the titles, grouped by section, with
 the numbers filled in. `ghost/storyline.md` has the answer and the titles, and in case mode `ghost/answers.md` the row

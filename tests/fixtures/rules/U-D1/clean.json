@@ -1,0 +1,8 @@
+[
+  [
+    {
+      "op": "remove",
+      "path": "/registers/branches/3"
+    }
+  ]
+]

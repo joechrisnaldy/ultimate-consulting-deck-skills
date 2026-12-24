@@ -61,6 +61,9 @@ sections.
   `Medium`, `Medium-High` or `High`. Only `note` may be left out; `further_actions` may be an empty list.
 - `levers`: `{"id", "name", "addresses", "items"}`, each item `{"name", "desc", "addresses"}`. `addresses` lists risk
   ids. The number chips on the slide come from each item's `addresses`, so put every risk a lever covers on an item.
+- `branches`: the issue tree of a deep deck: `{"id", "claim", "leaves"}`, each leaf `{"id", "claim", "test", "verdict",
+  "finding"}`, or `{"id", "claim", "cut"}` for a branch that is not pursued, with the reason in `cut`. `verdict` is
+  `open`, `holds`, `partly` or `fails`; leave it out until the claim is tested. `deep.md` says how to fill it.
 
 **restyle**: restyle mode only, and required there: the map from the old deck to this one. `restyle.md` shows it. A
 deck of another mode may keep the block, but no rule checks it there.
@@ -225,6 +228,7 @@ counts as words, as in "three levers".
 | `source` | The line at the bottom, starting "Source: ", with the name of the document. Every document named here is a source in `data.json`, even when it backs words and not a number. A page or exhibit number typed here counts as a typed number, so keep it in `locator`, or declare it in `literals`. |
 | `footnotes` | Small lines above the source line, for the caveats a reader needs. The area holds two lines, about 430 characters, and the automatic notes share it. When space runs out, a short sentence about the workbook takes the place of the calculations that have a `calc`, or of the estimates a number only builds on, or of both; your own footnotes and the estimates the slide shows itself stay. |
 | `notes` | Notes for you. This version does not write them into the deck. |
+| `tests` | Deep mode only: the ids of the claims in `registers.branches` that the slide tests |
 | `count_word` | The number a title states, as a whole number, 2 to 10: 3 for "three levers"; compared with the body |
 | `clauses` | 2 when the title makes two points, which then need two parts on the slide |
 | `allow_fit` | `{"reason"}`, to accept text that overruns its box. It accepts every overrun on the slide, later ones too, so read each `WARN FIT` line for that slide after every build. |

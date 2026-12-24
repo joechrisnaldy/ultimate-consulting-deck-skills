@@ -147,6 +147,18 @@ Icon rows: one row per item, a round icon at the left with a bold label and a li
 }
 ```
 
+## `issue_tree`
+
+Issue tree: the question, the branches it was taken apart into, and the claims of each branch, from registers.branches.
+
+- `kind` (required): `"issue_tree"`
+- `question` (required): text, not empty
+- `show` (required): one of `"tests"`, `"verdicts"`
+
+```json
+{"kind": "issue_tree", "question": "Which ferries should Harbour Line run next?", "show": "verdicts"}
+```
+
 ## `mitigation_levers`
 
 Mitigation levers: one column per lever in the levers register, each under a header naming the lever and counting its measures, with the measures stacked below, each tagged with chips for the risks it addresses.

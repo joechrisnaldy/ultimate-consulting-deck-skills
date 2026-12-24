@@ -1,0 +1,41 @@
+[
+  [
+    {
+      "op": "replace",
+      "path": "/slides/7/role",
+      "value": "backup"
+    },
+    {
+      "op": "remove",
+      "path": "/slides/7/section"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/slides/3/status",
+      "value": "ghost"
+    },
+    {
+      "op": "replace",
+      "path": "/registers/branches/1/leaves/0/verdict",
+      "value": "open"
+    },
+    {
+      "op": "remove",
+      "path": "/registers/branches/1/leaves/0/finding"
+    }
+  ],
+  [
+    {
+      "op": "replace",
+      "path": "/registers/branches/0/leaves/0/verdict",
+      "value": "open"
+    },
+    {
+      "op": "replace",
+      "path": "/registers/branches/0/leaves/0/finding",
+      "value": "No lessor gave a price in writing"
+    }
+  ]
+]

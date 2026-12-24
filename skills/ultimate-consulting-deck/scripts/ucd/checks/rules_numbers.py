@@ -85,7 +85,9 @@ DECK_PROSE = (
     "sections/*/title",
     "registers/options/*/name", "registers/risks/*/name", "registers/risks/*/evidence", "registers/risks/*/note",
     "registers/risks/*/further_actions/*", "registers/levers/*/name", "registers/levers/*/items/*/name",
-    "registers/levers/*/items/*/desc",
+    "registers/levers/*/items/*/desc", "registers/branches/*/claim", "registers/branches/*/cut",
+    "registers/branches/*/leaves/*/claim", "registers/branches/*/leaves/*/test",
+    "registers/branches/*/leaves/*/finding",
 )
 SLIDE_PROSE = ("title", "source", "footnotes/*", "notes")
 POINT_PROSE = ("label", "basis", "assumptions/*")  # in each data point; a slide's notes print them
