@@ -49,7 +49,7 @@
           {
             "icon": "search",
             "label": "Accepted by buyers: open",
-            "text": "Published sales end in September 2026, one month after the U.S. price rose, and do not show that month on its own"
+            "text": "Published sales end one month after the U.S. rise. In words only, Nintendo says that sales in Japan settled after a rush before the May rise there, and changed less elsewhere"
           },
           {
             "icon": "alert",
@@ -60,7 +60,7 @@
       }
     }
   },
-  "source": "Source: Nintendo, price notice, May 2026; PlayStation Blog, March 2026; Sony, supplement, November 2026; team analysis",
+  "source": "Source: Nintendo, price notice, May 2026, and Q&A, November 2026; PlayStation Blog, March 2026; Sony, supplement, November 2026; team analysis",
   "footnotes": [
     "List prices of the standard models. Shop prices can differ."
   ]

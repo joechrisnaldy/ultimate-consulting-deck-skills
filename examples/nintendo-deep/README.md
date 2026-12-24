@@ -25,14 +25,14 @@ In the deck, FY27 means the year to March 2027, and winter means October to Marc
 - **A failed claim shaped the answer.** The forecast needs more consoles this winter than last winter sold. So the deck
   does not promise the price until March 2028: it says to hold it for now, check the winter sales, and test a cut if
   they fall short.
-- **The open claim stays open.** Published sales end one month after the U.S. rise, so the deck does not guess how
-  buyers took it.
+- **The open claim stays open.** Published sales end one month after the U.S. rise, and Nintendo describes the effect in
+  words only. So the deck does not guess how buyers took it.
 
 ## How it was made
 
 Claude Code made it with this skill, following the guide of deep mode. The scripts check that a number is right, not
-that a verdict is. A review after the first draft changed one verdict, from holding in part to failing, and the rule for
-when to test a cut.
+that a verdict is. Reviews after the first draft changed one verdict, from holding in part to failing, and the rules for
+when to test a cut and when to make it.
 
 To build it again, from the top folder of the repository, with a Python that has the skill's packages:
 
@@ -45,13 +45,15 @@ python3 -I skills/ultimate-consulting-deck/scripts/build.py examples/nintendo-de
 - The sources are public pages and files. They are not copied here, so no script looked up the quotes again when this
   version was built. The workbook gives the address and the place of each one.
 - What a price cut must bring in is an estimate. It takes it that Nintendo earns nothing on a console and that all game
-  sales are profit; neither is published. It leaves out memberships, add-ons and download-only games. Counting them too
-  could lower the 28% more consoles that a cut needs to about 19%. The workbook states what each estimate assumes.
+  sales are profit; neither is published. It leaves out memberships, add-ons and download-only games. Counting five
+  years of games, a cut needs 28% more consoles; counting the rest too, about 19%. The workbook states what each
+  estimate assumes.
 - The price rise is the U.S. one. The estimates apply it to every region, which is a simplification.
 - 9 numbers were read from pictures.
 - Some facts are in words only, so the workbook does not list them. Page 10 of the November 2026 results material says
-  that the yearly forecast has not changed since May. Answer 5 of the Q&A summary of the same month says that prices of
-  memory are rising. The file with sales by region gives the date Switch 2 went on sale, 5 June 2025.
+  that the yearly forecast has not changed since May. In the Q&A summary of the same month, answer 2 tells how sales
+  went after the price rises, and answer 5 says that prices of memory are rising. The file with sales by region gives
+  the date Switch 2 went on sale, 5 June 2025.
 - Company figures change. The latest here are from November 2026.
 
 ## References

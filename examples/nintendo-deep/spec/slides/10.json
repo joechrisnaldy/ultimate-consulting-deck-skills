@@ -33,7 +33,7 @@
         "icon": "microscope",
         "bullets": [
           "If the winter falls short, cut by {cut} in one country after May and compare it with a similar one",
-          "Cut everywhere only if sales there rise by more than {need5_share}"
+          "Cut everywhere only if sales there rise enough to pay: {need5_share} on games alone, or about {all_share} if memberships, add-ons and download-only games count too"
         ],
         "implication": "The test shows whether price is the reason"
       },
@@ -50,6 +50,6 @@
   },
   "source": "Source: Nintendo, results material, November 2026, and price notice, May 2026; team analysis",
   "footnotes": [
-    "The {need5_share} leaves out profit on the console, memberships and add-ons."
+    "The {need5_share} and {all_share} count five years of sales and no profit on the console."
   ]
 }

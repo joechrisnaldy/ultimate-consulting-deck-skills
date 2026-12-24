@@ -10,8 +10,8 @@
     "kind": "plan_grid",
     "phases": [
       "By May 2027",
-      "June to September 2027",
-      "October 2027 to March 2028"
+      "June to November 2027",
+      "December 2027 to March 2028"
     ],
     "tracks": [
       {
@@ -22,10 +22,11 @@
             "Decide in May: hold, or test a cut"
           ],
           [
-            "Keep the price everywhere else"
+            "Keep the price everywhere else",
+            "Decide in November whether to cut everywhere"
           ],
           [
-            "Decide whether to cut everywhere"
+            "Set the price for the year to March 2029"
           ]
         ]
       },
@@ -37,10 +38,11 @@
             "Choose a test country and a similar one"
           ],
           [
-            "If the test goes ahead, cut the price in the test country"
+            "If the test goes ahead, cut the price in the test country",
+            "Compare sales in the two countries"
           ],
           [
-            "Compare sales in the two countries"
+            "Carry out the decision of November"
           ]
         ]
       },
@@ -48,14 +50,14 @@
         "label": "Finance",
         "bullets": [
           [
-            "Work out what a console earns",
-            "Update the cost of parts"
-          ],
-          [
+            "Work out what a buyer brings in",
             "Set the rise in sales that the test must reach"
           ],
           [
             "Count the games that the new buyers purchase"
+          ],
+          [
+            "Update the cost of parts and of a cut"
           ]
         ]
       }
@@ -66,13 +68,13 @@
         "label": "Decision at the May results"
       },
       {
-        "phase": "October 2027 to March 2028",
-        "label": "Price for the year to March 2029"
+        "phase": "June to November 2027",
+        "label": "Decision at the November results"
       }
     ]
   },
   "source": "Source: team analysis",
   "footnotes": [
-    "Dates are proposals, and assume that Nintendo reports in May, as it did in 2026."
+    "Dates are proposals, and assume that Nintendo reports in May and November, as it did in 2026."
   ]
 }

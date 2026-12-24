@@ -64,7 +64,7 @@
           {
             "icon": "search",
             "label": "What we do not know",
-            "text": "What Nintendo earns on a console; we assume zero. Memberships and add-ons are left out too: counting them could bring the {need5_share} down to about {all_share}"
+            "text": "What Nintendo earns on a console; we assume zero. Memberships, add-ons and download-only games are left out too: counting them could bring the {need5_share} down to about {all_share}"
           }
         ]
       }

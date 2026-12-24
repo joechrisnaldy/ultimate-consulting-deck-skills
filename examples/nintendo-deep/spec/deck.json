@@ -94,7 +94,7 @@
       },
       {
         "label": "Bottom line",
-        "text": "Hold {price_new} until the May 2027 results. Cut everywhere only if a test in one country lifts sales by more than {need5_share}"
+        "text": "Hold {price_new} until the May 2027 results. Cut everywhere only if a test in one country lifts sales enough to pay for the cut"
       }
     ]
   },
@@ -152,7 +152,7 @@
             "claim": "Buyers accept the higher price",
             "test": "Compare sales before and after the rise",
             "verdict": "open",
-            "finding": "Published sales end one month after the rise; Nintendo has the rest"
+            "finding": "No figures yet: published sales end one month after the U.S. rise"
           }
         ]
       },
@@ -207,7 +207,7 @@
     "judged": {
       "B-01": {
         "verdict": "pass",
-        "note": "Closest: page 9; its title gives the $100 gap and says that the effect on buyers is unknown, and the body only adds why: the figures end one month after the rise"
+        "note": "Closest: page 9; its title gives the $100 gap and says that sales do not yet show the effect on buyers, and the body adds why, with what Nintendo says in words"
       },
       "B-02": {
         "verdict": "pass",
@@ -231,7 +231,7 @@
       },
       "G-02": {
         "verdict": "pass",
-        "note": "Page 8 'more than last winter' is 10.0M against 9.5M in the chart. A full year of the cut costs ¥124B on pages 2, 11 and 18, and a full year of the rise brings the same on page 12; ¥20B on page 18 is January to March alone. The test is 10.0M for the winter on pages 2, 18, 20 and 21, with 7.4M by December as the early sign, and 28% is the same on pages 2, 11, 18 and 20"
+        "note": "Page 8 'more than last winter' is 10.0M against 9.5M in the chart. A full year of the cut costs ¥124B on pages 2, 11 and 18, and a full year of the rise brings the same on page 12; ¥20B on page 18 is January to March alone. The test is 10.0M for the winter on pages 2, 18, 20 and 21, with 7.4M by December as the early sign. 28% on games alone and 19% with other software sales are the same on pages 11 and 18"
       },
       "G-03": {
         "verdict": "pass",
@@ -239,7 +239,7 @@
       },
       "G-04": {
         "verdict": "pass",
-        "note": "Page 2 gives the 10.0M and 28% conditions, the date, and that a console is taken to earn nothing. That memberships and add-ons could lower the 28% is on pages 11 and 18; the other signs, dearer parts and fewer players, are on page 20"
+        "note": "Page 2 gives the 10.0M condition, the date, that a test must pay for the cut, and that a console is taken to earn nothing. What the 28% leaves out is on pages 11 and 18; the other signs, dearer parts and fewer players, are on page 20"
       },
       "G-05": {
         "verdict": "pass",
