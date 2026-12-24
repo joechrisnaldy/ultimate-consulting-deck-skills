@@ -70,10 +70,11 @@ SPY_RUN = (  # runs a script while recording every import of an installer and ev
     "sys.addaudithook(lambda event, args: started.append(event + ' ' + repr(args)) if event in PROCESS_EVENTS "
     "else None)\n"
     "sys.argv = sys.argv[1:]\n"
+    "before = set(sys.modules)\n"
     "try:\n"
     "    runpy.run_path(sys.argv[0], run_name='__main__')\n"
     "finally:\n"
-    "    loaded = sorted(name for name in sys.modules if name.split('.')[0] in INSTALLERS)\n"
+    "    loaded = sorted(name for name in set(sys.modules) - before if name.split('.')[0] in INSTALLERS)\n"
     "    print(json.dumps({'tried': tried, 'started': started, 'loaded': loaded}), file=sys.stderr)\n"
 ) % (INSTALLERS, PROCESS_EVENTS)
 LAUNCHED_WORKER = (  # what soffice.bin is to the Linux launcher: a child that keeps writing into the profile for 20 s
@@ -598,8 +599,10 @@ def test_check_env_json_shape(tmp_path):
 def test_check_env_never_imports_pip():
     from repo_scan import imports_of
     assert not [name for name in imports_of(CHECK_ENV) if name.split(".")[0] in INSTALLERS]
-    run = _env_run(str(CHECK_ENV), wrapper=SPY_RUN)
-    assert run.returncode == 0, run.stderr
-    assert set(_last_json(run.stdout)) == ENV_KEYS
-    spied = json.loads(run.stderr.splitlines()[-1])
-    assert spied == {"tried": [], "started": [], "loaded": []}, spied
+    # where setuptools is installed, as on Python 3.10, Python itself loads _distutils_hack before any script runs
+    for already in ("", "import sys, types\nsys.modules['_distutils_hack'] = types.ModuleType('_distutils_hack')\n"):
+        run = _env_run(str(CHECK_ENV), wrapper=already + SPY_RUN)
+        assert run.returncode == 0, run.stderr
+        assert set(_last_json(run.stdout)) == ENV_KEYS
+        spied = json.loads(run.stderr.splitlines()[-1])
+        assert spied == {"tried": [], "started": [], "loaded": []}, spied
