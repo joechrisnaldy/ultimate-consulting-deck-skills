@@ -11,7 +11,7 @@
       ],
       "tool": "python-pptx 1.0.2",
       "warnings": [
-        "slide 7 holds a picture, saved in media/ (s07-1.png); look at each, since no script reads what a picture shows"
+        "slide 7 holds a picture, saved in media/ (in-1-s07-1.png); look at each, since no script reads what a picture shows"
       ]
     }
   ]

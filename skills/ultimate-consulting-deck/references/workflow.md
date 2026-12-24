@@ -149,7 +149,8 @@ out, money that has to be paid back, a simpler option you did not test, and a nu
 Put the strongest objection and its answer on the slide that gives the recommendation, under a label of its own, such as
 "Strongest objection". When the objection defends another option, measure your answer against that option; compare with
 today only when it is to stay as you are. If the objection is a cost you cannot size, say on that slide that it is not
-estimated.
+estimated. A restyle gets no objection of yours on its slides: carry over those the old deck answers, and tell the user
+of a weak point at checkpoint 2.
 
 A weak point from checkpoint 2 that changes a headline figure goes in the body of a slide that quotes the figure, with
 the changed figure and its basis, not only in a footnote or the backup.

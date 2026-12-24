@@ -3,14 +3,15 @@
     python -I scripts/qa_render.py <pptx> [--out DIR] [--timeout 180]
 
 soffice converts a copy of the deck to PDF in a temporary folder with a profile of its own; the PDF must have one page
-per slide. pdftoppm then draws each page at 80 dpi, and Pillow lays the pages out 4 to a row. Only when every step has
-worked are <out>/qa/s-NN.png and <out>/contact_sheet.png written; s-NN.png files an earlier run left in <out>/qa go
-first. <out> defaults to the deck's folder. Without soffice nothing is converted; without pdftoppm the deck is still
-converted and its page count checked, and no image is written. Every tool runs with a fixed argument list, in a process
-group of its own, and all of them share the --timeout, after which the one running is stopped together with every
-process it started (soffice on Linux and Windows is a launcher whose child does the work). The summary line is printed
-after the temporary folder is removed, so it is always the one last line. SIGTERM and SIGHUP stop the tool and remove
-the folder in the same way, then end the run with exit 128 plus the signal's number and no summary line.
+per slide, so the copy shows the slides the deck hides, and the deck itself is not changed. pdftoppm then draws each
+page at 80 dpi, and Pillow lays the pages out 4 to a row. Only when every step has worked are <out>/qa/s-NN.png and
+<out>/contact_sheet.png written; s-NN.png files an earlier run left in <out>/qa go first. <out> defaults to the deck's
+folder. Without soffice nothing is converted; without pdftoppm the deck is still converted and its page count checked,
+and no image is written. Every tool runs with a fixed argument list, in a process group of its own, and all of them
+share the --timeout, after which the one running is stopped together with every process it started (soffice on Linux and
+Windows is a launcher whose child does the work). The summary line is printed after the temporary folder is removed, so
+it is always the one last line. SIGTERM and SIGHUP stop the tool and remove the folder in the same way, then end the run
+with exit 128 plus the signal's number and no summary line.
 
 Diagnostics go to stderr; the last stdout line is a one-line JSON summary whose visual_check is drawn, not yet looked
 at, or skipped: no LibreOffice, or skipped: no pdftoppm, or failed: and the reason. Drawing the pages checks nothing on
@@ -29,6 +30,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import zipfile
 from pathlib import Path
 from types import FrameType
 from typing import NoReturn
@@ -51,6 +53,9 @@ THUMB_SCALE = 0.5  # a contact sheet page is half the size of its s-NN.png
 GAP = 12  # pixels between the pages of the contact sheet and around them
 SHEET_FILL = "lightgray"  # shows where a white slide ends
 QA_DIR = "qa"
+SLIDE_PART = re.compile(r"ppt/slides/[^/]+\.xml")
+# the mark of a hidden slide, on the first tag of its part
+HIDDEN = re.compile(rb"(<(?:\w+:)?sld\b[^>]*?)\s+show\s*=\s*([\"'])(?:0|false)\2")
 PAGE_NAME = re.compile(r"s-[0-9]{2,}\.png")  # the names this script gives its pages
 CONTACT_SHEET = "contact_sheet.png"
 # the same search order as tools/soffice.py, which shipped code cannot import: PATH, $SOFFICE, then these
@@ -226,11 +231,24 @@ def _run(argv: list[str], tool: str, deadline: float, timeout: float) -> None:
         raise _Failed("%s stopped with exit %d: %s" % (tool, proc.returncode, lines[-1] if lines else "no message"))
 
 
+def _copy_with_every_slide(pptx: Path, target: Path) -> None:
+    """A copy of the deck that shows the slides the deck hides, which soffice would leave out of the PDF."""
+    with zipfile.ZipFile(pptx) as deck:
+        shown = {name: HIDDEN.sub(rb"\1", deck.read(name), count=1) for name in deck.namelist()
+                 if SLIDE_PART.fullmatch(name) and HIDDEN.search(deck.read(name))}
+        if not shown:
+            shutil.copyfile(pptx, target)
+            return
+        with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as copy:
+            for part in deck.infolist():
+                copy.writestr(part, shown.get(part.filename) or deck.read(part.filename))
+
+
 def _to_pdf(soffice: str, pptx: Path, work: Path, deadline: float, timeout: float) -> Path:
     """The deck converted to PDF in work, by soffice running headless with a new profile in work. soffice names the PDF
     after the file it is given, so it gets a copy under a fixed name: a link or a very long name cannot mislead it."""
     folder, source = work / "pdf", work / "deck.pptx"
-    shutil.copyfile(pptx, source)
+    _copy_with_every_slide(pptx, source)
     argv = [soffice, "--headless", "-env:UserInstallation=" + (work / "profile").as_uri(), "--convert-to", "pdf",
             "--outdir", str(folder), str(source)]
     _run(argv, "LibreOffice", deadline, timeout)
@@ -303,8 +321,7 @@ def _steps(soffice: str, pptx: Path, work: Path, out: Path, slides: int, timeout
         pdf = _to_pdf(soffice, pptx, work, deadline, timeout)
         pages = _page_count(pdf)
         if pages != slides:
-            hidden = "; LibreOffice leaves out hidden slides, so unhide any the deck has" if pages < slides else ""
-            raise _Failed("the PDF has %d pages for the deck's %d slides%s" % (pages, slides, hidden))
+            raise _Failed("the PDF has %d pages for the deck's %d slides" % (pages, slides))
         pdftoppm = find_pdftoppm()
         if pdftoppm is None:
             _say("qa_render.py: pdftoppm was not found, so no slide images were drawn")

@@ -4,13 +4,14 @@ U-I1 checks that each picture a slide's body names is a PNG or JPEG file in the 
 the old deck's slides to the new ones, and U-S4 that each number the old deck shows is carried over or named as left
 out; both read the text extract.py wrote for the old deck, so the comparison cannot be skipped (see carried.py).
 """
+import json
 from collections import Counter
 from typing import Iterator, Mapping
 
-from ucd.checks.carried import compare, named_quantities, restyle_block, slides_of
+from ucd.checks.carried import compare, names_number, restyle_block, slides_of
 from ucd.checks.core import CheckContext, Finding, rule
 from ucd.checks.rules_storyline import ALL_MODES, component_bodies
-from ucd.extract.old_deck import OldNumber, last_slide, old_numbers
+from ucd.extract.old_deck import LISTING, OldNumber, last_slide, old_numbers
 from ucd.spec.load import Spec
 from ucd.spec.paths import picture_problem
 
@@ -32,7 +33,8 @@ def pictures_are_in_the_spec_folder(spec: Spec, ctx: CheckContext) -> Iterator[F
     for index, slide in enumerate(spec.slides):
         for body in component_bodies(slide.get("body")):
             path = body.get("path")
-            problem = picture_problem(spec.root, path) if body.get("kind") == PICTURE and isinstance(path, str) else None
+            named = body.get("kind") == PICTURE and isinstance(path, str)
+            problem = picture_problem(spec.root, path) if named else None
             if problem:
                 yield _fail("U-I1", "/slides/%d/body" % index, "the picture %s %s" % (path, problem),
                             "Name a PNG or JPEG file by its path from the spec folder, such as media/in-1-s04-1.png; "
@@ -50,6 +52,15 @@ def _old_text(spec: Spec, ctx: CheckContext) -> str:
     return (ctx.extracted.texts.get(entry["id"], "") if ctx.extracted else "") if entry else ""
 
 
+def _listed_text(spec: Spec) -> bool:
+    """Whether old-deck.json, which new_spec.py wrote beside the spec, gives a title or a number of the old deck."""
+    try:
+        slides = json.loads((spec.root / LISTING).read_text(encoding="utf-8"))["slides"]
+        return any(slide["title"] or slide["numbers"] for slide in slides)
+    except (OSError, ValueError, LookupError, TypeError):  # it is the agent's to keep or remove
+        return False
+
+
 def _source_findings(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
     """What is wrong with the input the restyle block names."""
     block, entry = restyle_block(spec), _old_input(spec)
@@ -62,6 +73,13 @@ def _source_findings(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
     elif entry.get("text_path") and entry["id"] not in (ctx.extracted.texts if ctx.extracted else {}):
         yield _fail("U-S3", "/restyle/input_id", "the text of input %s, %s, cannot be read, so nothing is compared"
                     % (entry["id"], entry["text_path"]), "Run extract.py on the old deck again. " + START_AGAIN)
+    elif not entry.get("text_path") and _listed_text(spec):
+        yield _fail("U-S3", "/restyle/input_id", "input %s has no text_path, and %s says the old deck has text, so "
+                    "nothing is compared" % (entry["id"], LISTING), "Set text_path to inputs/%s.txt." % entry["id"])
+    elif entry.get("text_path") and not last_slide(_old_text(spec, ctx)):
+        yield _fail("U-S3", "/restyle/input_id", "the text of input %s, %s, names no slide, so it is not the old deck's"
+                    % (entry["id"], entry["text_path"]), "Run extract.py once with the old deck first and every other "
+                    "file after it; each run numbers its files from in-1 and replaces what is there.")
     elif last_slide(_old_text(spec, ctx)) > block["old_slides"]:
         yield _fail("U-S3", "/restyle/old_slides", "the text of input %s holds slide %d, and old_slides is %d"
                     % (entry["id"], last_slide(_old_text(spec, ctx)), block["old_slides"]),
@@ -96,10 +114,9 @@ def _entry_findings(spec: Spec, text: str) -> Iterator[Finding]:
         if not entry["to"] and not entry.get("why", "").strip():
             yield _fail("U-S3", at, "%s leads to no new slide and has no why" % name,
                         "Name the new slides that carry it, or say in why it is left out; the user reads the reason.")
-        shows = {(number.value, number.unit) for number in old_numbers(old[entry["from"]])} if entry["from"] in old \
-            else set()
+        shows = old_numbers(old[entry["from"]]) if entry["from"] in old else ()
         for k, drop in enumerate(entry.get("dropped", ())):
-            if not named_quantities(drop["text"]) & shows:
+            if not any(names_number(drop["text"], number) for number in shows):
                 yield _fail("U-S3", "%s/dropped/%d" % (at, k), "%s does not show %s" % (name, drop["text"]),
                             "Write the number as the old slide does, such as $3.2 million, or remove the entry.")
             elif not drop["why"].strip():
@@ -128,7 +145,8 @@ def _named(number: OldNumber) -> str:
 @rule("U-S4", "fail", "restyle", RESTYLE)
 def every_old_number_is_accounted_for(spec: Spec, ctx: CheckContext) -> Iterator[Finding]:
     """Each number an old slide shows is on a new slide it leads to, or on the executive summary, or is named in the
-    entry's dropped with a reason. An old slide is compared once every new slide it leads to is filled."""
+    entry's dropped with a reason. An old slide is compared once every new slide it leads to is filled. A number shown
+    with the other sign gets a warning unless a word beside it says which way it went."""
     text = _old_text(spec, ctx)
     if last_slide(text) > restyle_block(spec).get("old_slides", 0):  # U-S3 finds it, and the numbers would be misplaced
         return
@@ -140,5 +158,13 @@ def every_old_number_is_accounted_for(spec: Spec, ctx: CheckContext) -> Iterator
                         % (found.slide.number, "; ".join(_named(number) for number in found.missing[:MOST_NAMED]),
                            " and %d more" % more if more > 0 else "", ", ".join(entry["to"])),
                         "Record each as a data point that quotes its line, and show it on one of those slides, or add "
-                        "the slide that shows it to the entry's to. For one left out, add {\"text\", \"why\"} to the "
-                        "entry's dropped. For one that is part of a name, such as Switch 2, add the name to meta.names.")
+                        "the slide that shows it to the entry's to. For one shown rounded, keep the full value and set "
+                        "decimals. For one left out, add {\"text\", \"why\"} to the entry's dropped. For one that is "
+                        "part of a name, such as Switch 2, add the name to meta.names.")
+        if found.turned and not found.waiting:
+            entry = restyle_block(spec)["slides"][found.index]
+            yield Finding(rule="U-S4", level="warn", slide=None, pointer="/restyle/slides/%d" % found.index,
+                          message="old slide %d shows %s, and %s shows it with the other sign" % (
+                              found.slide.number, "; ".join(map(_named, found.turned[:MOST_NAMED])),
+                              ", ".join(entry["to"])),
+                          fix="Give the data point the old sign, or say in words which way it went, such as fell.")

@@ -113,7 +113,7 @@
           "value": 2.0,
           "unit": "",
           "source_id": "src-old",
-          "excerpt": "Switch 2 $449.99 $499.99",
+          "excerpt": "Switch 2 | $449.99 | $499.99",
           "locator": "slide 5, Table 2"
         },
         {
@@ -123,7 +123,7 @@
           "unit": "$",
           "decimals": 2,
           "source_id": "src-old",
-          "excerpt": "Switch 2 $449.99 $499.99",
+          "excerpt": "Switch 2 | $449.99 | $499.99",
           "locator": "slide 5, Table 2"
         },
         {
@@ -133,7 +133,7 @@
           "unit": "$",
           "decimals": 2,
           "source_id": "src-old",
-          "excerpt": "Switch 2 $449.99 $499.99",
+          "excerpt": "Switch 2 | $449.99 | $499.99",
           "locator": "slide 5, Table 2"
         },
         {
@@ -143,7 +143,7 @@
           "unit": "$",
           "decimals": 2,
           "source_id": "src-old",
-          "excerpt": "PS5 Digital Edition $599.99",
+          "excerpt": "PS5 Digital Edition | | $599.99",
           "locator": "slide 5, Table 2"
         },
         {
@@ -153,7 +153,7 @@
           "unit": "$",
           "decimals": 2,
           "source_id": "src-old",
-          "excerpt": "PS5 with disc drive $649.99",
+          "excerpt": "PS5 with disc drive | | $649.99",
           "locator": "slide 5, Table 2"
         }
       ]
@@ -169,7 +169,7 @@
           "value": 2.0,
           "unit": "",
           "source_id": "src-old",
-          "excerpt": "Switch 2 20.62 24.49 +18.8%",
+          "excerpt": "Switch 2 | 20.62 | 24.49 | +18.8%",
           "locator": "slide 6, Table 2"
         },
         {
@@ -179,7 +179,7 @@
           "unit": "",
           "decimals": 2,
           "source_id": "src-old",
-          "excerpt": "Switch 2 20.62 24.49 +18.8%",
+          "excerpt": "Switch 2 | 20.62 | 24.49 | +18.8%",
           "locator": "slide 6, Table 2"
         },
         {
@@ -189,7 +189,7 @@
           "unit": "",
           "decimals": 2,
           "source_id": "src-old",
-          "excerpt": "Switch 2 20.62 24.49 +18.8%",
+          "excerpt": "Switch 2 | 20.62 | 24.49 | +18.8%",
           "locator": "slide 6, Table 2"
         },
         {
@@ -198,7 +198,7 @@
           "value": 18.8,
           "unit": "%",
           "source_id": "src-old",
-          "excerpt": "Switch 2 20.62 24.49 +18.8%",
+          "excerpt": "Switch 2 | 20.62 | 24.49 | +18.8%",
           "locator": "slide 6, Table 2"
         },
         {
@@ -208,7 +208,7 @@
           "unit": "",
           "decimals": 2,
           "source_id": "src-old",
-          "excerpt": "Switch 61.56 65.73 +6.8%",
+          "excerpt": "Switch | 61.56 | 65.73 | +6.8%",
           "locator": "slide 6, Table 2"
         },
         {
@@ -218,7 +218,7 @@
           "unit": "",
           "decimals": 2,
           "source_id": "src-old",
-          "excerpt": "Switch 61.56 65.73 +6.8%",
+          "excerpt": "Switch | 61.56 | 65.73 | +6.8%",
           "locator": "slide 6, Table 2"
         },
         {
@@ -227,7 +227,7 @@
           "value": 6.8,
           "unit": "%",
           "source_id": "src-old",
-          "excerpt": "Switch 61.56 65.73 +6.8%",
+          "excerpt": "Switch | 61.56 | 65.73 | +6.8%",
           "locator": "slide 6, Table 2"
         },
         {
@@ -290,7 +290,7 @@
           "value": 2.0,
           "unit": "",
           "source_id": "src-old",
-          "excerpt": "Switch 2 consoles (million) Year to March 2026 Year to March 2027 (forecast)",
+          "excerpt": "Switch 2 consoles (million) | Year to March 2026 | Year to March 2027 (forecast)",
           "locator": "slide 8, Table 2"
         },
         {
@@ -300,7 +300,7 @@
           "unit": "",
           "decimals": 2,
           "source_id": "src-old",
-          "excerpt": "First half 10.36 6.49",
+          "excerpt": "First half | 10.36 | 6.49",
           "locator": "slide 8, Table 2"
         },
         {
@@ -310,7 +310,7 @@
           "unit": "",
           "decimals": 2,
           "source_id": "src-old",
-          "excerpt": "First half 10.36 6.49",
+          "excerpt": "First half | 10.36 | 6.49",
           "locator": "slide 8, Table 2"
         },
         {
@@ -320,7 +320,7 @@
           "unit": "",
           "decimals": 2,
           "source_id": "src-old",
-          "excerpt": "Second half 9.50 10.01",
+          "excerpt": "Second half | 9.50 | 10.01",
           "locator": "slide 8, Table 2"
         },
         {
@@ -330,7 +330,7 @@
           "unit": "",
           "decimals": 2,
           "source_id": "src-old",
-          "excerpt": "Second half 9.50 10.01",
+          "excerpt": "Second half | 9.50 | 10.01",
           "locator": "slide 8, Table 2"
         },
         {
@@ -340,7 +340,7 @@
           "unit": "",
           "decimals": 2,
           "source_id": "src-old",
-          "excerpt": "Full year 19.86 16.50",
+          "excerpt": "Full year | 19.86 | 16.50",
           "locator": "slide 8, Table 2"
         },
         {
@@ -350,7 +350,7 @@
           "unit": "",
           "decimals": 2,
           "source_id": "src-old",
-          "excerpt": "Full year 19.86 16.50",
+          "excerpt": "Full year | 19.86 | 16.50",
           "locator": "slide 8, Table 2"
         }
       ]
@@ -383,7 +383,7 @@
           "id": "s09_3",
           "label": "",
           "value": 100.0,
-          "unit": "B",
+          "unit": "¥B",
           "source_id": "src-old",
           "excerpt": "Another price rise (medium): Nintendo's forecast already carries about 100 billion yen for component prices and tariffs",
           "locator": "slide 9, Content Placeholder 2"

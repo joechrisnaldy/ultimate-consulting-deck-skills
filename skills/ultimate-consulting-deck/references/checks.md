@@ -30,7 +30,7 @@ modes it runs in; "not quick" is every mode but quick.
 | B-04 | fail | not quick: each section has exactly one executive summary row |
 | B-08 | fail | A `calc` gives its value within 1%, names only ids listed in `derived_from`, and is not built on itself; a number with a `calc` has a source of kind `derived`; an estimate has `calc`, `assumptions` and `basis`. Warnings: a worked-out number has no `calc`, a `calc` types a rate or adds two units, or the slide and the workbook would show different figures |
 | D5 | fail | No quantity is typed by hand in prose, and no scale word follows a `{token}` that prints one |
-| V-01 | fail | The value of a quoted number is in its excerpt, in the same scale; if the excerpt holds no figure, this is a warning. So is a figure the excerpt gives as a percentage or a negative and the point does not, and a value the slide would round because `decimals` is not set. A number read off a picture that its `locator` names needs no excerpt |
+| V-01 | fail | The value of a quoted number is in its excerpt, in the same scale; if the excerpt holds no figure, this is a warning. So is a figure the excerpt gives as a percentage and the point does not, a figure it gives as a negative when the point is labelled as a profit and is not one, and a value the slide would round because `decimals` is not set. A number read off a picture that its `locator` names needs no excerpt |
 | V-02 | warn | The excerpt's currency and year match the data point's |
 | U-T1 | fail | Titles have 8 to 20 words and no final period |
 | U-T2 | fail | Titles fit two lines, and the last line has more than one word |
@@ -51,8 +51,8 @@ modes it runs in; "not quick" is every mode but quick.
 | U-R3 | fail | A risk rated higher after action has a note saying why |
 | U-S1 | fail | strategy: `storyline.type` is set, the deck has 3 to 7 sections with 1 to 5 content slides each, every content slide names one of those sections, and a `decision` deck lists options |
 | U-S2 | fail | quick: the deck has 1 to 5 content slides, and no sections and no executive summary rows, which it would not draw |
-| U-S3 | fail | restyle: `restyle` maps each slide of the old deck once, to slides of this deck or to none with a reason, and names the old deck's extracted text. A number in `dropped` is one the old slide shows, with a reason |
-| U-S4 | fail | restyle: each number an old slide shows is on a slide it maps to, on the executive summary, or in `dropped`. An old slide is compared once all its new slides are filled |
+| U-S3 | fail | restyle: `restyle` maps each slide of the old deck once, to slides of this deck or to none with a reason, and names the old deck's extracted text, which must hold its slides. A number in `dropped` is one the old slide shows, with a reason |
+| U-S4 | fail | restyle: each number an old slide shows is on a slide it maps to, on the executive summary, or in `dropped`. An old slide is compared once all its new slides are filled. The number must be the one the slide prints, or within 1% of it; a chart's value may be rounded to the last place shown, by up to 10%. Scale, currency and percent must agree. A number shown with the other sign, and no word that says so, is a warning. `restyle.md` lists what the rule cannot see |
 | U-I1 | fail | Each picture a slide shows is a PNG or JPEG file inside the spec folder |
 | U-W1 | fail | Every web source has the user's recorded yes, in `meta.outside_case_approvals` in case mode and in `meta.research_approvals` in any other |
 | U-L1 | fail | Source links are plain http or https addresses |
@@ -89,7 +89,7 @@ rule; do not look for reasons to pass it. A fail means fix and judge again, not 
 | B-11 | Read any one bullet alone. Is it clear who or what it is about, what is measured, and against what? |
 | G-01 | Do the titles in order tell the story without a jump? |
 | G-02 | Take each claim in the title, one at a time, and name the cell, bar or line on the slide that shows it. Then remove what proves nothing. Across the deck, do any two statements disagree, above all on a date, a delay, a sum or a condition? |
-| G-03 | Within a list or a set of sections, do no two items overlap, and is nothing important missing? What is the strongest objection someone in the case would raise, and which slide answers it? Does the answer compare with the option the objection defends, if it defends one? |
+| G-03 | Within a list or a set of sections, do no two items overlap, and is nothing important missing? What is the strongest objection someone in the case would raise, and which slide answers it? Does the answer compare with the option the objection defends, if it defends one? In a restyle, judge only the objections that the old deck answers |
 | G-04 | Does the deck go from summary, to titles, to proof, so a reader can stop at any depth with the right answer? Does the executive summary give every condition that would change the choice, as the verdict slide does? |
 | G-05 | Does each chart carry one message, and does the chart type suit that message? |
 | TITLES-ONLY | Read only the titles in order, on the pages or in `slides/`. Would a newcomer know the answer and why? |

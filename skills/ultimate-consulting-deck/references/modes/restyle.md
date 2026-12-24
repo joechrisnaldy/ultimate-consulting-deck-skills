@@ -11,19 +11,33 @@ then compares the new deck with the old.
 python -I <skill>/scripts/new_spec.py --mode restyle --slug <slug> --from <old>.pptx
 ```
 
-This one command also reads the old deck, so do not run `extract.py` first. The new folder then holds:
+This one command also reads the old deck, so do not run `extract.py` first. For a very large deck, give it more time
+with `--timeout 600`. The new folder then holds:
 
 | File | Holds |
 |---|---|
-| `inputs/in-1.txt` | All the text of the old deck, by slide and shape, with its charts, tables, SmartArt and speaker notes |
-| `media/` | Each picture of the old slides, cropped as the slide showed it |
+| `inputs/in-1.txt` | The text of the old deck, by slide and shape, with its charts, tables, SmartArt and speaker notes |
+| `media/` | The pictures of the old slides, cropped and turned as shown, except those that a `WARN` line names as not read |
 | `old-deck.json` | For each old slide its title, its pictures and its numbers, each number ready to become a data point |
-| `slides/` | One ghost slide for each old slide, named after it: `old-03` stands for old slide 3 |
+| `slides/` | One ghost slide for each old slide, named after it: `old-03` stands for old slide 3. A first slide taken for a cover and a last one taken for a goodbye get none |
 | `deck.json` | The spec, with the map from the old slides to the new ones under `restyle` |
 
-Each `WARN` line on stderr names an old slide with something you must look at. If LibreOffice is there, draw the old
-deck with `qa_render.py <old>.pptx --out old-pages` and open its pages. The text alone does not show what an arrow, a
-color or a position said.
+Each `WARN` line on stderr names an old slide with something you must look at, or one that got no ghost slide. If such a
+slide says more than hello or goodbye, add a slide for it and name that slide in the map. If LibreOffice is there, draw
+the old deck with `qa_render.py <old>.pptx --out old-pages` and open its pages, hidden slides included. The text alone
+does not show what an arrow, a color or a position said.
+
+If the user gives a second file, such as a sheet with a chart's figures, read both in one command with the old deck
+first. Each run numbers its files from `in-1` and replaces what an earlier run left:
+
+```
+python -I <skill>/scripts/extract.py <old>.pptx figures.csv --work <slug>
+```
+
+How `in-1.txt` writes what is no plain text: a table's cells stand between bars, `North | 48.5 | 44.1`; a chart gives
+one line for each series, `Revenue: 2024 = 44.1; 2025 = 48.5`; a pie that shows shares gives those, and the values
+behind them on a line of its own. A raised footnote mark moves to the end of its line, as `(note 1)`. In a deck with
+decimal commas, `12,5` becomes `12.5` and `1.850` becomes `1,850`, and a `WARN` line says so.
 
 ## Read the old deck first
 
@@ -44,11 +58,14 @@ Take the audience and the decision from the old deck and say what you assume. Th
 ## Numbers
 
 Copy each entry you need from `old-deck.json` into `data_points` and write its `label`. The value, unit, quote and place
-are filled in; do not type them again. Then:
+are filled in; do not type them again, but look at the sign and the unit of each beside the old slide. Then:
 
-- Keep the precision of the old deck. A chart holds more decimals than its labels showed, so round it as they did.
-- Give a chart's or a table's number its real unit. The old slide may say "in $ million" only in the title, and the
-  entry then has no unit.
+- Keep the precision of the old deck. A chart holds more decimals than its labels showed, so keep the value and set
+  `decimals` to print it as the label did. A number that was typed on the old slide may lose at most 1% to rounding.
+- Give a chart's or a table's number its real unit. The old slide may say "in $ million" only in the title or on an
+  axis, and the entry then has no unit.
+- A figure alone in brackets, such as `(512)` in a cell, is read as a loss: -512. If the old slide means a plain note,
+  change the sign. A number shown with the other sign gets a warning, unless a word beside it says which way it went.
 - Quote a total or a growth rate from the old deck like any other number. Do not replace it with your own sum.
 - A number inside a name, such as "Pier 9" or "Switch 2", is no data: put the name in `meta.names`.
 - Keep the source that the old slide names in the new slide's `source` line, before "Original deck". You did not open
@@ -73,19 +90,26 @@ are filled in; do not type them again. Then:
   judge. "No room" is no reason: split the slide, or move the detail to a `backup` slide.
 
 `check.py` holds you to it. U-S3 fails when an old slide is missing from the map. U-S4 fails when an old number is on
-none of the slides that `to` names, nor on the executive summary, nor in `dropped`; it reads an old slide once all of its
-new slides are filled. Neither rule reads words, so a lost condition or claim is yours to find.
+none of the slides that `to` names, nor on the executive summary, nor in `dropped`; it reads an old slide once all of
+its new slides are filled. Neither rule reads words, so a lost condition or claim is yours to find. Nor can U-S4 see:
+
+- a number inside a picture, or one spelled out, such as "three ports";
+- a year or a number like one, 1900 to 2100, in running text: in a chart or a table it is read as data;
+- the names of a chart's categories, such as the age group 18-24, and a count of the rows or boxes: 1, 2, 3;
+- which of two equal numbers is missing: a value that stands twice on an old slide is asked for once;
+- a unit other than a scale, a currency or percent: 35 days shown as 35 years counts as shown.
 
 ## From old slide to new
 
-- **The title.** Many old titles are topics, such as "Cost overview". Write what that slide shows, and claim no more than
-  it does. When the old title is already a message, keep its meaning, its condition and its degree of doubt.
+- **The title.** Many old titles are topics, such as "Cost overview". Write what that slide shows, and claim no more
+  than it does. When the old title is already a message, keep its meaning, its condition and its degree of doubt.
 - **The exhibit.** Choose by what the old slide proves:
 
 | On the old slide | In the new deck |
 |---|---|
 | Bars or columns of one series, or a pie | `column_bar`, in the old order unless the point is the ranking |
-| A line over many periods | `column_bar` with the periods as columns |
+| A line over many periods | `column_bar` with the periods as columns, up to about 16 on a full slide. For more, split it over two slides, or show the key periods and put the full series in a `table` on a backup slide |
+| A series with a value below zero | `table`, or `waterfall` when the steps add up; `column_bar` rises from zero |
 | Two moments compared, or before and after | `slope` or `what_changed` |
 | A bridge from one total to another | `waterfall` |
 | Several series, a stacked chart, a scatter or a radar | `table`, or two charts side by side |
@@ -94,6 +118,7 @@ new slides are filled. Neither rule reads words, so a lost condition or claim is
 | Bullets with one figure each | `stat_rows` |
 | SmartArt or boxes in a sequence | `chevrons`, or `plan_grid` when it has dates |
 | Options judged on criteria | `options_matrix`, with the old scores and the old winner |
+| Risks with ratings | `table` with a pill cell for each rating. Use the risks register only when the old deck gives the action for each risk and its rating after it |
 | A map, a photo, a screenshot or a picture of a chart | `picture` |
 
 - **A picture** needs `alt`, which says what it shows for someone who cannot see it. Read the numbers off a picture of a
@@ -128,5 +153,5 @@ Beside the usual points of the delivery note:
 - `pictures`: each picture carried over as it was, and that nobody checked the numbers in it;
 - each old slide that leads to no new one, and why;
 - what the old deck got wrong, and what you did about it;
-- what no script reads or carries over: speaker notes, animations, comments, links, video and sound, and whatever sits
+- what no script carries over: speaker notes, animations, comments, links, video and sound, and whatever sits
   on the old template's master, such as a logo or a background picture.

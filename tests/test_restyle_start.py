@@ -1,14 +1,16 @@
 """new_spec.py --mode restyle: the folder a restyle starts from, made from an old deck."""
 import json
+import signal
 import subprocess
 import sys
+import time
 
 import pytest
 
-from test_helpers import _refused, _run
+from test_helpers import SCRIPTS, _refused, _run
 from test_restyle import _deck
 
-LAST = {"old_slides": 7, "old_numbers": 7, "pictures": 1, "warnings": 1, "sections": 1, "slides": 5}
+LAST = {"old_slides": 7, "old_numbers": 7, "pictures": 1, "warnings": 3, "sections": 1, "slides": 5}
 
 
 def _old(folder):
@@ -57,7 +59,9 @@ def test_a_restyle_starts_from_the_old_deck(tmp_path):
     assert run.returncode == 0, run.stderr
     root = tmp_path / "harbour"
     assert _last(run) == {"ok": True, "spec": str(root), **LAST}
-    assert "slide 5 holds" in run.stderr and "saved in media/ (s05-1.png)" in run.stderr
+    assert "slide 5 holds" in run.stderr and "saved in media/ (in-1-s05-1.png)" in run.stderr
+    assert "slide 1 (Harbour Line and Pier 9) leads to no new slide" in run.stderr
+    assert "slide 7 (Thank you) leads to no new slide" in run.stderr
     deck, listed = _json(root / "deck.json"), _json(root / "old-deck.json")["slides"]
     assert deck["meta"]["mode"] == "restyle"
     assert deck["inputs"] == [{"id": "in-1", "file": old.name, "kind": "pptx", "text_path": "inputs/in-1.txt"}]
@@ -129,6 +133,77 @@ def test_a_first_slide_with_a_figure_is_no_cover():
     text = "[s1/Title]\nFares fell %s\n[s2/Title]\nThe lease costs $3.2 million\n[s3/Title]\nThank you"
     assert list(_left_out(old_slides(text % "by 12%", 3))) == [3]
     assert list(_left_out(old_slides(text % "again", 3))) == [1, 3]
+
+
+@pytest.mark.parametrize("last, goes", [
+    ("Thank you", True), ("Thanks!", True), ("Questions?", True), ("Q&A", True), ("Contact us", True),
+    ("Vielen Dank", True), ("Leasing is cheaper", False), ("Decision needed\nClose the ports by May", False),
+    ("Closing: we recommend the lease", False), ("The end of the lease", False),
+    ("Thank you\n[s2/Table]\nRoute | Riders\nNorth | 12", False)])
+def test_only_a_goodbye_is_left_out_at_the_end(last, goes):
+    from ucd.extract.old_deck import old_slides
+    from ucd.spec.from_old_deck import _left_out
+    slides = old_slides("[s1/Title]\nFares fell by 12%\n[s2/Title]\n" + last, 2)
+    assert list(_left_out(slides)) == [2] * goes
+
+
+def test_a_first_slide_with_a_chart_is_no_cover():
+    from ucd.extract.old_deck import old_slides
+    from ucd.spec.from_old_deck import _left_out
+    text = "[s1/Title]\nWhy we must sell the pier\n[s1/Chart]\nRiders: 2024 = 44; 2025 = 41\n[s2/Title]\nFares"
+    assert _left_out(old_slides(text, 2)) == {}
+
+
+def test_a_restyle_takes_a_time_limit(tmp_path):
+    old = _old(tmp_path)
+    given = ("new_spec.py", "--mode", "restyle", "--slug", "harbour", "--from", old, "--dir", tmp_path)
+    for value in ("0", "nan", "86401"):
+        _refused(_run(*given, "--timeout", value), "--timeout")
+    _refused(_run(*given, "--timeout", "0.001"), "longer than 0.001 s")
+    assert not (tmp_path / "harbour").exists()
+    assert _run(*given, "--timeout", "300").returncode == 0
+    _refused(_run("new_spec.py", "--mode", "quick", "--slug", "q", "--timeout", "9", "--dir", tmp_path), "--timeout")
+
+
+STUCK = """import runpy, sys, time
+from pathlib import Path
+script, marker = sys.argv[1], Path(sys.argv[2])
+sys.argv = sys.argv[1:2] + sys.argv[3:]
+sys.path.insert(0, str(Path(script).parent))
+from ucd.extract import run
+def stuck(files, work, seconds):
+    marker.write_text("started")
+    time.sleep(60)
+run.run_all = stuck
+runpy.run_path(script, run_name="__main__")
+"""
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="Windows ends a process without a signal")
+def test_a_stopped_start_leaves_no_folder(tmp_path):
+    marker, script = tmp_path / "started", SCRIPTS / "new_spec.py"
+    run = subprocess.Popen([sys.executable, "-I", "-B", "-c", STUCK, str(script), str(marker), "--mode", "restyle",
+                            "--slug", "harbour", "--from", str(_old(tmp_path)), "--dir", str(tmp_path)],
+                           stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+    until = time.monotonic() + 30
+    while time.monotonic() < until and not marker.exists():
+        time.sleep(0.01)
+    run.send_signal(signal.SIGTERM)
+    told = run.communicate(timeout=60)[0]
+    assert run.returncode == 128 + signal.SIGTERM
+    assert json.loads(told)["error"] == "new_spec.py was stopped before it finished"
+    assert not (tmp_path / "harbour").exists()
+
+
+def test_two_files_beside_the_old_deck_keep_its_place(tmp_path):
+    old, sheet, work = _old(tmp_path), tmp_path / "figures.csv", tmp_path / "work"
+    sheet.write_text("Year,Riders\n2025,48\n", encoding="utf-8")
+    assert _run("extract.py", old, sheet, "--work", work).returncode == 0
+    (work / "media" / "in-1-s09-1.jpg").write_bytes(b"left by an earlier run")
+    (work / "media" / "in-1-notes.pdf").write_bytes(b"not ours")
+    assert _run("extract.py", old, sheet, "--work", work).returncode == 0
+    assert "[s1/" in (work / "inputs" / "in-1.txt").read_text(encoding="utf-8")
+    assert sorted(path.name for path in (work / "media").iterdir()) == ["in-1-notes.pdf", "in-1-s05-1.png"]
 
 
 def test_forty_slides_get_seven_sections_at_most():

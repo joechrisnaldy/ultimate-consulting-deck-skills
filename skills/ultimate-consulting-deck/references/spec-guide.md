@@ -62,7 +62,8 @@ sections.
 - `levers`: `{"id", "name", "addresses", "items"}`, each item `{"name", "desc", "addresses"}`. `addresses` lists risk
   ids. The number chips on the slide come from each item's `addresses`, so put every risk a lever covers on an item.
 
-**restyle**: restyle mode only, and required there: the map from the old deck to this one. `restyle.md` shows it.
+**restyle**: restyle mode only, and required there: the map from the old deck to this one. `restyle.md` shows it. A
+deck of another mode may keep the block, but no rule checks it there.
 
 **qa**: `checkpoints` (see `defaults.md`) and `judged` (see `checks.md`).
 

@@ -2,7 +2,7 @@
 `run.py --one <file> <out_dir>`, is the child: it reads that one file into out_dir. Only the child opens an input, so
 a file that hangs a reader costs its own timeout, and the run goes on with the next file.
 
-The parent writes <work>/inputs/in-N.txt, <work>/media/in-N-*.png and <work>/inventory.json."""
+The parent writes <work>/inputs/in-N.txt, <work>/media/in-N-*.png or .jpg and <work>/inventory.json."""
 import argparse
 import json
 import os
@@ -23,6 +23,7 @@ from ucd.spec.numbers import EM_DASH, EN_DASH, SOFT_HYPHEN, join_grouped, normal
 
 TEXT_KINDS = ("txt", "md", "csv")
 RESULT, TEXT = "result.json", "text.txt"  # what the child leaves in its out_dir, besides the images it names
+PICTURE_ENDINGS = (".png", ".jpg")
 PAGE_DPI = 100  # resolution of the whole-page PNGs pdftoppm draws
 SOFT_BREAK = re.compile(SOFT_HYPHEN + r"\s*")
 PLAIN_DASHES = str.maketrans({EN_DASH: "-", EM_DASH: "-"})  # file names are echoed, dashes are not
@@ -81,14 +82,14 @@ def _leave(found: dict, out_dir: Path) -> None:
 
 def read_one(path: Path, out_dir: Path) -> dict:
     """Read the file at path by its kind, its images into out_dir: {"text", "pages", "images", "tool", "warnings"}. The
-    text of a PDF is left in out_dir before its pictures are read."""
+    text of a PDF or a deck is left in out_dir before its pictures are read."""
     kind = kind_of(path)
     if kind == "pdf":
         from ucd.extract.pdf import read_pdf
         return read_pdf(path, out_dir, lambda so_far: _leave(so_far, out_dir))
     if kind == "pptx":
         from ucd.extract.pptx_in import read_pptx
-        return read_pptx(path, out_dir)
+        return read_pptx(path, out_dir, lambda so_far: _leave(so_far, out_dir))
     if kind in TEXT_KINDS:
         return _read_text(path)
     return {"text": None, "pages": None, "images": [], "tool": None, "warnings": [UNSUPPORTED]}
@@ -132,9 +133,9 @@ def _last_line(stderr: str) -> str:
 
 
 def _child(argv: list[str], out_dir: Path, timeout: float) -> tuple[dict | None, str | None]:
-    """The child's result, or None and the warning that says why there is none. The result of a PDF is there from the
-    moment its text is read, so a child that ends early after that has only its pictures left out. It warns of that
-    as if time ran out, which is changed here for a child that ended by itself."""
+    """The child's result, or None and the warning that says why there is none. The result of a PDF or a deck is there
+    from the moment its text is read, so a child that ends early after that has only its pictures left out. It warns of
+    that as if time ran out, which is changed here for a child that ended by itself."""
     try:
         run = subprocess.run(argv, capture_output=True, encoding="utf-8", errors="replace", timeout=timeout)
         failure, cut = NO_RESULT % (run.returncode, _last_line(run.stderr)), PICTURES_LOST % run.returncode
@@ -150,8 +151,9 @@ def _child(argv: list[str], out_dir: Path, timeout: float) -> tuple[dict | None,
 def _clear(work: Path, input_id: str) -> None:
     """Remove the text and pictures an earlier run wrote for this input, so the folder matches the new inventory."""
     (work / "inputs" / (input_id + ".txt")).unlink(missing_ok=True)
-    for old in (work / "media").glob(input_id + "-*.png"):
-        old.unlink()
+    for old in (work / "media").glob(input_id + "-*"):
+        if old.suffix in PICTURE_ENDINGS:
+            old.unlink()
 
 
 def _extract_one(number: int, path: Path, work: Path, timeout: float, child_argv: list[str] | None) -> dict:
@@ -180,6 +182,8 @@ def _extract_one(number: int, path: Path, work: Path, timeout: float, child_argv
             target = work / "media" / ("%s-%s" % (input_id, picture.name))
             shutil.move(str(picture), str(target))
             images.append(target.relative_to(work).as_posix())
+            named = re.compile(r"(?<![\w-])" + re.escape(picture.name))  # a warning names the file as it is saved
+            warnings = [named.sub(target.name, warning) for warning in warnings]
         text_path = None
         if result["has_text"]:
             text = clean_text((out_dir / TEXT).read_text(encoding="utf-8"))

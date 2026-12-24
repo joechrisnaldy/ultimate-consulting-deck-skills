@@ -3,7 +3,7 @@
     python -I scripts/new_spec.py --mode case --slug SLUG --questions N [--slides-per-question M] [--dir PATH]
     python -I scripts/new_spec.py --mode strategy --slug SLUG --storyline TYPE [--dir PATH]
     python -I scripts/new_spec.py --mode quick --slug SLUG [--slides N] [--dir PATH]
-    python -I scripts/new_spec.py --mode restyle --slug SLUG --from OLD.pptx [--dir PATH]
+    python -I scripts/new_spec.py --mode restyle --slug SLUG --from OLD.pptx [--timeout S] [--dir PATH]
 
 Writes <dir>/<slug>/ with deck.json, data.json and slides/01.json onwards, from templates. No data points are written.
 An existing folder is never touched, and nothing is written inside the skill folder.
@@ -13,15 +13,17 @@ them at 3 (the default) and analysis then implications at 4. Every question is o
 or risk where the case asks for a choice or its risks. In strategy mode the storyline, a file of templates/strategy,
 gives the sections, their exec rows and their ghost slides, and three options where the storyline turns on a choice.
 In quick mode the deck is N ghost slides, 1 (the default) to 5, and nothing else. In restyle mode the old deck is read
-into the new folder, as extract.py does, and gives one ghost slide for each of its slides, the map from the old slides to
-the new ones, and old-deck.json, which lists the numbers and pictures of each.
+into the new folder, as extract.py does, and gives one ghost slide for each of its slides, the map from the old slides
+to the new ones, and old-deck.json, which lists the numbers and pictures of each. A WARN line names each old slide that
+leads to no new one.
 
 Diagnostics go to stderr; the last stdout line is a one-line JSON summary. Exit codes: 0 written, 2 usage or input
-error."""
+error, 143 when a SIGTERM stopped the run, 129 when a SIGHUP did."""
 import argparse
 import json
 import re
 import shutil
+import signal
 import sys
 from pathlib import Path
 from typing import Any, NoReturn
@@ -41,7 +43,7 @@ RESTYLE = "restyle"
 MODES = (CASE, STRATEGY, "deep", RESTYLE, QUICK)
 # the options that belong to one mode, by the mode this version writes; one given with another mode is refused
 OWN_OPTIONS = {CASE: ("--questions", "--slides-per-question"), STRATEGY: ("--storyline",),
-               QUICK: ("--slides",), RESTYLE: ("--from",)}
+               QUICK: ("--slides",), RESTYLE: ("--from", "--timeout")}
 STORYLINES = tuple(sorted(path.stem for path in (TEMPLATES / STRATEGY).glob("*.json")))
 # the slides of one question, by how many there are; U-C1 asks for 2 to 4 per section
 SLIDE_PARTS = {2: ("facts", "verdict"), 3: ("facts", "analysis", "verdict"),
@@ -52,7 +54,10 @@ DEFAULT_SLIDES = 3
 MAX_QUESTIONS = 9
 MAX_QUICK_SLIDES = 5  # as U-S2 allows
 READ_SECONDS = 120  # for reading the old deck, as extract.py allows a file
+MAX_READ_SECONDS = 86400
+STOP_SIGNALS = tuple(getattr(signal, name) for name in ("SIGTERM", "SIGHUP") if hasattr(signal, name))
 OLD_KIND = "pptx"
+MOST_TITLE = 60  # characters of an old title that a warning quotes
 SLUG = re.compile(r"[a-z0-9][a-z0-9_-]*")
 NUMBER = "{n}"  # in a template, the number of the question; a list item that holds it is written once per question
 _PLAIN_DASHES = {0x2013: "-", 0x2014: "-"}  # stderr echoes the arguments, and the skill never writes a dash
@@ -73,16 +78,20 @@ class _Parser(argparse.ArgumentParser):
 
 def _parser() -> argparse.ArgumentParser:
     parser = _Parser(prog="new_spec.py", description=__doc__.splitlines()[0])
-    parser.add_argument("--mode", required=True, choices=MODES, help="the kind of deck; this version writes %s" % ", ".join(OWN_OPTIONS))
+    parser.add_argument("--mode", required=True, choices=MODES,
+                        help="the kind of deck; this version writes %s" % ", ".join(OWN_OPTIONS))
     parser.add_argument("--slug", required=True, help="the name of the new folder, and so of the deck built from it")
     parser.add_argument("--questions", type=int, metavar="N",
                         help="how many questions the case asks, 1 to %d" % MAX_QUESTIONS)
     parser.add_argument("--slides-per-question", type=int, metavar="M",
                         help="%d to %d (default %d)" % (min(SLIDE_PARTS), max(SLIDE_PARTS), DEFAULT_SLIDES))
-    parser.add_argument("--storyline", metavar="TYPE", help="the storyline of a strategy deck: " + ", ".join(STORYLINES))
+    parser.add_argument("--storyline", metavar="TYPE",
+                        help="the storyline of a strategy deck: " + ", ".join(STORYLINES))
     parser.add_argument("--slides", type=int, metavar="N",
                         help="how many slides a quick deck has, 1 to %d (default 1)" % MAX_QUICK_SLIDES)
     parser.add_argument("--from", metavar="OLD", help="the old deck a restyle starts from, a .pptx file")
+    parser.add_argument("--timeout", type=float, metavar="S",
+                        help="how many seconds reading the old deck may take (default %d)" % READ_SECONDS)
     parser.add_argument("--dir", default=".", metavar="PATH",
                         help="the folder to write the new folder in (default the current folder)")
     return parser
@@ -136,6 +145,8 @@ def _restyle_problem(args: argparse.Namespace) -> str | None:
         return "--mode %s needs --from, the old deck as a .pptx file" % RESTYLE
     if kind_of(Path(old)) != OLD_KIND:
         return "--from must be a .pptx file, not %s; save the old deck as .pptx first" % old
+    if args.timeout is not None and not 0 < args.timeout <= MAX_READ_SECONDS:  # also false for nan and inf
+        return "--timeout must be a number of seconds above 0 and at most %d" % MAX_READ_SECONDS
     return None if is_file(Path(old)) else "no such file: %s" % old
 
 
@@ -207,19 +218,27 @@ def quick_files(slides: int) -> dict[str, Any]:
     return _files(deck, [_numbered(_template(QUICK, "slide.json"), n) for n in range(1, slides + 1)])
 
 
-def _from_old_deck(old: Path, root: Path) -> tuple[dict[str, Any], dict[str, Any]]:
+def _warn(old: Path, message: str) -> None:
+    print(("WARN %s: %s" % (old.name, message)).translate(_PLAIN_DASHES), file=sys.stderr)
+
+
+def _from_old_deck(old: Path, root: Path, seconds: float) -> tuple[dict[str, Any], dict[str, Any]]:
     """The files of a restyle and what the summary line says of it, once the old deck is read into root."""
-    [entry] = run_all([old], root, READ_SECONDS)["inputs"]
+    [entry] = run_all([old], root, seconds)["inputs"]
     for warning in entry["warnings"]:
-        print(("WARN %s: %s" % (old.name, warning)).translate(_PLAIN_DASHES), file=sys.stderr)
+        _warn(old, warning)
     if not entry["pages"]:
         raise _OldDeckError("cannot start from %s: %s" % (old, "; ".join(entry["warnings"]) or "it has no slides"))
     text = (root / entry["text_path"]).read_text(encoding="utf-8") if entry["text_path"] else ""
     files = restyle_files(_template(CASE, "deck.json"), old.name.translate(_PLAIN_DASHES), entry,
                           text.translate(_PLAIN_DASHES))
     listed = files[LISTING]["slides"]
+    left_out = [gone for gone in files["deck.json"]["restyle"]["slides"] if not gone["to"]]
+    for gone in left_out:
+        _warn(old, "slide %d (%s) leads to no new slide, as %s; if it says more than that, give it one in the map"
+              % (gone["from"], listed[gone["from"] - 1]["title"][:MOST_TITLE], gone["why"]))
     return files, {"old_slides": len(listed), "old_numbers": sum(len(slide["numbers"]) for slide in listed),
-                   "pictures": len(entry["images"]), "warnings": len(entry["warnings"]),
+                   "pictures": len(entry["images"]), "warnings": len(entry["warnings"]) + len(left_out),
                    "sections": len(files["deck.json"]["sections"])}
 
 
@@ -231,7 +250,7 @@ def _scaffold(args: argparse.Namespace, root: Path) -> tuple[dict[str, Any], dic
     elif args.mode == QUICK:
         files, told = quick_files(args.slides or 1), {}
     elif args.mode == RESTYLE:
-        files, told = _from_old_deck(Path(getattr(args, "from")), root)
+        files, told = _from_old_deck(Path(getattr(args, "from")), root, args.timeout or READ_SECONDS)
     else:
         files = case_files(args.questions, args.slides_per_question or DEFAULT_SLIDES)
         told = {"questions": args.questions}
@@ -279,5 +298,21 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
+def _stop(signum: int, frame: object) -> NoReturn:
+    """End on a stop signal, as from a tool's time limit, like any error: the new folder is taken away again and the
+    summary line printed."""
+    for other in STOP_SIGNALS:  # a second signal must not cut the clean-up short
+        signal.signal(other, signal.SIG_IGN)
+    try:
+        _input_error("new_spec.py was stopped before it finished")
+        sys.stdout.flush()
+    except OSError:  # a closed terminal takes no more output
+        sys.stdout = None
+    sys.exit(128 + signum)
+
+
 if __name__ == "__main__":
+    for number in STOP_SIGNALS:
+        if signal.getsignal(number) == signal.SIG_DFL:  # one set to be ignored, as nohup does, stays ignored
+            signal.signal(number, _stop)
     sys.exit(main())

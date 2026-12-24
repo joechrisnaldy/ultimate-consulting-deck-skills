@@ -30,7 +30,7 @@
       },
       {
         "label": "Games",
-        "text": "Switch 2 game sales rose {games_up}, so owners seem to keep playing. Digital rose from {digital_then} to {digital_now} of game sales in value, which may mean fewer shop visits",
+        "text": "Switch 2 game sales rose {games_up}, so owners seem to keep playing",
         "section": "s2"
       },
       {
@@ -67,11 +67,11 @@
     "judged": {
       "B-01": {
         "verdict": "pass",
-        "note": "Closest: page 6; the title gives the rise and the smaller bundles, and the size of the fall in bundles, 8.10M to 1.05M, is in the body"
+        "note": "Closest: page 6; the title gives the rise and that far fewer games came in a bundle; the size of that fall, 8.10M to 1.05M, is in the body"
       },
       "B-02": {
         "verdict": "pass",
-        "note": "Closest: page 8, with a table and three figures; the table gives both years, and the first two figures repeat the row that the title is about, and the third says how much of it was the holidays. Every row of a panel opens with its point in bold, or on page 9 with its month"
+        "note": "Closest: page 8, with a table and three figures; the table gives both years, and the first two figures repeat the row that the title is about, and the third says how much of it was the holidays. Every row of a panel opens with its point in bold, on page 8 with its figure, or on page 9 with its month"
       },
       "B-03": {
         "verdict": "pass",
@@ -111,7 +111,7 @@
       },
       "V-02-JUDGED": {
         "verdict": "pass",
-        "note": "37.4% (pages 2, 4) is first half on first half. 60.7% (pages 2, 7) is a share 'in value', as the old slide says. 8.10M and 1.05M (page 6) are part of 20.62M and 24.49M, as page 6 says. 10.01M (page 8) is what the forecast leaves, no sale. 155.5 and 249.6 (page 7) were read from the old picture; the boxed sales in the footnote are the rest of the same total, in value"
+        "note": "37.4% (pages 2, 4) is first half on first half. 60.7% (page 7) is a share 'in value', as the old slide says. 8.10M and 1.05M (page 6) are part of 20.62M and 24.49M, as page 6 says. 10.01M (page 8) is what the forecast leaves, no sale. 155.5 and 249.6 (page 7) were read from the old picture; the boxed sales in the footnote are the rest of the same total, in value"
       }
     },
     "checkpoints": {

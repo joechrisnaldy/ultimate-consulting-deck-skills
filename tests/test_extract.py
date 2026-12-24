@@ -277,7 +277,7 @@ def test_pptx_input_has_slide_locators(tmp_path, monkeypatch):
     _write_exhibits(tmp_path / "exhibits.pptx")
     result = read_pptx(tmp_path / "exhibits.pptx", tmp_path)
     assert clean_text(result["text"]).splitlines() == [
-        "[s1/Nested]", "Fuel cost is $7.5 million", "[s1/Costs]", "48.5 44.1", "[s1/Exhibit 1]",
+        "[s1/Nested]", "Fuel cost is $7.5 million", "[s1/Costs]", "48.5 | 44.1", "[s1/Exhibit 1]",
         "Harbour Line, $ million", "Revenue: 2024 = 44.1; 2025 = 48.5", "Grant: 2025 = 48523417", "[s1/notes]",
         "Lease costs $3.2 million", "[s2/Title]", "Slide 2", "[s3/Title]", "Slide 3", "[s4/Title]", "Slide 4",
         "[s5/Title]", "Slide 5"]
@@ -371,10 +371,9 @@ def test_unsupported_kind_warns_with_export_advice(tmp_path, monkeypatch, capsys
     assert entries[2]["warnings"] == []
     assert (work / "inputs" / "in-3.txt").read_text(encoding="utf-8") == "Fares rose by 4 percent."  # BOM stripped
     assert run.stderr.count(EXPORT_ADVICE) == 2
-    # a file that stops its reader costs only itself, and the files after it are read. Its warning quotes the reader's
-    # message, which names the file, and the inventory holds no dash
+    # a file that cannot be opened costs only itself, and the files after it are read
     [warning] = entries[3]["warnings"]
-    assert entries[3]["text_path"] is None and "without a result" in warning and "broken - 2.pptx" in warning, warning
+    assert entries[3]["text_path"] is None and "or it is damaged" in warning, warning
     assert _last_json(run.stdout) == {"ok": True, "inputs": 5, "with_text": 2, "warnings": 3,
                                       "inventory": str(work / "inventory.json")}
     # every text kind is read, in any letter case, and text in another encoding is refused, never guessed at

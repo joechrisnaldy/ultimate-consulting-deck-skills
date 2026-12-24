@@ -97,8 +97,9 @@ To look at a finished example first, open the decks in [examples/nintendo-switch
 | deep | A hard open problem to structure and solve | Coming in a later version |
 
 Strategy mode starts from one of ten storylines, such as a business case, a market entry or a due diligence. Quick mode
-makes the slides alone, with no cover or agenda. Restyle mode keeps what the old deck says: a check compares the two,
-and each number that is not carried over is listed for you with the reason.
+makes the slides alone, with no cover or agenda. Restyle mode keeps what the old deck says: a check compares the numbers
+in its text, tables and charts with the new deck, and each one that is not carried over is listed for you with the
+reason. The check does not read pictures or compare wording.
 
 ## The look
 

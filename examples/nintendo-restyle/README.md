@@ -25,7 +25,8 @@ A plain deck about the Switch 2, and the same deck after restyle mode. The new o
 - Two tables became charts, and a chart that was pasted as a picture became one you can edit.
 - The risks and the next steps now share a slide. The old cover, agenda, summary and closing slide have no slide of
   their own in the map, since the new deck draws these itself.
-- No number was left out. The check compares the two decks and fails when one is missing.
+- No number was left out. The check compares the numbers in the old deck's text, tables and charts, and fails when one
+  is missing. It cannot read a picture, so the two numbers in the pasted chart were read by eye.
 - The order, the ratings and the recommendation are those of the old deck.
 - The old speaker note, that output for January to March 2027 is already ordered, is now a footnote, because the
   recommendation depends on it.
@@ -40,7 +41,7 @@ and leaves the rest to the author. A restyle does not correct a deck in silence.
 
 - The new deck quotes the old one. It did not open the sources that the old deck names; those are listed with the
   [Nintendo Switch example](../nintendo-switch/README.md), where the figures come from.
-- Two numbers were read from a picture in the old deck, the digital sales of each half-year.
+- Those two numbers are the digital sales of each half-year, on slide 7 of the old deck.
 - The check compares numbers, not words. A person or the agent still has to read the two side by side.
 
 ## How it was made

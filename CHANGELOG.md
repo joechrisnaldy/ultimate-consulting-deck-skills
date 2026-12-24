@@ -6,14 +6,18 @@ New:
 
 - **Restyle mode:** an existing `.pptx` rebuilt in this style. Its text, tables, charts, SmartArt and pictures are read
   into a new spec, and a map says where each old slide went.
-- **A check that nothing is lost:** a restyled deck fails while an old slide or an old number is missing, unless the
-  spec gives a reason. The build lists each number left out, with its reason.
+- **A check that no number is lost:** a restyled deck fails while an old slide is missing from the map, or a number of
+  the old text, tables or charts is missing from the new deck, unless the spec gives a reason. The build lists each
+  number left out, with its reason. The check does not read pictures or compare wording; the guide lists its limits.
 - **A picture component**, for a photo, a map or a screenshot from the old deck.
 - **An example before and after:** a plain deck about the Switch 2, and the same deck restyled.
 
 Changed:
 
-- The reader of `.pptx` files now takes pictures, SmartArt and hidden slides into account.
+- The reader of `.pptx` files, in every mode, now saves pictures, reads SmartArt and names hidden slides. A table's
+  cells stand apart, a chart reads as its audience saw it, with percent, dates, axis titles and labels typed by hand,
+  and footnote marks and decimal commas no longer change a number.
+- The drawing step shows hidden slides too, where it stopped before.
 - Every mode now fails when a picture on a slide is missing.
 - A line comparison between two dates no longer counts as a mostly empty panel.
 

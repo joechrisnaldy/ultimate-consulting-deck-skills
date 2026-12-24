@@ -50,7 +50,7 @@
       "unit": "$",
       "decimals": 2,
       "source_id": "src-old",
-      "excerpt": "Switch 2 $449.99 $499.99",
+      "excerpt": "Switch 2 | $449.99 | $499.99",
       "locator": "slide 5, Table 2",
       "period": "Until August 2026"
     },
@@ -61,7 +61,7 @@
       "unit": "$",
       "decimals": 2,
       "source_id": "src-old",
-      "excerpt": "Switch 2 $449.99 $499.99",
+      "excerpt": "Switch 2 | $449.99 | $499.99",
       "locator": "slide 5, Table 2",
       "period": "From September 2026"
     },
@@ -72,7 +72,7 @@
       "unit": "$",
       "decimals": 2,
       "source_id": "src-old",
-      "excerpt": "PS5 Digital Edition $599.99",
+      "excerpt": "PS5 Digital Edition | | $599.99",
       "locator": "slide 5, Table 2"
     },
     {
@@ -82,7 +82,7 @@
       "unit": "$",
       "decimals": 2,
       "source_id": "src-old",
-      "excerpt": "PS5 with disc drive $649.99",
+      "excerpt": "PS5 with disc drive | | $649.99",
       "locator": "slide 5, Table 2"
     },
     {
@@ -92,7 +92,7 @@
       "unit": "M",
       "decimals": 2,
       "source_id": "src-old",
-      "excerpt": "Switch 2 20.62 24.49 +18.8%",
+      "excerpt": "Switch 2 | 20.62 | 24.49 | +18.8%",
       "locator": "slide 6, Table 2",
       "period": "April to September 2025"
     },
@@ -103,7 +103,7 @@
       "unit": "M",
       "decimals": 2,
       "source_id": "src-old",
-      "excerpt": "Switch 2 20.62 24.49 +18.8%",
+      "excerpt": "Switch 2 | 20.62 | 24.49 | +18.8%",
       "locator": "slide 6, Table 2",
       "period": "April to September 2026"
     },
@@ -113,7 +113,7 @@
       "value": 18.8,
       "unit": "%",
       "source_id": "src-old",
-      "excerpt": "Switch 2 20.62 24.49 +18.8%",
+      "excerpt": "Switch 2 | 20.62 | 24.49 | +18.8%",
       "locator": "slide 6, Table 2",
       "period": "April to September 2026"
     },
@@ -124,7 +124,7 @@
       "unit": "M",
       "decimals": 2,
       "source_id": "src-old",
-      "excerpt": "Switch 61.56 65.73 +6.8%",
+      "excerpt": "Switch | 61.56 | 65.73 | +6.8%",
       "locator": "slide 6, Table 2",
       "period": "April to September 2025"
     },
@@ -135,7 +135,7 @@
       "unit": "M",
       "decimals": 2,
       "source_id": "src-old",
-      "excerpt": "Switch 61.56 65.73 +6.8%",
+      "excerpt": "Switch | 61.56 | 65.73 | +6.8%",
       "locator": "slide 6, Table 2",
       "period": "April to September 2026"
     },
@@ -145,7 +145,7 @@
       "value": 6.8,
       "unit": "%",
       "source_id": "src-old",
-      "excerpt": "Switch 61.56 65.73 +6.8%",
+      "excerpt": "Switch | 61.56 | 65.73 | +6.8%",
       "locator": "slide 6, Table 2",
       "period": "April to September 2026"
     },
@@ -198,7 +198,7 @@
       "unit": "M",
       "decimals": 2,
       "source_id": "src-old",
-      "excerpt": "Second half 9.50 10.01",
+      "excerpt": "Second half | 9.50 | 10.01",
       "locator": "slide 8, Table 2",
       "period": "October 2025 to March 2026"
     },
@@ -209,7 +209,7 @@
       "unit": "M",
       "decimals": 2,
       "source_id": "src-old",
-      "excerpt": "Second half 9.50 10.01",
+      "excerpt": "Second half | 9.50 | 10.01",
       "locator": "slide 8, Table 2",
       "period": "October 2026 to March 2027"
     },
@@ -220,7 +220,7 @@
       "unit": "M",
       "decimals": 2,
       "source_id": "src-old",
-      "excerpt": "Full year 19.86 16.50",
+      "excerpt": "Full year | 19.86 | 16.50",
       "locator": "slide 8, Table 2",
       "period": "Year to March 2026"
     },

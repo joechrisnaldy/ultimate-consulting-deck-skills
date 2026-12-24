@@ -10,7 +10,7 @@ import re
 import unicodedata
 from dataclasses import dataclass
 from decimal import MAX_PREC, ROUND_HALF_UP, Context, Decimal
-from typing import Any, Mapping, NamedTuple
+from typing import Any, Mapping
 
 from ucd.spec.load import Spec
 
@@ -43,7 +43,7 @@ _EXACT = Context(prec=MAX_PREC)  # rounding never runs out of digits, even for a
 # The currency signs after $ € £ ¥: rupee, won, ruble, lira, shekel, dong, naira, peso and baht
 NUMERAL_CURRENCIES = "$€£¥" + "".join(map(chr, (0x20B9, 0x20A9, 0x20BD, 0x20BA, 0x20AA, 0x20AB, 0x20A6, 0x20B1,
                                                 0x0E3F)))
-_NUMERAL = re.compile(
+NUMERAL = re.compile(
     r"(?:(?<![A-Za-z])(?P<pre>[A-Za-z]+)(?=[0-9]))?"
     r"(?P<sign>(?<![A-Za-z0-9.%])(?<![0-9%]\))(?<![0-9][xKMB]\))(?<!\+/)-)?"
     r"(?P<cur>[" + NUMERAL_CURRENCIES + r"])?"
@@ -90,7 +90,7 @@ _SCALED_UNIT = re.compile("([" + NUMERAL_CURRENCIES + r"]?) ?([kKMB]|(?i:(?:thou
 _SCALE_LETTER = {"t": "K", "k": "K", "m": "M", "b": "B"}  # by the first letter of the scale, small
 _PERCENT_WORD = re.compile(r"\bper ?cent\b")
 _PERCENT_AFTER = re.compile(r" ?(?:%|(?i:per ?cent))")
-_SHARE_UNIT = re.compile(r"(?i:%|\bppt?s?\b|\bp\.p|\bpc?ts?\b|per ?cent|point)")  # also pts, ppts, p.p. and pct
+SHARE_UNIT = re.compile(r"(?i:%|\bppt?s?\b|\bp\.p|\bpc?ts?\b|per ?cent|point)")  # also pts, ppts, p.p. and pct
 # a figure of an excerpt. A hyphen after a percent or in +/- is a range and no minus, as in 10%-15%, and brackets hold
 # a negative when they close straight after its digits, as in (4.2) or ($4.2) but not ($4.2M), which may be an aside.
 # The scale may follow a hyphen, as in $3.2-million, but -mm is a length. A K, B or T after a space is no scale when
@@ -127,13 +127,6 @@ class Numeral:
     text: str
     value: float | None
     kind: str
-
-
-class Quantity(NamedTuple):
-    """A number typed in text: as written, with its sign, currency and scale, its value and the unit it is in."""
-    text: str
-    value: float
-    unit: str
 
 
 def _magnitude(value: float) -> Decimal:
@@ -227,7 +220,7 @@ def numerals(text: str) -> tuple[Numeral, ...]:
     """Every numeral in the text, in order, after normalise; letters count as glued only when ASCII, so a number
     written straight after CJK text still reads as a number."""
     found = []
-    for match in _NUMERAL.finditer(normalise(text)):
+    for match in NUMERAL.finditer(normalise(text)):
         kind = _numeral_kind(match)
         digits = match.group("whole").replace(",", "") + (match.group("frac") or "")
         value = float((match.group("sign") or "") + digits) if kind in ("number", "year") else None
@@ -235,7 +228,7 @@ def numerals(text: str) -> tuple[Numeral, ...]:
     return tuple(found)
 
 
-def _is_label(match: "re.Match[str]", before: str) -> bool:
+def is_label(match: "re.Match[str]", before: str) -> bool:
     """Whether a numeral match is a label literal; before is the normalised text just ahead of it (LABEL_REACH)."""
     pre, whole = match.group("pre"), match.group("whole")
     if any(match.group(part) for part in ("sign", "cur", "frac", "post")) or "," in whole:
@@ -256,8 +249,8 @@ def label_literals(text: str) -> tuple[str, ...]:
     Wave, Step or Stage. Each is returned once per place it holds as a label, so a caller removes them from
     numerals(text) by count: in "Phase 2 needs 2 vessels" one 2 is a label and the other a quantity."""
     folded = normalise(text)
-    return tuple(match.group(0) for match in _NUMERAL.finditer(folded)
-                 if _is_label(match, folded[max(0, match.start() - LABEL_REACH):match.start()]))
+    return tuple(match.group(0) for match in NUMERAL.finditer(folded)
+                 if is_label(match, folded[max(0, match.start() - LABEL_REACH):match.start()]))
 
 
 def _is_quantity(match: "re.Match[str]", text: str) -> bool:
@@ -280,7 +273,7 @@ def _is_count(match: "re.Match[str]", text: str) -> bool:
     2 ports, and no label literal, as in Phase 2 slips."""
     bare = not match.group("pre") and not match.group("post")
     after = text[match.end():match.end() + 2]
-    return bare and after[:1] == " " and after[1:].islower() and not _is_label(
+    return bare and after[:1] == " " and after[1:].islower() and not is_label(
         match, text[max(0, match.start() - LABEL_REACH):match.start()])
 
 
@@ -289,35 +282,8 @@ def quantities(text: str, counts: bool = False) -> tuple[str, ...]:
     bare number that a word in small letters follows, as in Close 2 ports: a name such as Tier 1 suppliers reads the
     same, so the caller first takes out the names it knows."""
     folded = normalise(text)
-    return tuple(match.group(0) for match in _NUMERAL.finditer(folded)
+    return tuple(match.group(0) for match in NUMERAL.finditer(folded)
                  if _is_quantity(match, folded) or (counts and _is_count(match, folded)))
-
-
-# the unit that a scale written after a number stands for, by its first letter; any other word is kept as it is written
-_TYPED_SCALE = re.compile(r" ?((?i:thousand|million|billion|trillion|per ?cent)(?![A-Za-z])|%)")
-
-
-def typed_quantities(text: str) -> tuple[Quantity, ...]:
-    """Every number typed in the text that is no label literal and has no other letters glued to it, in order:
-    ("$3.2 million", 3.2, "$M"), ("4.5 percent", 4.5, "%"), ("40k", 40, "K"), ("1,234", 1234, "")."""
-    folded, found = normalise(text), []
-    for match in _NUMERAL.finditer(folded):
-        if _numeral_kind(match) not in ("number", "year") or _is_label(
-                match, folded[max(0, match.start() - LABEL_REACH):match.start()]):
-            continue
-        after = None if match.group("post") else _TYPED_SCALE.match(folded, match.end())
-        scale = after.group(1) if after else match.group("post")
-        if scale[:1].lower() == "p":
-            scale = "%"
-        elif scale.lower() == "trillion":
-            scale = " trillion"
-        elif scale not in ("", "%", "x"):
-            scale = _SCALE_LETTER[scale[0].lower()]
-        digits = match.group("whole").replace(",", "") + (match.group("frac") or "")
-        unit = ((match.group("cur") or "") + scale).strip()
-        found.append(Quantity(folded[match.start():after.end() if after else match.end()],
-                              float((match.group("sign") or "") + digits), unit))
-    return tuple(found)
 
 
 def is_name(text: str) -> bool:
@@ -436,6 +402,6 @@ def excerpt_doubt(value: float, unit: str, text: str) -> str | None:
     """Why every figure of the text that holds the value may be another number: "percent" when each is a percentage and
     the unit is none, "negative" when each is written as a negative and the value is positive. None for no doubt."""
     held = _holding(value, unit, text)
-    if held and all(percent for _, _, percent in held) and not _SHARE_UNIT.search(unit):
+    if held and all(percent for _, _, percent in held) and not SHARE_UNIT.search(unit):
         return "percent"
     return "negative" if held and value > 0 and all(raw < 0 for raw, _, _ in held) else None

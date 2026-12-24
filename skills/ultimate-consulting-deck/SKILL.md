@@ -128,7 +128,8 @@ the slide titles, shown at checkpoint 1.
    before you fill any slide.
 7. **Fill** each slide with a component from `references/components.md`, following `references/style.md`. Check each
    one as you go. Then argue against your own recommendation, and put the strongest objection and its answer on the
-   slide that gives the recommendation, under a label of its own. If it is a cost you cannot size, say so there.
+   slide that gives the recommendation, under a label of its own. If it is a cost you cannot size, say so there. Not in
+   a restyle: add no objection of your own, and tell the user of a weak point at checkpoint 2.
 8. **Check, build, look.** Run `check.py`, then `build.py`, then `qa_render.py`. Read `references/visual-qa.md` and open
    every `qa/s-NN.png` one by one; the contact sheet does not count as looking at a page. Fix the spec, never the
    `.pptx`. Record a verdict, with a note, on each judged rule in `references/checks.md`.

@@ -1,16 +1,15 @@
 """The files a restyled deck starts from, worked out from what extract.py read of the old one. Stdlib only.
 
 Each old slide becomes one ghost slide, in the old order, and the map in deck.json leads from the one to the other. An
-old cover, and a last slide that only says thank you, lead nowhere, since the new deck draws its own. old-deck.json lists
-each old slide's title, pictures and numbers. A number stands there as a data point that only needs its label, so nobody
-types it again. No script reads that file.
+first slide that reads as a cover, and a last one that only says thank you, lead nowhere, since the new deck draws its
+own. old-deck.json lists each old slide's title, pictures and numbers. A number stands there as a data point that only
+needs its label, so nobody types it again.
 """
 import re
 from typing import Any
 
-from ucd.extract.old_deck import NOTES, OldNumber, OldSlide, old_numbers, old_slides
+from ucd.extract.old_deck import LISTING, NOTES, OldNumber, OldSlide, has_exhibit, old_numbers, old_slides
 
-LISTING = "old-deck.json"
 SOURCE = {"id": "src-old", "kind": "user_provided", "name": "Original deck"}
 SHORT_LINES = 4  # a cover or a closing slide has at most this many lines, each of at most SHORT_WORDS words
 SHORT_WORDS = 12
@@ -20,6 +19,10 @@ MAX_DECIMALS = 3  # as a data point allows
 COVER = "the old cover; the new deck draws its own"
 CLOSING = "the old closing slide; the new deck draws its own"
 TITLE = "[Insert what this old slide says; %s has its title and numbers]" % LISTING
+GOODBYE = re.compile(r"(?i)(?:many )?(?:thank(?:s| you)\b.*|(?:any |your )?questions(?: (?:and|&) answers)?|"
+                     r"q ?(?:&|and) ?a|contacts?(?: us| details)?|(?:the )?end|merci\b.*|(?:vielen )?dank\b.*|"
+                     r"danke\b.*|fragen|gracias\b.*)"
+                     r"[ ?!.]*")
 FIGURE = re.compile(r"\.([0-9]+)")
 
 
@@ -28,11 +31,11 @@ def _lines(slide: OldSlide) -> list[str]:
 
 
 def _is_short(slide: OldSlide) -> bool:
-    """Whether the slide could be a cover or a goodbye: a few short lines, and no figure with a unit. A number without
-    one may belong to a name, such as Switch 2."""
+    """Whether the slide could be a cover or a goodbye: a few short lines, no table or chart, and no figure with a unit.
+    A number without one may belong to a name, such as Switch 2."""
     lines = _lines(slide)
     return (0 < len(lines) <= SHORT_LINES and all(len(line.split()) <= SHORT_WORDS for line in lines)
-            and not any(number.unit for number in old_numbers(slide)))
+            and not has_exhibit(slide) and not any(number.unit for number in old_numbers(slide)))
 
 
 def _left_out(slides: tuple[OldSlide, ...]) -> dict[int, str]:
@@ -40,7 +43,7 @@ def _left_out(slides: tuple[OldSlide, ...]) -> dict[int, str]:
     found = {}
     if _is_short(slides[0]):
         found[slides[0].number] = COVER
-    if len(slides) > 1 and _is_short(slides[-1]):
+    if len(slides) > 1 and _is_short(slides[-1]) and GOODBYE.fullmatch(_lines(slides[-1])[0]):
         found[slides[-1].number] = CLOSING
     return found if len(found) < len(slides) else {}
 
@@ -59,8 +62,9 @@ def _point(slide: OldSlide, k: int, number: OldNumber) -> dict[str, Any]:
 def _listed(slide: OldSlide, images: list[str]) -> dict[str, Any]:
     titled = [lines for name, lines in slide.blocks if name.startswith("Title")]
     lines = titled[0] if titled else tuple(_lines(slide)[:1])
-    ours = re.compile(r"media/.+-s%02d-[0-9]+\.png" % slide.number)
-    return {"slide": slide.number, "title": " ".join(lines), "pictures": [name for name in images if ours.fullmatch(name)],
+    ours = re.compile(r"media/.+-s%02d-[0-9]+\.(?:png|jpg)" % slide.number)
+    return {"slide": slide.number, "title": " ".join(lines),
+            "pictures": [name for name in images if ours.fullmatch(name)],
             "numbers": [_point(slide, k, number) for k, number in enumerate(old_numbers(slide), start=1)]}
 
 

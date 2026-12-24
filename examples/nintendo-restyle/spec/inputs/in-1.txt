@@ -31,10 +31,10 @@ Source: Nintendo, results material, November 2026
 [s5/Title 1]
 Prices
 [s5/Table 2]
-Console (U.S. list price) Before Now
-Switch 2 $449.99 $499.99
-PS5 Digital Edition $599.99
-PS5 with disc drive $649.99
+Console (U.S. list price) | Before | Now
+Switch 2 | $449.99 | $499.99
+PS5 Digital Edition | | $599.99
+PS5 with disc drive | | $649.99
 [s5/TextBox 3]
 New Switch 2 price from September 2026
 The Switch 2 is still cheaper than either PS5
@@ -43,9 +43,9 @@ Source: Nintendo price notice, May 2026; PlayStation Blog, March 2026
 [s6/Title 1]
 Game sales
 [s6/Table 2]
-Games sold (million) Apr-Sep 2025 Apr-Sep 2026 Change
-Switch 2 20.62 24.49 +18.8%
-Switch 61.56 65.73 +6.8%
+Games sold (million) | Apr-Sep 2025 | Apr-Sep 2026 | Change
+Switch 2 | 20.62 | 24.49 | +18.8%
+Switch | 61.56 | 65.73 | +6.8%
 [s6/TextBox 3]
 Switch 2 games include 8.10 million sold in console bundles in 2025, and only 1.05 million in 2026
 [s6/TextBox 4]
@@ -61,10 +61,10 @@ Source: Nintendo, results material, November 2026 and May 2026
 [s8/Title 1]
 Forecast
 [s8/Table 2]
-Switch 2 consoles (million) Year to March 2026 Year to March 2027 (forecast)
-First half 10.36 6.49
-Second half 9.50 10.01
-Full year 19.86 16.50
+Switch 2 consoles (million) | Year to March 2026 | Year to March 2027 (forecast)
+First half | 10.36 | 6.49
+Second half | 9.50 | 10.01
+Full year | 19.86 | 16.50
 [s8/TextBox 3]
 The forecast only works if the second half beats last year
 [s8/TextBox 4]

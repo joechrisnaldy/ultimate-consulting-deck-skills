@@ -335,9 +335,23 @@ def test_qa_render_exit_3_without_pdftoppm(tmp_path, monkeypatch, capsys):
                 assert summary["visual_check"] == "skipped: no pdftoppm"
                 continue
             assert code == 1, summary
-            assert summary["visual_check"].startswith("failed: the PDF has %d pages for the deck's 5 slides" % pages)
-            # soffice leaves a hidden slide out of the PDF, so too few pages, and only that, can come from one
-            assert ("hidden" in summary["visual_check"]) is (pages < 5), summary
+            assert summary["visual_check"] == "failed: the PDF has %d pages for the deck's 5 slides" % pages
+
+
+def test_the_copy_that_is_drawn_shows_hidden_slides(tmp_path, monkeypatch):
+    from pptx import Presentation
+    qa = _qa_render(monkeypatch)
+    deck, copy = _deck(tmp_path / "deck.pptx", 3), tmp_path / "copy.pptx"
+    qa._copy_with_every_slide(deck, copy)
+    assert copy.read_bytes() == deck.read_bytes()  # nothing is hidden, so nothing is written anew
+    hiding = Presentation(str(deck))
+    for slide, value in zip(hiding.slides, ("0", "1", "false")):
+        slide._element.set("show", value)
+    hiding.save(str(deck))
+    before = deck.read_bytes()
+    qa._copy_with_every_slide(deck, copy)
+    assert [slide._element.get("show") for slide in Presentation(str(copy)).slides] == [None, "1", None]
+    assert deck.read_bytes() == before
 
 
 def test_qa_render_times_out_cleanly(tmp_path, monkeypatch, capsys):

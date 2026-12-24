@@ -40,6 +40,19 @@ def test_slides_come_back_in_order_with_empty_ones():
     ("2. Close 3 ports", [("3", 3, "")]),
     ("12) Act now", []),
     ("58% then 58% again", [("58%", 58, "%")]),
+    # units and scales however they are glued or spelt
+    ("$1.2Bn, $2.5T, $2.5tn, $3.2MM and 2.5mln", [("$1.2Bn", 1.2, "$B"), ("$2.5T", 2.5, "$ trillion"), ("$3.2MM", 3.2, "$M"),
+                                                 ("2.5mln", 2.5, "M")]),
+    ("\u20ac5Mio, 3 Mrd and $4.1 bn", [("\u20ac5Mio", 5, "\u20acM"), ("3 Mrd", 3, "B"), ("$4.1 bn", 4.1, "$B")]),
+    ("50bps, 35pp, 200MW, 15GB, 45min and 10yrs", [("50bps", 50, "bps"), ("35pp", 35, "pp"), ("200MW", 200, "MW"),
+                                                  ("15GB", 15, "GB"), ("45min", 45, "min"), ("10yrs", 10, "yrs")]),
+    ("EUR 48m, USD 1.2 billion and GBP 7", [("48m", 48, "\u20acM"), ("1.2 billion", 1.2, "$B"), ("7", 7, "\u00a3")]),
+    # and what only looks like one
+    ("The 3rd wave of 5G in the 1990s, a 3D map and the 21st port", []),
+    ("On 2026-03-31 and 2026", []),
+    ("Riders: 2023 = 1987; 2024 = 2045", [("1987", 1987, ""), ("2045", 2045, "")]),  # a chart's value is no year
+    ("Riders of 48 thousand (note 1, 2)", [("48 thousand", 48, "K")]),
+    ("(note 3) Without the 2 refits", [("2", 2, "")]),
 ])
 def test_numbers_come_with_their_unit_and_labels_do_not(line, expected):
     assert _figures(_one(line)) == expected
@@ -97,23 +110,23 @@ def _png(size=(4, 3), mode="RGB", kind="PNG") -> io.BytesIO:
     return data
 
 
-def test_pictures_are_saved_as_png(tmp_path):
+def test_pictures_are_saved_as_png_or_jpeg(tmp_path):
     from PIL import Image
     from pptx.util import Inches
 
     def fill(deck):
         slide = deck.slides.add_slide(deck.slide_layouts[6])
-        for data in (_png(), _png((8, 6), kind="JPEG"), _png((9, 9), "CMYK", "JPEG")):
+        for data in (_png(), _png((8, 6), kind="JPEG"), _png((9, 9), kind="GIF")):
             slide.shapes.add_picture(data, Inches(1), Inches(1))
         broken = deck.slides.add_slide(deck.slide_layouts[6]).shapes.add_picture(_png((5, 5)), 0, 0)
         broken.part.related_part(broken._element.blip_rId)._blob = b"not a picture"
     _, found, out = _read(tmp_path, _deck(tmp_path, fill))
-    assert found["images"] == ["s01-1.png", "s01-2.png", "s01-3.png"]
+    assert found["images"] == ["s01-1.png", "s01-2.jpg", "s01-3.png"]
     assert sorted(path.name for path in out.iterdir()) == found["images"]
     sizes = []
     for name in found["images"]:
         with Image.open(out / name) as picture:
-            assert picture.format == "PNG"
+            assert picture.format == ("JPEG" if name.endswith("jpg") else "PNG")
             sizes.append(picture.size)
     assert sizes == [(4, 3), (8, 6), (9, 9)]
     first, second = found["warnings"]
@@ -206,6 +219,13 @@ def test_a_count_of_the_rows_is_no_number():
     assert _figures(table) == [("3.2", 3.2, ""), ("4.1", 4.1, ""), ("1", 1, "")]
     assert _figures(slide(("A", ["3"]), ("B", ["7"]))) == [("3", 3, ""), ("7", 7, "")]  # no count from 1
     assert _figures(slide(("A", ["1"]), number=2)) == [("1", 1, "")]
+    # a list that starts with small letters counts things, and is no count of its rows
+    assert [value for _, value, _ in _figures(slide(("A", ["1 new terminal", "2 new ferries", "3 new crews"])))] == [1, 2, 3]
+    assert _figures(slide(("A", ["1 New terminal", "2 New ferries"]))) == []
+    # in a table the first cell counts the rows, whatever follows it, and only a cell under a header holds a year as data
+    table = slide(("Table", ["# | Step | Riders", "1 | new terminal | 2000", "2 | new crews | 1950"]))
+    assert [value for _, value, _ in _figures(table)] == [2000, 1950]
+    assert _figures(slide(("A", ["Board | March 2026"]))) == []
 
 
 # the two rules: the fixtures of U-S3 and U-S4 prove each case raises its rule; here, what they say and what they miss
