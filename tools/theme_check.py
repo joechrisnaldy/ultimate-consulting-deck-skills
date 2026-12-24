@@ -1,4 +1,10 @@
-"""Check a theme dict against contrast floors and a highlight-distance floor."""
+"""Check a theme against contrast floors and a highlight-distance floor.
+
+    python -I tools/theme_check.py THEME.json [...]
+
+Prints each file's problems, or ok. Exit 0 when every file is ok, 1 when one is not."""
+import argparse
+import json
 import math
 import sys
 from pathlib import Path
@@ -100,3 +106,21 @@ def check_theme(theme_dict: object) -> list[str]:
         if d < HIGHLIGHT_MIN_DE:
             problems.append("highlight is only dE %.3f from %s, need %s" % (_down(d), other, HIGHLIGHT_MIN_DE))
     return problems
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Check theme files: every role is there and texts stay readable.")
+    parser.add_argument("themes", metavar="THEME.json", nargs="+", type=Path)
+    failed = False
+    for path in parser.parse_args(argv).themes:
+        try:
+            problems = check_theme(json.loads(path.read_text(encoding="utf-8")))
+        except (OSError, ValueError, RecursionError) as error:
+            problems = ["cannot be read: %s" % error]
+        failed = failed or bool(problems)
+        print("\n".join("%s: %s" % (path, problem) for problem in problems or ["ok"]))
+    return int(failed)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

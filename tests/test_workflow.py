@@ -43,7 +43,8 @@ def test_a_skipped_test_is_not_a_green_run(tmp_path):
     pattern = re.search(r"grep -Eq '([^']+)'", TEXT)
     assert pattern, "no step reads the last line of the test run"
     for line, green in (("554 passed, 1 skipped in 90.12s (0:01:30)", True), ("554 passed in 90.12s", True),
-                        ("553 passed, 1 skipped, 2 warnings in 9.00s", True), ("540 passed, 14 skipped in 9.00s", False),
+                        ("553 passed, 1 skipped, 2 warnings in 9.00s", True),
+                        ("540 passed, 14 skipped in 9.00s", False),
                         ("no tests ran in 0.01s", False), ("1 failed, 553 passed in 9.00s", False), ("", False)):
         run = subprocess.run(["grep", "-Eq", pattern.group(1)], input=line + "\n", text=True, timeout=30)
         assert (run.returncode == 0) is green, line

@@ -84,3 +84,25 @@ def test_the_docs_name_the_modes_that_work(monkeypatch):
                  if line.startswith("description:"))
     assert all(kind in about for kind in ("business case", "strategy decks", "hard open questions", "old decks restyled",
                                       "one to five slides"))
+
+
+def test_the_contribution_guide_names_what_is_there():
+    """Every path and script the two recipes name is there, with icon_rows as the KIND and jc as the new theme, and each
+    step a component needs is one that its own files show."""
+    text = (REPO / "CONTRIBUTING.md").read_text(encoding="utf-8")
+    recipes = text.split("## Add a component")[1]
+    scripts = "skills/ultimate-consulting-deck/scripts/"
+    asked = recipes.replace("KIND", "icon_rows").replace("forest", "jc")
+    named = {re.sub(r"^ucd/", scripts + "ucd/", code[1:-1]) for code in CODE.findall(FENCE.sub("", asked))}
+    paths = {name for name in named if "/" in name}
+    assert len(paths) >= 9 and [name for name in sorted(paths) if not (REPO / name).exists()] == []
+    commands = [line.strip() for fence in FENCE.findall(re.sub(r"^ {3}", "", asked, flags=re.M))
+                for line in fence.splitlines() if "/bin/python -I " in line]
+    ran = [re.search(r"python -I (\S+\.py)", command).group(1) for command in commands]
+    assert len(ran) == 7 and [name for name in ran if not (REPO / name).is_file()] == []
+    options = {flag for command in commands for flag in re.findall(r"--[a-z]+", command)}
+    shown = "".join(subprocess.run([sys.executable, "-I", "-B", str(REPO / name), "--help"], capture_output=True,
+                                   text=True, timeout=60).stdout for name in sorted(set(ran)))
+    assert options == {"--write", "--out", "--theme"} and all(flag in shown for flag in options)
+    assert "icon_rows" in (REPO / "tests/test_components.py").read_text(encoding="utf-8")
+    assert "EXHIBIT_KINDS = " in (REPO / scripts / "ucd/checks/rules_storyline.py").read_text(encoding="utf-8")

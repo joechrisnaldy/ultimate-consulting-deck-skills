@@ -1,0 +1,16 @@
+name: A theme I would like
+description: Other colours for the slides.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: colours
+    attributes:
+      label: Which colours, and what for?
+      description: Colour codes help. Please do not copy the colours of a real consulting firm.
+    validations:
+      required: true
+  - type: dropdown
+    id: help
+    attributes:
+      label: Would you make it yourself with the steps in CONTRIBUTING.md?
+      options: ["Yes", "No", "Maybe, with help"]

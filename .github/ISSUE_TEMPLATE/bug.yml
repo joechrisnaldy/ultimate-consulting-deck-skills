@@ -1,0 +1,36 @@
+name: Something went wrong
+description: A deck that did not build, a wrong slide, or advice that misled the agent.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not attach a confidential case or deck. A small made-up example that shows the same problem is better.
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you ask for, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: The finding or error, copied in full
+      render: text
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and its version
+      placeholder: Claude Code 2.1
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Operating system
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: The last line that check_env.py prints
+      render: json

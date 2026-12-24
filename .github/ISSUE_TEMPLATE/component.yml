@@ -1,0 +1,21 @@
+name: A slide component I miss
+description: A kind of exhibit that the skill cannot draw yet.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: shows
+    attributes:
+      label: What does it show, and which question does it answer?
+    validations:
+      required: true
+  - type: textarea
+    id: looks
+    attributes:
+      label: What does it look like?
+      description: Words, or a sketch of your own. Please do not paste a slide of a consulting firm.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What do you use in its place today?

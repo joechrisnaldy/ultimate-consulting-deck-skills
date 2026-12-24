@@ -102,13 +102,28 @@ def test_jc_theme_has_every_role(theme_mod):
     assert (jc.name, jc.font) == ("jc", "Arial")
 
 
-def test_jc_theme_passes_theme_check(check_mod):
-    assert check_mod().check_theme(_jc_dict()) == []
-    script = "import json, sys; sys.path.insert(0, 'tools'); import theme_check; " \
-             "print(theme_check.check_theme(json.load(open(sys.argv[1]))))"
-    run = subprocess.run([sys.executable, "-I", "-c", script, str(JC_JSON)], cwd=REPO,
-                         capture_output=True, text=True, timeout=60)
-    assert (run.returncode, run.stdout.strip()) == (0, "[]"), run.stderr
+@pytest.mark.parametrize("path", sorted(JC_JSON.parent.iterdir()), ids=lambda path: path.name)
+def test_every_theme_passes_theme_check(theme_mod, check_mod, path):
+    theme_mod().load_theme(path.stem)
+    assert path.suffix == ".json" and check_mod().check_theme(json.loads(path.read_text(encoding="utf-8"))) == []
+
+
+def test_theme_check_runs_on_a_file(tmp_path):
+    def run(*paths):
+        done = subprocess.run([sys.executable, "-I", str(REPO / "tools" / "theme_check.py"), *map(str, paths)],
+                              cwd=tmp_path, capture_output=True, text=True, timeout=60)
+        return done.returncode, done.stdout.splitlines(), done.stderr
+
+    pale, broken = tmp_path / "pale.json", tmp_path / "broken.json"
+    pale.write_text(json.dumps(dict(_with_role("structure", "#7F7F7F"), name="pale")), encoding="utf-8")
+    broken.write_text("{", encoding="utf-8")
+    assert run(JC_JSON) == (0, ["%s: ok" % JC_JSON], "")
+    code, told, _ = run(JC_JSON, pale)
+    assert code == 1 and told[0].endswith("jc.json: ok")
+    assert "pale.json: structure on highlight contrast" in "".join(told)
+    code, told, errors = run(broken)
+    assert code == 1 and "broken.json: cannot be read" in told[0] and "Traceback" not in errors
+    assert run()[0] == 2
 
 
 def test_text_on_highlight_is_structure(theme_mod):
