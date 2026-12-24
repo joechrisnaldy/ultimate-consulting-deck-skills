@@ -11,7 +11,10 @@ NAMES = _set("/meta/names", ["Pier 9"], "add")
 
 @pytest.mark.parametrize("line, expected", [
     ("Margin of 5-10% and capex of $10-15 million", [(5, "%"), (10, "%"), (10, "$M"), (15, "$M")]),
-    ("From $4 to $6 million", [(4, "$M"), (6, "$M")]),
+    ("From $4 to $6 million", [(4, "$M"), (6, "$M")]), ("$900K-1.2M", [(900, "$K"), (1.2, "$M")]),
+    ("Revenue fell 40% to $3.2 million", [(40, "%"), (3.2, "$M")]),  # no range: a share and a sum of money
+    ("From 200MW to $3 million, then $5 to 10%", [(200, "MW"), (3, "$M"), (5, "$"), (10, "%")]),
+    ("Games of the 3DS on 5G", []),
     ("100 billion yen", [(100, "\u00a5B")]),
     ("(3.4%)", [(-3.4, "%")]), ("($4.2m)", [(-4.2, "$M")]), ("(1,234)", [(-1234, "")]), ("(3.4)%", [(-3.4, "%")]),
     ("Riders 360 (38%)", [(360, ""), (38, "%")]),  # an aside is no loss

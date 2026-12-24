@@ -31,11 +31,12 @@ def _lines(slide: OldSlide) -> list[str]:
 
 
 def _is_short(slide: OldSlide) -> bool:
-    """Whether the slide could be a cover or a goodbye: a few short lines, no table or chart, and no figure with a unit.
-    A number without one may belong to a name, such as Switch 2."""
+    """Whether the slide could be a cover or a goodbye: a few short lines, no table or chart, and no figure. A small
+    whole number without a unit is none, since it may belong to a name, such as Switch 2."""
     lines = _lines(slide)
     return (0 < len(lines) <= SHORT_LINES and all(len(line.split()) <= SHORT_WORDS for line in lines)
-            and not has_exhibit(slide) and not any(number.unit for number in old_numbers(slide)))
+            and not has_exhibit(slide)
+            and not any(number.unit or number.value % 1 or number.value >= 100 for number in old_numbers(slide)))
 
 
 def _left_out(slides: tuple[OldSlide, ...]) -> dict[int, str]:

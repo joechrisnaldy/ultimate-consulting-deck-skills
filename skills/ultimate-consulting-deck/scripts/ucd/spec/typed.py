@@ -50,7 +50,7 @@ _NO_DATA = re.compile(r"\(note [^()]*\)|(?<![A-Za-z0-9.,])(?:" + "|".join((
     "(?:Q[1-4]|H[12])(?: ?'|-)[0-9]{2}")) + r")(?![0-9%A-Za-z]|[.,][0-9])")
 _ORDINAL = frozenset({"st", "nd", "rd", "th"})
 _AFTER_YEAR = frozenset("sEeFAPB")  # the 1990s, and an estimate, forecast, actual, plan or budget of a year: 2027E
-_GENERATIONS = frozenset("GD")  # 5G and 3D
+_GENERATIONS = frozenset({"G", "D", "DS"})  # 5G, 3D and the 3DS
 
 
 class Quantity(NamedTuple):
@@ -132,11 +132,13 @@ def _read(match: "re.Match[str]", folded: str, data: bool) -> _Read | None:
 
 
 def _ranged(found: list[_Read], folded: str) -> list[_Read]:
-    """The numbers, where the two ends of a range share the unit that one of them is written with: $10-15m."""
+    """The numbers, where the two ends of a range share the unit that one of them is written with: $10-15m. In "fell
+    40% to $3 million" only the words look like a range, since a sum of money has no unit but its scale."""
     done = list(found)
     for k in range(len(done) - 1):
         low, high = done[k], done[k + 1]
-        if _RANGE.fullmatch(folded[low.end:high.start]) and not (low.rest and high.rest and low.sign and high.sign):
+        signs, rests = {low.sign, high.sign} - {""}, {low.rest, high.rest} - {""}
+        if _RANGE.fullmatch(folded[low.end:high.start]) and (not signs or (len(signs) == 1 and rests <= set(FACTORS))):
             done[k] = low._replace(sign=low.sign or high.sign, rest=low.rest or high.rest)
             done[k + 1] = high._replace(sign=high.sign or low.sign)
     return done

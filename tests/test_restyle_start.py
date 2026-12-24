@@ -132,7 +132,9 @@ def test_a_first_slide_with_a_figure_is_no_cover():
     from ucd.spec.from_old_deck import _left_out
     text = "[s1/Title]\nFares fell %s\n[s2/Title]\nThe lease costs $3.2 million\n[s3/Title]\nThank you"
     assert list(_left_out(old_slides(text % "by 12%", 3))) == [3]
-    assert list(_left_out(old_slides(text % "again", 3))) == [1, 3]
+    assert list(_left_out(old_slides(text % "to 11,400", 3))) == [3]
+    assert list(_left_out(old_slides(text % "to 3.5", 3))) == [3]
+    assert list(_left_out(old_slides(text % "at Pier 9", 3))) == [1, 3]  # a number in a name, perhaps
 
 
 @pytest.mark.parametrize("last, goes", [
